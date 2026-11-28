@@ -1,0 +1,15 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+
+# Generated recordings and video exports
+output/
+*.mp4
+*.webm
+*.mov
+*.avi

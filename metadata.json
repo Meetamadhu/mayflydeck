@@ -1,0 +1,6 @@
+{
+  "name": "Mayfly — Ephemeral GitHub Previews Presentation",
+  "description": "Interactive animated business presentation for Mayfly, automated ephemeral preview environments for GitHub pull requests.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
