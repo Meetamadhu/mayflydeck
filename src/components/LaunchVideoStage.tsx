@@ -242,7 +242,7 @@ export function LaunchVideoStage({
 
     // 2. Scene 01: Opening PR preview pills entering
     if (activeChapter.id === 'opening') {
-      const visibleCount = [0.47, 0.58, 0.66].filter((t) => chapterProgress > t).length;
+      const visibleCount = [0.56, 0.65, 0.71].filter((t) => chapterProgress > t).length;
       if (visibleCount > prevOpeningCardsRef.current) {
         mayflyAudio.playPreviewCardPing(visibleCount - 1);
       }
@@ -385,18 +385,46 @@ export function LaunchVideoStage({
             {/* SCENE 1 (0-6s): OPENING REVEAL */}
             {activeChapter.id === 'opening' && (
               <div className="relative flex h-full flex-col items-center justify-center p-4 text-center sm:p-12">
-                {/* The logo starts in the middle of the frame and glides up as the words arrive. */}
+                {/*
+                  The logo starts in the middle of the frame and draws itself, pops when the dots land, sends out
+                  one mint ring, glides up as the words arrive, then keeps gently breathing while the scene plays.
+                */}
                 <div
+                  className="relative"
                   style={{
                     transform: `translateY(${
-                      (1 - easeOut(introAt(0.38, 0.52))) * (introTextHeight / 2)
-                    }px)`,
+                      (1 - easeOut(introAt(0.44, 0.58))) * (introTextHeight / 2) +
+                      (introAt(0, 0.4) >= 1 && !reducedMotion ? Math.sin(currentTime * 1.8) * 3 : 0)
+                    }px) scale(${1 + 0.12 * Math.sin(Math.PI * introAt(0.26, 0.4))})`,
                   }}
                 >
+                  {/* Soft mint glow that fades in with the dots and then breathes */}
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-[-45%] rounded-full"
+                    style={{
+                      background: 'radial-gradient(circle, rgba(61,219,176,0.28) 0%, rgba(61,219,176,0) 62%)',
+                      opacity:
+                        introAt(0.24, 0.4) *
+                        (reducedMotion ? 0.8 : 0.65 + 0.35 * Math.sin(currentTime * 2.2)),
+                    }}
+                  />
+                  {/* One ring that ripples out when the logo is complete */}
+                  {!reducedMotion && introAt(0.34, 0.46) > 0 && introAt(0.34, 0.46) < 1 && (
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 rounded-[30%] border-2 border-[#3DDBB0]"
+                      style={{
+                        transform: `scale(${1 + easeOut(introAt(0.34, 0.46)) * 0.6})`,
+                        opacity: 0.7 * (1 - introAt(0.34, 0.46)),
+                      }}
+                    />
+                  )}
                   <MayflyLogo
-                    className="h-14 w-14 sm:h-24 sm:w-24 lg:h-28 lg:w-28"
+                    className="relative h-16 w-16 sm:h-32 sm:w-32 lg:h-40 lg:w-40"
                     tone="dark"
                     draw={introAt(0, 0.4)}
+                    pulse={reducedMotion ? undefined : currentTime}
                   />
                 </div>
 
@@ -404,21 +432,21 @@ export function LaunchVideoStage({
 
                 <p
                   className="mt-4 hidden font-mono text-xs tracking-wide text-[#3DDBB0] sm:mt-6 sm:block"
-                  style={revealStyle(introAt(0.4, 0.5))}
+                  style={revealStyle(introAt(0.52, 0.6))}
                 >
                   Mayfly Product Film · 00:48 Continuous Motion
                 </p>
 
                 <h2
-                  className="mt-2 max-w-3xl font-display text-lg leading-[1.06] font-bold tracking-tight text-[#E6EDF7] sm:mt-3 sm:text-4xl lg:text-5xl"
-                  style={revealStyle(introAt(0.47, 0.6))}
+                  className="mt-1.5 max-w-3xl font-display text-base leading-[1.06] font-bold tracking-tight text-[#E6EDF7] sm:mt-3 sm:text-4xl lg:text-5xl"
+                  style={revealStyle(introAt(0.56, 0.67))}
                 >
                   Every pull request deserves its own environment.
                 </h2>
 
                 <p
-                  className="mt-2 font-display text-xs font-medium text-[#F0C27A] sm:mt-4 sm:text-lg"
-                  style={revealStyle(introAt(0.58, 0.68))}
+                  className="mt-1 font-display text-xs font-medium text-[#F0C27A] sm:mt-4 sm:text-lg"
+                  style={revealStyle(introAt(0.65, 0.73))}
                 >
                   Preview smarter. Ship faster. Spend less.
                 </p>
@@ -431,9 +459,9 @@ export function LaunchVideoStage({
                     });
                     onJumpToDesigns();
                   }}
-                  tabIndex={introAt(0.66, 0.76) > 0.5 ? 0 : -1}
-                  className="mt-3 rounded-md border border-white/15 bg-[#13203A] px-3 py-1.5 text-[11px] font-medium text-[#E6EDF7] transition-colors hover:border-[#3DDBB0]/50 hover:text-[#3DDBB0] whitespace-nowrap cursor-pointer sm:mt-6 sm:px-3.5 sm:py-2 sm:text-xs"
-                  style={revealStyle(introAt(0.66, 0.76))}
+                  tabIndex={introAt(0.71, 0.8) > 0.5 ? 0 : -1}
+                  className="mt-2 rounded-md border border-white/15 bg-[#13203A] px-3 py-1 text-[11px] font-medium text-[#E6EDF7] transition-colors hover:border-[#3DDBB0]/50 hover:text-[#3DDBB0] whitespace-nowrap cursor-pointer sm:mt-6 sm:px-3.5 sm:py-2 sm:text-xs"
+                  style={revealStyle(introAt(0.71, 0.8))}
                 >
                   Inspect Designs &amp; Sketches
                 </button>

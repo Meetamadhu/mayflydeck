@@ -8,6 +8,8 @@ interface MayflyLogoProps {
    * "m", then the dots pop out one after another through the gap.
    */
   draw?: number;
+  /** Seconds of a running clock: once drawn, a soft wave runs along the dots, big dot to small. */
+  pulse?: number;
 }
 
 const clamp01 = (n: number) => Math.min(1, Math.max(0, n));
@@ -28,7 +30,7 @@ const DOTS = [
  * an open window with an "m" inside and a trail of mint dots leaving through the gap.
  * `tone="dark"` is for dark backgrounds (light ink), `tone="light"` for light backgrounds (navy ink).
  */
-export function MayflyLogo({ className = 'h-12 w-12', tone = 'dark', draw }: MayflyLogoProps) {
+export function MayflyLogo({ className = 'h-12 w-12', tone = 'dark', draw, pulse }: MayflyLogoProps) {
   const ink = tone === 'dark' ? '#E6EFEA' : '#0B1322';
   const d = draw === undefined ? 1 : clamp01(draw);
   const windowDrawn = phase(d, 0, 0.5);
@@ -65,12 +67,15 @@ export function MayflyLogo({ className = 'h-12 w-12', tone = 'dark', draw }: May
           // Each dot grows from the centre of the window's gap side, so they appear to fly out of it.
           const dx = (dot.cx - 330) * (1 - shown);
           const dy = (dot.cy - 180) * (1 - shown);
+          // After the dot has landed, a wave travels outward along the trail.
+          const wave =
+            pulse === undefined || shown < 1 ? 0 : Math.max(0, Math.sin(pulse * 3.2 - i * 0.9));
           return (
             <circle
               key={dot.cx}
               cx={dot.cx - dx}
               cy={dot.cy - dy}
-              r={dot.r * shown}
+              r={dot.r * shown * (1 + 0.28 * wave)}
               opacity={shown}
             />
           );
