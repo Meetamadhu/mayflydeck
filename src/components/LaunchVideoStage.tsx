@@ -1,8 +1,7 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import {
   GitBranch,
-  GitPullRequest,
   Globe,
   Maximize2,
   Minimize2,
@@ -50,6 +49,29 @@ export function LaunchVideoStage({
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [soundEnabled, setSoundEnabled] = useState(true);
   const [audioUnlocked, setAudioUnlocked] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(
+    () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  );
+
+  // Height of the opening's words, so the logo can start centred and glide up above them.
+  const [introTextHeight, setIntroTextHeight] = useState(0);
+  const introObserverRef = useRef<ResizeObserver | null>(null);
+  const introTextRef = useCallback((el: HTMLDivElement | null) => {
+    introObserverRef.current?.disconnect();
+    introObserverRef.current = null;
+    if (!el) return;
+    const measure = () => setIntroTextHeight(el.offsetHeight);
+    measure();
+    introObserverRef.current = new ResizeObserver(measure);
+    introObserverRef.current.observe(el);
+  }, []);
+
+  useEffect(() => {
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const onChange = () => setReducedMotion(mq.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
 
   const stageWrapRef = useRef<HTMLDivElement>(null);
   const sceneStageRef = useRef<HTMLDivElement>(null);
@@ -174,6 +196,17 @@ export function LaunchVideoStage({
     )
   );
 
+  // Opening: the logo draws itself, then the title, tagline and button arrive in turn.
+  // With reduced motion everything is shown at once.
+  const introProgress = reducedMotion ? 1 : chapterProgress;
+  const introAt = (from: number, to: number) =>
+    Math.min(1, Math.max(0, (introProgress - from) / (to - from)));
+  const easeOut = (t: number) => 1 - Math.pow(1 - t, 3);
+  const revealStyle = (t: number) => ({
+    opacity: t,
+    transform: `translateY(${(1 - t) * 14}px)`,
+  });
+
   // Sub-animations computed smoothly from continuous currentTime
   const activeBladeIndex = Math.min(
     KINETIC_BLADES.length - 1,
@@ -209,7 +242,7 @@ export function LaunchVideoStage({
 
     // 2. Scene 01: Opening PR preview pills entering
     if (activeChapter.id === 'opening') {
-      const visibleCount = [0, 0.18, 0.36].filter((t) => chapterProgress > t).length;
+      const visibleCount = [0.47, 0.58, 0.66].filter((t) => chapterProgress > t).length;
       if (visibleCount > prevOpeningCardsRef.current) {
         mayflyAudio.playPreviewCardPing(visibleCount - 1);
       }
@@ -298,35 +331,7 @@ export function LaunchVideoStage({
     >
       <AmbientGlow variant="hero" />
       <div className="relative z-10 mx-auto max-w-[1360px] px-6 lg:px-10">
-        {/* Top Editorial Video Header */}
-        <div className="mb-6 flex flex-wrap items-end justify-between gap-6">
-          <div>
-            <p className="font-mono text-xs tracking-wide text-[#3DDBB0]">
-              Mayfly Product Film · 00:48 Continuous Motion
-            </p>
-            <h1 className="mt-2 font-display text-3xl leading-[1.06] font-bold tracking-tight text-[#E6EDF7] sm:text-5xl">
-              Every pull request deserves its own environment.
-            </h1>
-          </div>
-          <div className="flex flex-wrap items-center gap-3">
-            <p className="font-display text-sm font-medium text-[#F0C27A]">
-              Preview smarter. Ship faster. Spend less.
-            </p>
-            <button
-              type="button"
-              onClick={() => {
-                void unlockAudioIfEnabled().then((ok) => {
-                  if (ok && soundEnabled) mayflyAudio.playUiClick();
-                });
-                onJumpToDesigns();
-              }}
-              className="rounded-md border border-white/15 bg-[#13203A] px-3.5 py-2 text-xs font-medium text-[#E6EDF7] transition-colors hover:border-[#3DDBB0]/50 hover:text-[#3DDBB0] whitespace-nowrap shrink-0 cursor-pointer"
-            >
-              Inspect Designs &amp; Sketches
-            </button>
-          </div>
-        </div>
-
+        <h1 className="sr-only">Mayfly: every pull request deserves its own environment.</h1>
         {/* ================================================================= */}
         {/* 16:9 CINEMA VIDEO FRAME                                           */}
         {/* ================================================================= */}
@@ -379,47 +384,59 @@ export function LaunchVideoStage({
             <div ref={sceneStageRef} className="relative h-full w-full">
             {/* SCENE 1 (0-6s): OPENING REVEAL */}
             {activeChapter.id === 'opening' && (
-              <div className="relative flex h-full flex-col items-center justify-center p-6 text-center sm:p-12">
+              <div className="relative flex h-full flex-col items-center justify-center p-4 text-center sm:p-12">
+                {/* The logo starts in the middle of the frame and glides up as the words arrive. */}
                 <div
-                  className="mb-6 flex h-20 w-20 items-center justify-center rounded-2xl border border-white/15 bg-[#0F1A2E] transition-transform duration-500"
                   style={{
-                    transform: `scale(${0.92 + Math.min(1, chapterProgress * 2.2) * 0.08})`,
+                    transform: `translateY(${
+                      (1 - easeOut(introAt(0.38, 0.52))) * (introTextHeight / 2)
+                    }px)`,
                   }}
                 >
-                  <MayflyLogo className="h-12 w-12" tone="dark" />
+                  <MayflyLogo
+                    className="h-14 w-14 sm:h-24 sm:w-24 lg:h-28 lg:w-28"
+                    tone="dark"
+                    draw={introAt(0, 0.4)}
+                  />
                 </div>
 
-                <p className="font-mono text-xs tracking-widest text-[#3DDBB0] uppercase">
-                  Mayfly · GitHub Ephemeral Previews
+                <div ref={introTextRef} className="flex flex-col items-center">
+
+                <p
+                  className="mt-4 hidden font-mono text-xs tracking-wide text-[#3DDBB0] sm:mt-6 sm:block"
+                  style={revealStyle(introAt(0.4, 0.5))}
+                >
+                  Mayfly Product Film · 00:48 Continuous Motion
                 </p>
 
-                <h2 className="mt-4 max-w-3xl font-display text-2xl leading-[1.06] font-bold tracking-tight text-[#E6EDF7] sm:text-4xl lg:text-5xl">
+                <h2
+                  className="mt-2 max-w-3xl font-display text-lg leading-[1.06] font-bold tracking-tight text-[#E6EDF7] sm:mt-3 sm:text-4xl lg:text-5xl"
+                  style={revealStyle(introAt(0.47, 0.6))}
+                >
                   Every pull request deserves its own environment.
                 </h2>
 
-                <div className="mt-8 flex flex-wrap items-center justify-center gap-3 font-mono text-xs">
-                  {[
-                    { pr: 'PR #412', url: '/p/acme/web/412', color: '#7EB6FF' },
-                    { pr: 'PR #418', url: '/p/acme/web/418', color: '#3DDBB0' },
-                    { pr: 'PR #421', url: '/p/acme/web/421', color: '#F0C27A' },
-                  ].map((item, idx) => {
-                    const visible = chapterProgress > idx * 0.18;
-                    return (
-                      <div
-                        key={item.pr}
-                        className="flex items-center gap-2 rounded-lg border border-white/15 bg-[#111C33]/90 px-3.5 py-2 transition-all duration-500"
-                        style={{
-                          opacity: visible ? 1 : 0,
-                          transform: `translateY(${visible ? 0 : 14}px)`,
-                        }}
-                      >
-                        <GitPullRequest className="h-3.5 w-3.5" style={{ color: item.color }} />
-                        <span className="text-[#E6EDF7]">{item.pr}</span>
-                        <span className="text-[#E6EDF7]/40">→</span>
-                        <span style={{ color: item.color }}>{item.url}</span>
-                      </div>
-                    );
-                  })}
+                <p
+                  className="mt-2 font-display text-xs font-medium text-[#F0C27A] sm:mt-4 sm:text-lg"
+                  style={revealStyle(introAt(0.58, 0.68))}
+                >
+                  Preview smarter. Ship faster. Spend less.
+                </p>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    void unlockAudioIfEnabled().then((ok) => {
+                      if (ok && soundEnabled) mayflyAudio.playUiClick();
+                    });
+                    onJumpToDesigns();
+                  }}
+                  tabIndex={introAt(0.66, 0.76) > 0.5 ? 0 : -1}
+                  className="mt-3 rounded-md border border-white/15 bg-[#13203A] px-3 py-1.5 text-[11px] font-medium text-[#E6EDF7] transition-colors hover:border-[#3DDBB0]/50 hover:text-[#3DDBB0] whitespace-nowrap cursor-pointer sm:mt-6 sm:px-3.5 sm:py-2 sm:text-xs"
+                  style={revealStyle(introAt(0.66, 0.76))}
+                >
+                  Inspect Designs &amp; Sketches
+                </button>
                 </div>
               </div>
             )}
