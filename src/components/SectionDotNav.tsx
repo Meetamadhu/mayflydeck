@@ -6,6 +6,7 @@ interface SectionDotItem {
 const SECTIONS: SectionDotItem[] = [
   { id: 'launch-video', label: 'Launch Video' },
   { id: 'designs-sketches', label: 'Designs & Sketches' },
+  { id: 'working-today', label: 'Working today' },
   { id: 'economics', label: 'Economics' },
   { id: 'roadmap', label: 'Roadmap' },
 ];

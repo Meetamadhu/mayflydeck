@@ -399,9 +399,9 @@ export function LaunchVideoStage({
 
                 <div className="mt-8 flex flex-wrap items-center justify-center gap-3 font-mono text-xs">
                   {[
-                    { pr: 'PR #412', url: 'pr-412.mayfly.app', color: '#93C5FD' },
-                    { pr: 'PR #418', url: 'pr-418.mayfly.app', color: '#B8F25A' },
-                    { pr: 'PR #421', url: 'pr-421.mayfly.app', color: '#C4B5FD' },
+                    { pr: 'PR #412', url: '/p/acme/web/412', color: '#93C5FD' },
+                    { pr: 'PR #418', url: '/p/acme/web/418', color: '#B8F25A' },
+                    { pr: 'PR #421', url: '/p/acme/web/421', color: '#C4B5FD' },
                   ].map((item, idx) => {
                     const visible = chapterProgress > idx * 0.18;
                     return (
@@ -703,7 +703,7 @@ export function LaunchVideoStage({
                   <div className="flex items-center justify-between border-b border-white/10 pb-3 font-mono text-xs">
                     <span className="inline-flex items-center gap-2 text-[#B8F25A]">
                       <Globe className="h-3.5 w-3.5" />
-                      <span>app.mayfly.dev/acme</span>
+                      <span>mayfly.example.com/board</span>
                     </span>
                     <span className="inline-flex items-center gap-2 text-[#93C5FD]">
                       <GitBranch className="h-3.5 w-3.5" />

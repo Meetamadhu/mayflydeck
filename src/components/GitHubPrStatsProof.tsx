@@ -49,7 +49,7 @@ const COHORT_BASELINES: Record<
   }
 > = {
   all: {
-    label: 'All Simulated Orgs',
+    label: 'All sample orgs',
     launched: 14820,
     active: 186,
     sleeping: 742,
@@ -252,7 +252,7 @@ export function GitHubPrStatsProof() {
     <section
       ref={sectionRef}
       id="pr-social-proof"
-      aria-label="Simulated GitHub PR activity proof"
+      aria-label="Sample pull request activity (illustrative data)"
       className="relative snap-start border-t border-white/10 bg-[#16181C] py-16 text-[#F6F5F1] lg:py-20"
     >
       <AmbientGlow variant="proof" />
@@ -260,11 +260,24 @@ export function GitHubPrStatsProof() {
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
             <p className="font-mono text-xs tracking-wide text-[#93C5FD]">
-              Simulated GitHub Webhook Proof · Live Telemetry Demo
+              Sample data · not real customers
             </p>
             <h2 className="mt-2 max-w-2xl font-display text-2xl font-bold tracking-tight sm:text-3xl">
-              Real-time preview activity across pull requests.
+              What preview activity could look like at scale.
             </h2>
+            <p className="mt-2 max-w-2xl text-sm text-[#F6F5F1]/65">
+              Every number in this section is generated in your browser to show the idea. Mayfly has no paying
+              customers yet; the working product is on the{' '}
+              <a
+                href="https://13-202-0-130.sslip.io"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[#B8F25A] underline underline-offset-2 hover:text-[#c8f679]"
+              >
+                live demo server
+              </a>
+              .
+            </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
@@ -291,10 +304,10 @@ export function GitHubPrStatsProof() {
         {/* Control & Timestamp Strip */}
         <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-y border-white/10 py-3 font-mono text-xs text-[#F6F5F1]/65">
           <div className="flex flex-wrap items-center gap-3">
-            <span>{isLive ? 'Stream: Live (4.5s interval)' : 'Stream: Paused'}</span>
+            <span>{isLive ? 'Sample stream: running (4.5s)' : 'Sample stream: paused'}</span>
             <span aria-hidden="true">·</span>
             <span className="tabular-nums">
-              {stats ? `${stats.connectedRepos} connected repos` : 'Connecting stream...'}
+              {stats ? `${stats.connectedRepos} sample repos` : 'Generating sample data...'}
             </span>
             {stats && (
               <>
