@@ -23,16 +23,16 @@ const FEATURES: { name: string; detail: string }[] = [
     detail: 'Sandbox, Pay as you go and Enterprise, with credit added through Razorpay in test mode. Demo pricing: nothing is charged.',
   },
   {
-    name: 'Private previews',
-    detail: 'Each preview’s settings are stored encrypted on the server, and an optional team password keeps preview links private.',
+    name: 'Phone app',
+    detail: 'An Android app for the board, and on iPhone and iPad Mayfly installs from Safari with Add to Home Screen, so the team can check previews from a phone.',
   },
   {
-    name: 'Android app',
-    detail: 'The board is also an Android app, built from the repository, so the team can check previews from a phone.',
+    name: 'Contact us and an inbox',
+    detail: 'Visitors write to the team from the Contact us page; admins read, answer by email and tidy the messages on a Messages page.',
   },
   {
-    name: 'Checked GitHub events',
-    detail: 'Every webhook is checked against its signature, only allowed repositories are built, and pull requests from forks are refused.',
+    name: 'Locked down',
+    detail: 'Every GitHub webhook is checked against its signature, forks are refused, preview settings are stored encrypted, and an optional team password keeps links private.',
   },
 ];
 
@@ -67,12 +67,12 @@ export function WorkingToday() {
               <ExternalLink className="h-3.5 w-3.5" />
             </a>
             <a
-              href="https://github.com/Meetamadhu/mayfly"
+              href="https://13-202-0-130.sslip.io/contact"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 rounded-md border border-white/20 px-4 py-2 text-xs font-semibold text-[#E6EDF7] hover:border-[#3DDBB0]/60 hover:text-[#3DDBB0] whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3DDBB0]"
             >
-              See the code
+              Contact us
               <ExternalLink className="h-3.5 w-3.5" />
             </a>
           </div>
