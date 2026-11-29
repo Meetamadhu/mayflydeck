@@ -253,26 +253,26 @@ export function GitHubPrStatsProof() {
       ref={sectionRef}
       id="pr-social-proof"
       aria-label="Sample pull request activity (illustrative data)"
-      className="relative snap-start border-t border-white/10 bg-[#16181C] py-16 text-[#F6F5F1] lg:py-20"
+      className="relative snap-start border-t border-white/10 bg-[#111C33] py-16 text-[#E6EDF7] lg:py-20"
     >
       <AmbientGlow variant="proof" />
       <div className="relative z-10 mx-auto max-w-[1360px] px-6 lg:px-10">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
-            <p className="font-mono text-xs tracking-wide text-[#93C5FD]">
+            <p className="font-mono text-xs tracking-wide text-[#7EB6FF]">
               Sample data · not real customers
             </p>
             <h2 className="mt-2 max-w-2xl font-display text-2xl font-bold tracking-tight sm:text-3xl">
               What preview activity could look like at scale.
             </h2>
-            <p className="mt-2 max-w-2xl text-sm text-[#F6F5F1]/65">
+            <p className="mt-2 max-w-2xl text-sm text-[#E6EDF7]/65">
               Every number in this section is generated in your browser to show the idea. Mayfly has no paying
               customers yet; the working product is on the{' '}
               <a
                 href="https://13-202-0-130.sslip.io"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[#B8F25A] underline underline-offset-2 hover:text-[#c8f679]"
+                className="text-[#3DDBB0] underline underline-offset-2 hover:text-[#5FE6C2]"
               >
                 live demo server
               </a>
@@ -288,10 +288,10 @@ export function GitHubPrStatsProof() {
                   key={key}
                   type="button"
                   onClick={() => handleCohortChange(key)}
-                  className={`rounded-md px-3 py-1.5 font-mono text-xs transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B8F25A] ${
+                  className={`rounded-md px-3 py-1.5 font-mono text-xs transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3DDBB0] ${
                     isSelected
-                      ? 'bg-[#B8F25A] font-semibold text-[#111214]'
-                      : 'border border-white/12 bg-[#111214] text-[#F6F5F1]/75 hover:border-white/30 hover:text-[#F6F5F1]'
+                      ? 'bg-[#3DDBB0] font-semibold text-[#0B1322]'
+                      : 'border border-white/12 bg-[#0B1322] text-[#E6EDF7]/75 hover:border-white/30 hover:text-[#E6EDF7]'
                   }`}
                 >
                   {COHORT_BASELINES[key].label}
@@ -302,7 +302,7 @@ export function GitHubPrStatsProof() {
         </div>
 
         {/* Control & Timestamp Strip */}
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-y border-white/10 py-3 font-mono text-xs text-[#F6F5F1]/65">
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-y border-white/10 py-3 font-mono text-xs text-[#E6EDF7]/65">
           <div className="flex flex-wrap items-center gap-3">
             <span>{isLive ? 'Sample stream: running (4.5s)' : 'Sample stream: paused'}</span>
             <span aria-hidden="true">·</span>
@@ -321,7 +321,7 @@ export function GitHubPrStatsProof() {
             <button
               type="button"
               onClick={() => setIsLive((prev) => !prev)}
-              className="inline-flex items-center gap-1.5 rounded-md border border-white/12 bg-[#111214] px-3 py-1.5 text-xs text-[#F6F5F1]/85 transition-colors hover:border-[#B8F25A]/50 hover:text-[#B8F25A] whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-md border border-white/12 bg-[#0B1322] px-3 py-1.5 text-xs text-[#E6EDF7]/85 transition-colors hover:border-[#3DDBB0]/50 hover:text-[#3DDBB0] whitespace-nowrap shrink-0 cursor-pointer"
             >
               {isLive ? <Pause className="h-3 w-3" /> : <Play className="h-3 w-3" />}
               <span>{isLive ? 'Pause Feed' : 'Resume Feed'}</span>
@@ -330,7 +330,7 @@ export function GitHubPrStatsProof() {
               type="button"
               onClick={() => setTick((prev) => prev + 1)}
               disabled={isRefreshing}
-              className="inline-flex items-center gap-1.5 rounded-md border border-white/12 bg-[#111214] px-3 py-1.5 text-xs text-[#F6F5F1]/85 transition-colors hover:border-[#93C5FD]/50 hover:text-[#93C5FD] disabled:opacity-50 whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-md border border-white/12 bg-[#0B1322] px-3 py-1.5 text-xs text-[#E6EDF7]/85 transition-colors hover:border-[#7EB6FF]/50 hover:text-[#7EB6FF] disabled:opacity-50 whitespace-nowrap shrink-0 cursor-pointer"
             >
               <RefreshCw className={`h-3 w-3 ${isRefreshing ? 'animate-spin' : ''}`} />
               <span>Refresh</span>
@@ -342,7 +342,7 @@ export function GitHubPrStatsProof() {
         {error && (
           <div
             role="alert"
-            className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-red-400/30 bg-[#111214] p-4 text-xs text-red-200"
+            className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-red-400/30 bg-[#0B1322] p-4 text-xs text-red-200"
           >
             <span>{error}</span>
             <button
@@ -361,7 +361,7 @@ export function GitHubPrStatsProof() {
             {[0, 1, 2, 3].map((slot) => (
               <div
                 key={slot}
-                className="h-32 rounded-xl border border-white/10 bg-[#111214] p-5"
+                className="h-32 rounded-xl border border-white/10 bg-[#0B1322] p-5"
               >
                 <div className="h-3 w-32 rounded bg-white/10" />
                 <div className="mt-5 h-8 w-24 rounded bg-white/15" />
@@ -373,54 +373,54 @@ export function GitHubPrStatsProof() {
           stats && (
             <>
               <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                <div className="rounded-xl border border-white/12 bg-[#111214] p-5">
-                  <div className="flex items-center justify-between font-mono text-xs text-[#F6F5F1]/65">
+                <div className="rounded-xl border border-white/12 bg-[#0B1322] p-5">
+                  <div className="flex items-center justify-between font-mono text-xs text-[#E6EDF7]/65">
                     <span>Previews launched this month</span>
-                    <GitPullRequest className="h-3.5 w-3.5 text-[#B8F25A]" />
+                    <GitPullRequest className="h-3.5 w-3.5 text-[#3DDBB0]" />
                   </div>
-                  <p className="mt-4 font-display text-4xl font-bold tabular-nums text-[#B8F25A]">
+                  <p className="mt-4 font-display text-4xl font-bold tabular-nums text-[#3DDBB0]">
                     {stats.previewsLaunchedMonth.toLocaleString()}
                   </p>
-                  <p className="mt-2 font-mono text-[11px] text-[#F6F5F1]/55">
+                  <p className="mt-2 font-mono text-[11px] text-[#E6EDF7]/55">
                     30-day rolling total (simulated)
                   </p>
                 </div>
 
-                <div className="rounded-xl border border-white/12 bg-[#111214] p-5">
-                  <div className="flex items-center justify-between font-mono text-xs text-[#F6F5F1]/65">
+                <div className="rounded-xl border border-white/12 bg-[#0B1322] p-5">
+                  <div className="flex items-center justify-between font-mono text-xs text-[#E6EDF7]/65">
                     <span>Active PR environments</span>
-                    <Globe className="h-3.5 w-3.5 text-[#93C5FD]" />
+                    <Globe className="h-3.5 w-3.5 text-[#7EB6FF]" />
                   </div>
-                  <p className="mt-4 font-display text-4xl font-bold tabular-nums text-[#F6F5F1]">
+                  <p className="mt-4 font-display text-4xl font-bold tabular-nums text-[#E6EDF7]">
                     {stats.activePreviews.toLocaleString()}
                   </p>
-                  <p className="mt-2 font-mono text-[11px] text-[#93C5FD]/85">
+                  <p className="mt-2 font-mono text-[11px] text-[#7EB6FF]/85">
                     Currently serving live review URLs
                   </p>
                 </div>
 
-                <div className="rounded-xl border border-white/12 bg-[#111214] p-5">
-                  <div className="flex items-center justify-between font-mono text-xs text-[#F6F5F1]/65">
+                <div className="rounded-xl border border-white/12 bg-[#0B1322] p-5">
+                  <div className="flex items-center justify-between font-mono text-xs text-[#E6EDF7]/65">
                     <span>Idle containers sleeping</span>
-                    <Moon className="h-3.5 w-3.5 text-[#C4B5FD]" />
+                    <Moon className="h-3.5 w-3.5 text-[#F0C27A]" />
                   </div>
-                  <p className="mt-4 font-display text-4xl font-bold tabular-nums text-[#C4B5FD]">
+                  <p className="mt-4 font-display text-4xl font-bold tabular-nums text-[#F0C27A]">
                     {stats.sleepingPreviews.toLocaleString()}
                   </p>
-                  <p className="mt-2 font-mono text-[11px] text-[#F6F5F1]/55">
+                  <p className="mt-2 font-mono text-[11px] text-[#E6EDF7]/55">
                     Paused with URLs retained
                   </p>
                 </div>
 
-                <div className="rounded-xl border border-white/12 bg-[#111214] p-5">
-                  <div className="flex items-center justify-between font-mono text-xs text-[#F6F5F1]/65">
+                <div className="rounded-xl border border-white/12 bg-[#0B1322] p-5">
+                  <div className="flex items-center justify-between font-mono text-xs text-[#E6EDF7]/65">
                     <span>Cleanups on PR close</span>
-                    <Trash2 className="h-3.5 w-3.5 text-[#B8F25A]" />
+                    <Trash2 className="h-3.5 w-3.5 text-[#3DDBB0]" />
                   </div>
-                  <p className="mt-4 font-display text-4xl font-bold tabular-nums text-[#F6F5F1]">
+                  <p className="mt-4 font-display text-4xl font-bold tabular-nums text-[#E6EDF7]">
                     {stats.cleanedUpMonth.toLocaleString()}
                   </p>
-                  <p className="mt-2 font-mono text-[11px] text-[#F6F5F1]/55">
+                  <p className="mt-2 font-mono text-[11px] text-[#E6EDF7]/55">
                     Automated container teardown
                   </p>
                 </div>
@@ -429,9 +429,9 @@ export function GitHubPrStatsProof() {
               {/* Recent Simulated Webhook Stream */}
               <div
                 ref={feedListRef}
-                className="mt-4 rounded-xl border border-white/10 bg-[#111214] p-5"
+                className="mt-4 rounded-xl border border-white/10 bg-[#0B1322] p-5"
               >
-                <div className="mb-3 flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-[#F6F5F1]/60">
+                <div className="mb-3 flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-[#E6EDF7]/60">
                   <span>Recent Simulated GitHub PR Events</span>
                   <span>Mock stream for presentation demonstration</span>
                 </div>
@@ -446,32 +446,32 @@ export function GitHubPrStatsProof() {
                       >
                         <div className="flex flex-wrap items-center gap-2">
                           {isLaunch ? (
-                            <GitPullRequest className="h-3.5 w-3.5 shrink-0 text-[#B8F25A]" />
+                            <GitPullRequest className="h-3.5 w-3.5 shrink-0 text-[#3DDBB0]" />
                           ) : isSleep ? (
-                            <Moon className="h-3.5 w-3.5 shrink-0 text-[#C4B5FD]" />
+                            <Moon className="h-3.5 w-3.5 shrink-0 text-[#F0C27A]" />
                           ) : (
-                            <GitMerge className="h-3.5 w-3.5 shrink-0 text-[#93C5FD]" />
+                            <GitMerge className="h-3.5 w-3.5 shrink-0 text-[#7EB6FF]" />
                           )}
-                          <span className="font-semibold text-[#F6F5F1]">
+                          <span className="font-semibold text-[#E6EDF7]">
                             {item.repo} #{item.prNumber}
                           </span>
-                          <span className="text-[#F6F5F1]/35">·</span>
-                          <span className="text-[#F6F5F1]/65">{item.branch}</span>
+                          <span className="text-[#E6EDF7]/35">·</span>
+                          <span className="text-[#E6EDF7]/65">{item.branch}</span>
                         </div>
                         <div className="flex items-center gap-3 tabular-nums">
                           <span
                             className={
                               isLaunch
-                                ? 'text-[#B8F25A]'
+                                ? 'text-[#3DDBB0]'
                                 : isSleep
-                                ? 'text-[#C4B5FD]'
-                                : 'text-[#93C5FD]'
+                                ? 'text-[#F0C27A]'
+                                : 'text-[#7EB6FF]'
                             }
                           >
                             {item.event}
                           </span>
-                          <span className="text-[#F6F5F1]/40">·</span>
-                          <span className="text-[#F6F5F1]/55">{item.ago}</span>
+                          <span className="text-[#E6EDF7]/40">·</span>
+                          <span className="text-[#E6EDF7]/55">{item.ago}</span>
                         </div>
                       </div>
                     );

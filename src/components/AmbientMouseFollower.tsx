@@ -11,27 +11,27 @@ const SECTION_HALO_STYLES: Record<
 > = {
   'launch-video': {
     outer:
-      'radial-gradient(circle, rgba(184,242,90,0.14) 0%, rgba(196,181,253,0.08) 42%, rgba(17,18,20,0) 72%)',
+      'radial-gradient(circle, rgba(61,219,176,0.14) 0%, rgba(240,194,122,0.08) 42%, rgba(11,19,34,0) 72%)',
     inner:
-      'radial-gradient(circle, rgba(184,242,90,0.20) 0%, rgba(184,242,90,0) 68%)',
+      'radial-gradient(circle, rgba(61,219,176,0.20) 0%, rgba(61,219,176,0) 68%)',
   },
   'designs-sketches': {
     outer:
-      'radial-gradient(circle, rgba(147,197,253,0.15) 0%, rgba(196,181,253,0.09) 44%, rgba(17,18,20,0) 72%)',
+      'radial-gradient(circle, rgba(126,182,255,0.15) 0%, rgba(240,194,122,0.09) 44%, rgba(11,19,34,0) 72%)',
     inner:
-      'radial-gradient(circle, rgba(147,197,253,0.20) 0%, rgba(147,197,253,0) 68%)',
+      'radial-gradient(circle, rgba(126,182,255,0.20) 0%, rgba(126,182,255,0) 68%)',
   },
   economics: {
     outer:
-      'radial-gradient(circle, rgba(196,181,253,0.20) 0%, rgba(184,242,90,0.12) 45%, rgba(246,245,241,0) 74%)',
+      'radial-gradient(circle, rgba(240,194,122,0.20) 0%, rgba(61,219,176,0.12) 45%, rgba(230,237,247,0) 74%)',
     inner:
-      'radial-gradient(circle, rgba(184,242,90,0.22) 0%, rgba(184,242,90,0) 68%)',
+      'radial-gradient(circle, rgba(61,219,176,0.22) 0%, rgba(61,219,176,0) 68%)',
   },
   roadmap: {
     outer:
-      'radial-gradient(circle, rgba(196,181,253,0.15) 0%, rgba(184,242,90,0.09) 44%, rgba(17,18,20,0) 72%)',
+      'radial-gradient(circle, rgba(240,194,122,0.15) 0%, rgba(61,219,176,0.09) 44%, rgba(11,19,34,0) 72%)',
     inner:
-      'radial-gradient(circle, rgba(196,181,253,0.20) 0%, rgba(196,181,253,0) 68%)',
+      'radial-gradient(circle, rgba(240,194,122,0.20) 0%, rgba(240,194,122,0) 68%)',
   },
 };
 
