@@ -52,12 +52,12 @@ function SectionProgressBar({ progress, tone, label }: SectionProgressBarProps) 
       aria-valuenow={pctRemaining}
       aria-valuetext={pctRemaining === 0 ? 'Section complete' : `${pctRemaining}% remaining`}
       className={`mt-4 py-2.5 md:sticky md:top-0 md:z-20 md:backdrop-blur-sm ${
-        tone === 'light' ? 'md:bg-[#F6F5F1]/92' : 'md:bg-[#111214]/92'
+        tone === 'light' ? 'md:bg-[#E6EDF7]/92' : 'md:bg-[#0B1322]/92'
       }`}
     >
       <div
         className={`mb-1.5 flex items-center justify-between gap-4 font-mono text-[11px] tabular-nums ${
-          tone === 'light' ? 'text-[#111214]/60' : 'text-[#F6F5F1]/60'
+          tone === 'light' ? 'text-[#0B1322]/60' : 'text-[#E6EDF7]/60'
         }`}
       >
         <span className="truncate">{label}</span>
@@ -72,7 +72,7 @@ function SectionProgressBar({ progress, tone, label }: SectionProgressBarProps) 
       >
         <div
           className={`h-full w-full origin-right transition-transform duration-100 ease-out motion-reduce:transition-none ${
-            tone === 'light' ? 'bg-[#111214]/80' : 'bg-[#B8F25A]/85'
+            tone === 'light' ? 'bg-[#0B1322]/80' : 'bg-[#3DDBB0]/85'
           }`}
           style={{ transform: `scaleX(${remaining})` }}
         />
@@ -296,11 +296,11 @@ export function LaunchDetails({ onReplayVideo }: LaunchDetailsProps) {
       <section
         id="economics"
         data-section-id="economics"
-        className="relative snap-start border-t border-black/10 bg-[#F6F5F1] py-20 text-[#111214] lg:py-28"
+        className="relative snap-start border-t border-black/10 bg-[#E6EDF7] py-20 text-[#0B1322] lg:py-28"
       >
         <AmbientGlow variant="economics" />
         <div className="relative z-10 mx-auto max-w-[1360px] px-6 lg:px-10">
-          <p className="ld-econ-head font-mono text-xs tracking-wide text-[#111214]/60">
+          <p className="ld-econ-head font-mono text-xs tracking-wide text-[#0B1322]/60">
             Infrastructure Cost Economics
           </p>
           <h2 className="ld-econ-head mt-2 max-w-3xl font-display text-3xl font-bold tracking-tight sm:text-4xl">
@@ -319,31 +319,31 @@ export function LaunchDetails({ onReplayVideo }: LaunchDetailsProps) {
               data-hover-scale="subtle"
               onPointerEnter={handleCardEnter}
               onPointerLeave={handleCardLeave}
-              className="ld-econ-card relative rounded-xl p-8 text-[#F6F5F1] lg:col-span-5"
+              className="ld-econ-card relative rounded-xl p-8 text-[#E6EDF7] lg:col-span-5"
             >
               <div
                 aria-hidden="true"
-                className="ld-card-bg pointer-events-none absolute inset-0 rounded-[inherit] border border-white/10 bg-[#111214]"
+                className="ld-card-bg pointer-events-none absolute inset-0 rounded-[inherit] border border-white/10 bg-[#0B1322]"
               >
-                <div className="ld-card-sheen pointer-events-none absolute inset-0 rounded-[inherit] border border-[#B8F25A]/35 opacity-0" />
+                <div className="ld-card-sheen pointer-events-none absolute inset-0 rounded-[inherit] border border-[#3DDBB0]/35 opacity-0" />
               </div>
               <div className="ld-card-content relative z-10 flex h-full flex-col justify-between">
                 <div>
-                  <span className="font-mono text-xs text-[#B8F25A]">
+                  <span className="font-mono text-xs text-[#3DDBB0]">
                     Illustrative Running-Compute Scenario
                   </span>
-                  <p className="mt-4 font-display text-6xl font-bold tabular-nums text-[#B8F25A]">
+                  <p className="mt-4 font-display text-6xl font-bold tabular-nums text-[#3DDBB0]">
                     {savingsPct}%
                   </p>
                   <p className="mt-2 font-display text-xl font-semibold">
                     Potential running-compute savings
                   </p>
-                  <p className="mt-3 text-sm leading-relaxed text-[#F6F5F1]/75">
+                  <p className="mt-3 text-sm leading-relaxed text-[#E6EDF7]/75">
                     Based on 10 preview environments at $0.05 per running environment per hour over a
                     30-day month.
                   </p>
                 </div>
-                <div className="mt-8 border-t border-white/12 pt-4 font-mono text-xs text-[#F6F5F1]/65 space-y-1 tabular-nums">
+                <div className="mt-8 border-t border-white/12 pt-4 font-mono text-xs text-[#E6EDF7]/65 space-y-1 tabular-nums">
                   <div>Traditional monthly compute: $360</div>
                   <div>Mayfly estimated running compute: ${mayflyMonthly}</div>
                   <div>Active usage assumption: {activeUsagePct}%</div>
@@ -361,7 +361,7 @@ export function LaunchDetails({ onReplayVideo }: LaunchDetailsProps) {
                 aria-hidden="true"
                 className="ld-card-bg pointer-events-none absolute inset-0 rounded-[inherit] border border-black/12 bg-white"
               >
-                <div className="ld-card-sheen pointer-events-none absolute inset-0 rounded-[inherit] border border-[#111214]/25 opacity-0" />
+                <div className="ld-card-sheen pointer-events-none absolute inset-0 rounded-[inherit] border border-[#0B1322]/25 opacity-0" />
               </div>
               <div className="ld-card-content relative z-10 flex h-full flex-col justify-between">
                 <div className="space-y-6">
@@ -372,8 +372,8 @@ export function LaunchDetails({ onReplayVideo }: LaunchDetailsProps) {
                       </span>
                       <span className="font-mono text-2xl font-bold tabular-nums">$360 / mo</span>
                     </div>
-                    <div className="mt-2 h-8 w-full rounded bg-[#F6F5F1]">
-                      <div className="h-full w-full rounded bg-[#C4B5FD]" />
+                    <div className="mt-2 h-8 w-full rounded bg-[#E6EDF7]">
+                      <div className="h-full w-full rounded bg-[#F0C27A]" />
                     </div>
                   </div>
 
@@ -386,15 +386,15 @@ export function LaunchDetails({ onReplayVideo }: LaunchDetailsProps) {
                         ${mayflyMonthly} / mo
                       </span>
                     </div>
-                    <div className="mt-2 h-8 w-full rounded bg-[#F6F5F1]">
+                    <div className="mt-2 h-8 w-full rounded bg-[#E6EDF7]">
                       <div
-                        className="h-full rounded bg-[#B8F25A] transition-all duration-300"
+                        className="h-full rounded bg-[#3DDBB0] transition-all duration-300"
                         style={{ width: `${activeUsagePct}%` }}
                       />
                     </div>
                   </div>
 
-                  <div className="rounded-lg border border-black/10 bg-[#F6F5F1] p-4">
+                  <div className="rounded-lg border border-black/10 bg-[#E6EDF7] p-4">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <label htmlFor="econ-slider" className="text-xs font-semibold">
                         Active usage assumption: {activeUsagePct}%
@@ -417,12 +417,12 @@ export function LaunchDetails({ onReplayVideo }: LaunchDetailsProps) {
                       step={5}
                       value={activeUsagePct}
                       onChange={(e) => setActiveUsagePct(Number(e.target.value))}
-                      className="mt-3 w-full accent-[#111214] cursor-pointer"
+                      className="mt-3 w-full accent-[#0B1322] cursor-pointer"
                     />
                   </div>
                 </div>
 
-                <p className="mt-6 border-t border-black/10 pt-4 text-xs leading-relaxed text-[#111214]/65">
+                <p className="mt-6 border-t border-black/10 pt-4 text-xs leading-relaxed text-[#0B1322]/65">
                   Disclaimer: Assumes 20% active usage over a 30-day month at $0.05 per running
                   environment per hour and excludes other infrastructure expenses. Illustrative
                   estimates only, not verified customer results.
@@ -448,7 +448,7 @@ export function LaunchDetails({ onReplayVideo }: LaunchDetailsProps) {
             />
             <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12">
             <div className="ld-market-reveal lg:col-span-6">
-              <div className="flex items-center gap-2 font-mono text-xs text-[#111214]/60">
+              <div className="flex items-center gap-2 font-mono text-xs text-[#0B1322]/60">
                 <Users className="h-3.5 w-3.5" />
                 <span>Target Market Topology</span>
               </div>
@@ -466,27 +466,27 @@ export function LaunchDetails({ onReplayVideo }: LaunchDetailsProps) {
                       onPointerEnter={handleCardEnter}
                       onPointerLeave={handleCardLeave}
                       className={`relative rounded-lg p-3.5 text-left cursor-pointer ${
-                        selected ? 'text-[#F6F5F1]' : 'text-[#111214]'
+                        selected ? 'text-[#E6EDF7]' : 'text-[#0B1322]'
                       }`}
                     >
                       <div
                         aria-hidden="true"
                         className={`ld-card-bg pointer-events-none absolute inset-0 rounded-[inherit] border transition-colors ${
                           selected
-                            ? 'border-[#111214] bg-[#111214]'
+                            ? 'border-[#0B1322] bg-[#0B1322]'
                             : 'border-black/12 bg-white'
                         }`}
                       >
                         <div
                           className={`ld-card-sheen pointer-events-none absolute inset-0 rounded-[inherit] border opacity-0 ${
-                            selected ? 'border-[#B8F25A]/45' : 'border-[#111214]/30'
+                            selected ? 'border-[#3DDBB0]/45' : 'border-[#0B1322]/30'
                           }`}
                         />
                       </div>
                       <div className="ld-card-content relative z-10">
                         <span
                           className={`font-mono text-[10px] ${
-                            selected ? 'text-[#B8F25A]' : 'text-[#111214]/55'
+                            selected ? 'text-[#3DDBB0]' : 'text-[#0B1322]/55'
                           }`}
                         >
                           {seg.category}
@@ -497,15 +497,15 @@ export function LaunchDetails({ onReplayVideo }: LaunchDetailsProps) {
                   );
                 })}
               </div>
-              <div className="mt-4 rounded-lg border border-black/12 bg-white p-4 text-xs leading-relaxed text-[#111214]/80">
-                <strong className="font-semibold text-[#111214]">{selectedSegment.name}:</strong>{' '}
+              <div className="mt-4 rounded-lg border border-black/12 bg-white p-4 text-xs leading-relaxed text-[#0B1322]/80">
+                <strong className="font-semibold text-[#0B1322]">{selectedSegment.name}:</strong>{' '}
                 {selectedSegment.need} {selectedSegment.mayflyFit}
               </div>
             </div>
 
             {/* Positioning Matrix */}
             <div className="ld-market-reveal rounded-xl border border-black/12 bg-white p-6 lg:col-span-6">
-              <p className="font-mono text-xs text-[#111214]/60">
+              <p className="font-mono text-xs text-[#0B1322]/60">
                 Intended Competitive Positioning
               </p>
               <h3 className="mt-2 font-display text-2xl font-bold">
@@ -538,13 +538,13 @@ export function LaunchDetails({ onReplayVideo }: LaunchDetailsProps) {
                   >
                     <div
                       aria-hidden="true"
-                      className="ld-card-bg pointer-events-none absolute inset-0 rounded-[inherit] border border-black/10 bg-[#F6F5F1]"
+                      className="ld-card-bg pointer-events-none absolute inset-0 rounded-[inherit] border border-black/10 bg-[#E6EDF7]"
                     >
-                      <div className="ld-card-sheen pointer-events-none absolute inset-0 rounded-[inherit] border border-[#111214]/25 opacity-0" />
+                      <div className="ld-card-sheen pointer-events-none absolute inset-0 rounded-[inherit] border border-[#0B1322]/25 opacity-0" />
                     </div>
                     <div className="ld-card-content relative z-10">
-                      <p className="font-display text-sm font-bold text-[#111214]">{row.pillar}</p>
-                      <p className="mt-1 text-[#111214]/75">{row.detail}</p>
+                      <p className="font-display text-sm font-bold text-[#0B1322]">{row.pillar}</p>
+                      <p className="mt-1 text-[#0B1322]/75">{row.detail}</p>
                     </div>
                   </div>
                 ))}
@@ -561,19 +561,19 @@ export function LaunchDetails({ onReplayVideo }: LaunchDetailsProps) {
       <section
         id="roadmap"
         data-section-id="roadmap"
-        className="relative snap-start border-t border-white/10 bg-[#111214] pt-20 pb-28 text-[#F6F5F1] lg:pt-28 lg:pb-32"
+        className="relative snap-start border-t border-white/10 bg-[#0B1322] pt-20 pb-28 text-[#E6EDF7] lg:pt-28 lg:pb-32"
       >
         <AmbientGlow variant="roadmap" />
         <div className="relative z-10 mx-auto max-w-[1360px] px-6 lg:px-10">
           {/* Proposed Subscription Tiers */}
           <div id="business-model" className="scroll-mt-4">
-            <p className="ld-biz-head font-mono text-xs tracking-wide text-[#C4B5FD]">
+            <p className="ld-biz-head font-mono text-xs tracking-wide text-[#F0C27A]">
               Business Model · Plans
             </p>
             <h2 className="ld-biz-head mt-2 font-display text-3xl font-bold tracking-tight sm:text-4xl">
               Pay for the hours someone is looking.
             </h2>
-            <p className="ld-biz-head mt-2 text-xs text-[#F6F5F1]/60">
+            <p className="ld-biz-head mt-2 text-xs text-[#E6EDF7]/60">
               The same plans as the Pricing page in the Mayfly app. Demo pricing for now: nothing is charged, and final prices will follow pilot customers.
             </p>
 
@@ -594,25 +594,25 @@ export function LaunchDetails({ onReplayVideo }: LaunchDetailsProps) {
                   >
                     <div
                       aria-hidden="true"
-                      className="ld-card-bg pointer-events-none absolute inset-0 rounded-[inherit] border border-white/12 bg-[#16181C]"
+                      className="ld-card-bg pointer-events-none absolute inset-0 rounded-[inherit] border border-white/12 bg-[#111C33]"
                     >
-                      <div className="ld-card-sheen pointer-events-none absolute inset-0 rounded-[inherit] border border-[#B8F25A]/35 opacity-0" />
+                      <div className="ld-card-sheen pointer-events-none absolute inset-0 rounded-[inherit] border border-[#3DDBB0]/35 opacity-0" />
                     </div>
                     <div className="ld-card-content relative z-10 flex h-full flex-col justify-between">
                       <div>
-                        <span className="font-mono text-[11px] text-[#B8F25A]">{tier.tierLabel}</span>
+                        <span className="font-mono text-[11px] text-[#3DDBB0]">{tier.tierLabel}</span>
                         <h3 className="mt-2 font-display text-2xl font-bold">{tier.name}</h3>
                         <p className="mt-2 flex items-baseline gap-1.5">
-                          <span className="font-display text-3xl font-bold tracking-tight text-[#F6F5F1]">{tier.price}</span>
-                          <span className="text-xs text-[#F6F5F1]/60">{tier.per}</span>
+                          <span className="font-display text-3xl font-bold tracking-tight text-[#E6EDF7]">{tier.price}</span>
+                          <span className="text-xs text-[#E6EDF7]/60">{tier.per}</span>
                         </p>
-                        <p className="mt-1 text-sm text-[#F6F5F1]/85">{tier.audience}</p>
-                        <p className="mt-3 text-xs leading-relaxed text-[#F6F5F1]/65">{tier.summary}</p>
+                        <p className="mt-1 text-sm text-[#E6EDF7]/85">{tier.audience}</p>
+                        <p className="mt-3 text-xs leading-relaxed text-[#E6EDF7]/65">{tier.summary}</p>
                       </div>
-                      <ul className="mt-5 space-y-2 border-t border-white/10 pt-4 text-xs text-[#F6F5F1]/80">
+                      <ul className="mt-5 space-y-2 border-t border-white/10 pt-4 text-xs text-[#E6EDF7]/80">
                         {tier.highlights.map((h) => (
                           <li key={h} className="flex items-start gap-2">
-                            <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#B8F25A]" />
+                            <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#3DDBB0]" />
                             <span>{h}</span>
                           </li>
                         ))}
@@ -631,8 +631,8 @@ export function LaunchDetails({ onReplayVideo }: LaunchDetailsProps) {
               tone="dark"
               label="04 · Go-to-Market Growth Funnel"
             />
-            <div className="ld-gtm-reveal mt-6 rounded-xl border border-white/12 bg-[#16181C] p-6 lg:p-8">
-              <div className="flex items-center gap-2 font-mono text-xs text-[#93C5FD]">
+            <div className="ld-gtm-reveal mt-6 rounded-xl border border-white/12 bg-[#111C33] p-6 lg:p-8">
+              <div className="flex items-center gap-2 font-mono text-xs text-[#7EB6FF]">
                 <TrendingUp className="h-3.5 w-3.5" />
                 <span>Go-to-Market Growth Funnel</span>
               </div>
@@ -654,15 +654,15 @@ export function LaunchDetails({ onReplayVideo }: LaunchDetailsProps) {
                   >
                     <div
                       aria-hidden="true"
-                      className="ld-card-bg pointer-events-none absolute inset-0 rounded-[inherit] border border-white/10 bg-[#111214]"
+                      className="ld-card-bg pointer-events-none absolute inset-0 rounded-[inherit] border border-white/10 bg-[#0B1322]"
                     >
-                      <div className="ld-card-sheen pointer-events-none absolute inset-0 rounded-[inherit] border border-[#93C5FD]/40 opacity-0" />
+                      <div className="ld-card-sheen pointer-events-none absolute inset-0 rounded-[inherit] border border-[#7EB6FF]/40 opacity-0" />
                     </div>
                     <div className="ld-card-content relative z-10">
-                      <span className="font-mono text-[11px] text-[#C4B5FD]">
+                      <span className="font-mono text-[11px] text-[#F0C27A]">
                         0{i + 1}
                       </span>
-                      <p className="mt-1 font-display text-sm font-semibold text-[#F6F5F1]">
+                      <p className="mt-1 font-display text-sm font-semibold text-[#E6EDF7]">
                         {channel}
                       </p>
                     </div>
@@ -674,7 +674,7 @@ export function LaunchDetails({ onReplayVideo }: LaunchDetailsProps) {
 
           {/* 4-Phase Horizontal Roadmap */}
           <div id="product-roadmap" className="snap-start scroll-mt-4 mt-16 pt-6">
-            <div className="ld-roadmap-reveal flex items-center gap-2 font-mono text-xs text-[#B8F25A]">
+            <div className="ld-roadmap-reveal flex items-center gap-2 font-mono text-xs text-[#3DDBB0]">
               <Compass className="h-3.5 w-3.5" />
               <span>Product Roadmap</span>
             </div>
@@ -699,14 +699,14 @@ export function LaunchDetails({ onReplayVideo }: LaunchDetailsProps) {
                       aria-hidden="true"
                       className={`ld-card-bg pointer-events-none absolute inset-0 rounded-[inherit] border transition-colors ${
                         isActive
-                          ? 'border-[#B8F25A] bg-[#1C1F26]'
-                          : 'border-white/10 bg-[#16181C]'
+                          ? 'border-[#3DDBB0] bg-[#16223B]'
+                          : 'border-white/10 bg-[#111C33]'
                       }`}
                     >
-                      <div className="ld-card-sheen pointer-events-none absolute inset-0 rounded-[inherit] border border-[#B8F25A]/45 opacity-0" />
+                      <div className="ld-card-sheen pointer-events-none absolute inset-0 rounded-[inherit] border border-[#3DDBB0]/45 opacity-0" />
                     </div>
                     <div className="ld-card-content relative z-10">
-                      <span className="font-mono text-xs text-[#B8F25A]">
+                      <span className="font-mono text-xs text-[#3DDBB0]">
                         {phase.phase} · {phase.horizon}
                       </span>
                       <h3 className="mt-1.5 font-display text-lg font-bold">{phase.title}</h3>
@@ -716,8 +716,8 @@ export function LaunchDetails({ onReplayVideo }: LaunchDetailsProps) {
               })}
             </div>
 
-            <div className="ld-roadmap-reveal mt-4 rounded-xl border border-white/10 bg-[#16181C] p-6">
-              <p className="text-sm text-[#F6F5F1]/80">{activePhase.focus}</p>
+            <div className="ld-roadmap-reveal mt-4 rounded-xl border border-white/10 bg-[#111C33] p-6">
+              <p className="text-sm text-[#E6EDF7]/80">{activePhase.focus}</p>
               <div className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-3">
                 {activePhase.milestones.map((m) => (
                   <div
@@ -728,12 +728,12 @@ export function LaunchDetails({ onReplayVideo }: LaunchDetailsProps) {
                   >
                     <div
                       aria-hidden="true"
-                      className="ld-card-bg pointer-events-none absolute inset-0 rounded-[inherit] border border-white/10 bg-[#111214]"
+                      className="ld-card-bg pointer-events-none absolute inset-0 rounded-[inherit] border border-white/10 bg-[#0B1322]"
                     >
-                      <div className="ld-card-sheen pointer-events-none absolute inset-0 rounded-[inherit] border border-[#B8F25A]/35 opacity-0" />
+                      <div className="ld-card-sheen pointer-events-none absolute inset-0 rounded-[inherit] border border-[#3DDBB0]/35 opacity-0" />
                     </div>
                     <div className="ld-card-content relative z-10 flex items-center gap-2">
-                      <Check className="h-3.5 w-3.5 shrink-0 text-[#B8F25A]" />
+                      <Check className="h-3.5 w-3.5 shrink-0 text-[#3DDBB0]" />
                       <span>{m}</span>
                     </div>
                   </div>
@@ -754,10 +754,10 @@ export function LaunchDetails({ onReplayVideo }: LaunchDetailsProps) {
             <div className="flex items-center gap-4">
               <MayflyLogo className="h-10 w-10" tone="dark" />
               <div>
-                <p className="font-display text-xl font-bold text-[#F6F5F1]">
+                <p className="font-display text-xl font-bold text-[#E6EDF7]">
                   Build. Preview. Sleep. Repeat.
                 </p>
-                <p className="text-xs text-[#C4B5FD]">
+                <p className="text-xs text-[#F0C27A]">
                   Preview smarter. Ship faster. Spend less.
                 </p>
               </div>
@@ -767,7 +767,7 @@ export function LaunchDetails({ onReplayVideo }: LaunchDetailsProps) {
               <button
                 type="button"
                 onClick={onReplayVideo}
-                className="inline-flex items-center gap-2 rounded-md bg-[#B8F25A] px-4 py-2 text-xs font-semibold text-[#111214] hover:bg-[#c8f679] cursor-pointer"
+                className="inline-flex items-center gap-2 rounded-md bg-[#3DDBB0] px-4 py-2 text-xs font-semibold text-[#0B1322] hover:bg-[#5FE6C2] cursor-pointer"
               >
                 <Play className="h-3.5 w-3.5" />
                 <span>Replay Launch Video</span>
@@ -785,7 +785,7 @@ export function LaunchDetails({ onReplayVideo }: LaunchDetailsProps) {
                     behavior: prefersReducedMotion ? 'auto' : 'smooth',
                   });
                 }}
-                className="inline-flex items-center gap-1.5 rounded-md border border-white/15 px-3.5 py-2 text-xs text-[#F6F5F1]/80 hover:bg-white/10 cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-md border border-white/15 px-3.5 py-2 text-xs text-[#E6EDF7]/80 hover:bg-white/10 cursor-pointer"
               >
                 <ArrowUp className="h-3.5 w-3.5" />
                 <span>Top</span>
@@ -805,7 +805,7 @@ export function LaunchDetails({ onReplayVideo }: LaunchDetailsProps) {
         }`}
       >
         {/* Compact floating landmark indicator */}
-        <div className="mx-auto mb-3 flex w-fit max-w-[calc(100vw-1.5rem)] items-center gap-2.5 overflow-x-auto rounded-lg border border-white/12 bg-[#111214]/90 px-3 py-1.5 text-[#F6F5F1] shadow-lg backdrop-blur-md sm:gap-3 sm:px-3.5">
+        <div className="mx-auto mb-3 flex w-fit max-w-[calc(100vw-1.5rem)] items-center gap-2.5 overflow-x-auto rounded-lg border border-white/12 bg-[#0B1322]/90 px-3 py-1.5 text-[#E6EDF7] shadow-lg backdrop-blur-md sm:gap-3 sm:px-3.5">
           <div className="flex items-center gap-2 sm:gap-3">
             {DETAIL_LANDMARKS.map((landmark) => {
               const isCurrent = activeLandmarkId === landmark.id;
@@ -816,13 +816,13 @@ export function LaunchDetails({ onReplayVideo }: LaunchDetailsProps) {
                   key={landmark.id}
                   type="button"
                   onClick={() => scrollToLandmark(landmark.id)}
-                  className="group flex flex-col items-start gap-1 text-left whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B8F25A]"
+                  className="group flex flex-col items-start gap-1 text-left whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3DDBB0]"
                 >
                   <span
                     className={`font-mono text-[10px] transition-colors duration-150 sm:text-[11px] ${
                       isCurrent
-                        ? 'font-medium text-[#B8F25A]'
-                        : 'text-[#F6F5F1]/60 group-hover:text-[#F6F5F1]'
+                        ? 'font-medium text-[#3DDBB0]'
+                        : 'text-[#E6EDF7]/60 group-hover:text-[#E6EDF7]'
                     }`}
                   >
                     <span className="hidden sm:inline">{landmark.index} · </span>
@@ -830,7 +830,7 @@ export function LaunchDetails({ onReplayVideo }: LaunchDetailsProps) {
                   </span>
                   <span className="relative h-[2px] w-full min-w-[32px] overflow-hidden rounded-full bg-white/12 sm:min-w-[44px]">
                     <span
-                      className="block h-full origin-left bg-[#B8F25A] transition-transform duration-150"
+                      className="block h-full origin-left bg-[#3DDBB0] transition-transform duration-150"
                       style={{ transform: `scaleX(${segFill})` }}
                     />
                   </span>
@@ -844,7 +844,7 @@ export function LaunchDetails({ onReplayVideo }: LaunchDetailsProps) {
             className="h-4 w-px bg-white/12"
           />
 
-          <span className="font-mono text-[11px] tabular-nums text-[#C4B5FD] whitespace-nowrap shrink-0">
+          <span className="font-mono text-[11px] tabular-nums text-[#F0C27A] whitespace-nowrap shrink-0">
             {Math.round(detailsProgress * 100)}%
           </span>
         </div>
@@ -853,7 +853,7 @@ export function LaunchDetails({ onReplayVideo }: LaunchDetailsProps) {
         <div className="h-[2px] w-full bg-white/10">
           <div
             ref={railFillRef}
-            className="h-full w-full origin-left bg-[#B8F25A]"
+            className="h-full w-full origin-left bg-[#3DDBB0]"
             style={{ transform: 'scaleX(0)' }}
           />
         </div>

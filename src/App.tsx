@@ -107,7 +107,7 @@ export default function App() {
   };
 
   return (
-    <div className="flex h-dvh flex-col overflow-hidden bg-[#111214] text-[#F6F5F1]">
+    <div className="flex h-dvh flex-col overflow-hidden bg-[#0B1322] text-[#E6EDF7]">
       {/* Ambient Mouse Follower */}
       <AmbientMouseFollower activeSection={activeSection} />
 
@@ -115,10 +115,10 @@ export default function App() {
       <div
         ref={transitionMaskRef}
         aria-hidden="true"
-        className="pointer-events-none fixed inset-0 z-50 bg-[#0B0C0E] opacity-0"
+        className="pointer-events-none fixed inset-0 z-50 bg-[#08101D] opacity-0"
         style={{ clipPath: 'inset(100% 0% 0% 0%)' }}
       >
-        <div className="absolute right-0 bottom-0 left-0 h-[2px] bg-[#B8F25A]/75" />
+        <div className="absolute right-0 bottom-0 left-0 h-[2px] bg-[#3DDBB0]/75" />
       </div>
 
       <TopBar

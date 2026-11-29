@@ -1,77 +1,41 @@
 interface MayflyLogoProps {
   className?: string;
+  /** Kept for existing callers; the mark is drawn the same either way. */
   animateStrokes?: boolean;
   tone?: 'dark' | 'light';
 }
 
-export function MayflyLogo({
-  className = 'h-12 w-12',
-  animateStrokes = false,
-  tone = 'dark',
-}: MayflyLogoProps) {
-  const strokePrimary = tone === 'dark' ? '#F6F5F1' : '#111214';
-  const accentStroke = '#B8F25A';
-  const secondaryStroke = '#C4B5FD';
-
+/**
+ * The Mayfly logo, the same drawing as the Mayfly app (src/components/admin-header.tsx and public/icons there):
+ * an open window with an "m" inside and a trail of mint dots leaving through the gap.
+ * `tone="dark"` is for dark backgrounds (light ink), `tone="light"` for light backgrounds (navy ink).
+ */
+export function MayflyLogo({ className = 'h-12 w-12', tone = 'dark' }: MayflyLogoProps) {
+  const ink = tone === 'dark' ? '#E6EFEA' : '#0B1322';
   return (
     <svg
-      viewBox="0 0 64 64"
-      fill="none"
+      viewBox="84 64 364 364"
       xmlns="http://www.w3.org/2000/svg"
       className={className}
-      aria-label="Mayfly geometric emblem"
+      role="img"
+      aria-label="Mayfly"
     >
-      {/* Outer upper wings */}
-      <path
-        d="M32 30C27 16 14 10 6 14C8 24 17 31 32 30Z"
-        stroke={accentStroke}
-        strokeWidth="2.2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        className={animateStrokes ? 'mayfly-draw-path' : ''}
-      />
-      <path
-        d="M32 30C37 16 50 10 58 14C56 24 47 31 32 30Z"
-        stroke={accentStroke}
-        strokeWidth="2.2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        className={animateStrokes ? 'mayfly-draw-path' : ''}
-      />
-      {/* Lower ephemeral secondary wings */}
-      <path
-        d="M32 34C24 34 15 39 14 46C22 46 28 41 32 34Z"
-        stroke={secondaryStroke}
-        strokeWidth="1.8"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        className={animateStrokes ? 'mayfly-draw-path' : ''}
-      />
-      <path
-        d="M32 34C40 34 49 39 50 46C42 46 36 41 32 34Z"
-        stroke={secondaryStroke}
-        strokeWidth="1.8"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        className={animateStrokes ? 'mayfly-draw-path' : ''}
-      />
-      {/* Central axis & ephemeral tail filaments */}
-      <path
-        d="M32 18V48M32 48L26 57M32 48L38 57"
-        stroke={strokePrimary}
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        className={animateStrokes ? 'mayfly-draw-path' : ''}
-      />
-      <circle
-        cx="32"
-        cy="31"
-        r="3.2"
-        fill={accentStroke}
-        stroke={strokePrimary}
-        strokeWidth="1.5"
-      />
+      <g fill="none" stroke={ink} strokeLinecap="round" strokeLinejoin="round">
+        <path
+          d="M305 103 H207 A100 100 0 0 0 107 203 V310 A100 100 0 0 0 207 410 H313 A100 100 0 0 0 413 310 V205"
+          strokeWidth="34"
+        />
+        <path
+          d="M178 218 V296 M178 257 A40 40 0 0 1 258 257 V296 M258 257 A40 40 0 0 1 338 257 V296"
+          strokeWidth="40"
+        />
+      </g>
+      <g fill="#3DDBB0">
+        <circle cx="347.5" cy="164" r="25" />
+        <circle cx="385" cy="130" r="14.5" />
+        <circle cx="414" cy="104.5" r="11" />
+        <circle cx="437.5" cy="85" r="7.5" />
+      </g>
     </svg>
   );
 }

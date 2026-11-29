@@ -42,16 +42,16 @@ export function WorkingToday() {
       id="working-today"
       data-section-id="working-today"
       aria-labelledby="working-today-title"
-      className="relative snap-start border-t border-white/10 bg-[#111214] py-16 text-[#F6F5F1] lg:py-20"
+      className="relative snap-start border-t border-white/10 bg-[#0B1322] py-16 text-[#E6EDF7] lg:py-20"
     >
       <div className="mx-auto max-w-[1360px] px-6 lg:px-10">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div className="max-w-2xl">
-            <p className="font-mono text-xs tracking-wide text-[#B8F25A]">Working today</p>
+            <p className="font-mono text-xs tracking-wide text-[#3DDBB0]">Working today</p>
             <h2 id="working-today-title" className="mt-2 font-display text-3xl font-bold tracking-tight sm:text-4xl">
               What the current build does.
             </h2>
-            <p className="mt-3 text-sm leading-relaxed text-[#F6F5F1]/70">
+            <p className="mt-3 text-sm leading-relaxed text-[#E6EDF7]/70">
               Mayfly runs on a test server in Mumbai. Everything below works there now; the concept screens and the
               numbers elsewhere on this page are illustrations.
             </p>
@@ -61,7 +61,7 @@ export function WorkingToday() {
               href="https://13-202-0-130.sslip.io"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-md bg-[#B8F25A] px-4 py-2 text-xs font-semibold text-[#111214] hover:bg-[#c8f679] whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B8F25A]"
+              className="inline-flex items-center gap-1.5 rounded-md bg-[#3DDBB0] px-4 py-2 text-xs font-semibold text-[#0B1322] hover:bg-[#5FE6C2] whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3DDBB0]"
             >
               Open the live demo
               <ExternalLink className="h-3.5 w-3.5" />
@@ -70,7 +70,7 @@ export function WorkingToday() {
               href="https://github.com/Meetamadhu/mayfly"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-md border border-white/20 px-4 py-2 text-xs font-semibold text-[#F6F5F1] hover:border-[#B8F25A]/60 hover:text-[#B8F25A] whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B8F25A]"
+              className="inline-flex items-center gap-1.5 rounded-md border border-white/20 px-4 py-2 text-xs font-semibold text-[#E6EDF7] hover:border-[#3DDBB0]/60 hover:text-[#3DDBB0] whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3DDBB0]"
             >
               See the code
               <ExternalLink className="h-3.5 w-3.5" />
@@ -82,7 +82,7 @@ export function WorkingToday() {
           {FEATURES.map((f) => (
             <li key={f.name} className="border-t border-white/12 pt-4">
               <h3 className="font-display text-base font-bold">{f.name}</h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-[#F6F5F1]/65">{f.detail}</p>
+              <p className="mt-1.5 text-sm leading-relaxed text-[#E6EDF7]/65">{f.detail}</p>
             </li>
           ))}
         </ul>

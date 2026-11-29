@@ -69,7 +69,7 @@ export function Footer({ onNavigateSection }: FooterProps) {
     <>
       <footer
         aria-label="Site footer"
-        className="snap-start border-t border-white/10 bg-[#0B0C0E] pt-16 pb-24 text-[#F6F5F1]"
+        className="snap-start border-t border-white/10 bg-[#08101D] pt-16 pb-24 text-[#E6EDF7]"
       >
         <div className="mx-auto max-w-[1360px] px-6 lg:px-10">
           <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
@@ -77,11 +77,11 @@ export function Footer({ onNavigateSection }: FooterProps) {
             <div className="md:col-span-5">
               <div className="flex items-center gap-3">
                 <MayflyLogo className="h-8 w-8" tone="dark" />
-                <span className="font-display text-lg font-bold tracking-tight text-[#F6F5F1]">
+                <span className="font-display text-lg font-bold tracking-tight text-[#E6EDF7]">
                   Mayfly
                 </span>
               </div>
-              <p className="mt-3 max-w-sm text-sm leading-relaxed text-[#F6F5F1]/70">
+              <p className="mt-3 max-w-sm text-sm leading-relaxed text-[#E6EDF7]/70">
                 Automated ephemeral preview environments for GitHub pull requests. Preview smarter.
                 Ship faster. Spend less.
               </p>
@@ -89,13 +89,13 @@ export function Footer({ onNavigateSection }: FooterProps) {
 
             {/* Presentation Sections */}
             <div className="md:col-span-2">
-              <p className="font-mono text-xs text-[#F6F5F1]/50">Showcase</p>
-              <ul className="mt-3 space-y-2 text-sm text-[#F6F5F1]/80">
+              <p className="font-mono text-xs text-[#E6EDF7]/50">Showcase</p>
+              <ul className="mt-3 space-y-2 text-sm text-[#E6EDF7]/80">
                 <li>
                   <button
                     type="button"
                     onClick={() => onNavigateSection('launch-video')}
-                    className="hover:text-[#B8F25A] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                    className="hover:text-[#3DDBB0] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                   >
                     Launch Video
                   </button>
@@ -104,7 +104,7 @@ export function Footer({ onNavigateSection }: FooterProps) {
                   <button
                     type="button"
                     onClick={() => onNavigateSection('designs-sketches')}
-                    className="hover:text-[#B8F25A] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                    className="hover:text-[#3DDBB0] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                   >
                     Designs &amp; Sketches
                   </button>
@@ -113,7 +113,7 @@ export function Footer({ onNavigateSection }: FooterProps) {
                   <button
                     type="button"
                     onClick={() => onNavigateSection('working-today')}
-                    className="hover:text-[#B8F25A] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                    className="hover:text-[#3DDBB0] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                   >
                     Working today
                   </button>
@@ -122,7 +122,7 @@ export function Footer({ onNavigateSection }: FooterProps) {
                   <button
                     type="button"
                     onClick={() => onNavigateSection('pr-social-proof')}
-                    className="hover:text-[#B8F25A] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                    className="hover:text-[#3DDBB0] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                   >
                     Sample activity
                   </button>
@@ -131,7 +131,7 @@ export function Footer({ onNavigateSection }: FooterProps) {
                   <button
                     type="button"
                     onClick={() => onNavigateSection('economics')}
-                    className="hover:text-[#B8F25A] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                    className="hover:text-[#3DDBB0] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                   >
                     Economics
                   </button>
@@ -140,7 +140,7 @@ export function Footer({ onNavigateSection }: FooterProps) {
                   <button
                     type="button"
                     onClick={() => onNavigateSection('roadmap')}
-                    className="hover:text-[#B8F25A] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                    className="hover:text-[#3DDBB0] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                   >
                     Roadmap
                   </button>
@@ -150,16 +150,16 @@ export function Footer({ onNavigateSection }: FooterProps) {
 
             {/* Social & Engineering */}
             <div className="md:col-span-2">
-              <p className="font-mono text-xs text-[#F6F5F1]/50">Community</p>
-              <ul className="mt-3 space-y-2 text-sm text-[#F6F5F1]/80">
+              <p className="font-mono text-xs text-[#E6EDF7]/50">Community</p>
+              <ul className="mt-3 space-y-2 text-sm text-[#E6EDF7]/80">
                 <li>
                   <a
                     href="https://github.com/Meetamadhu/mayfly"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 hover:text-[#B8F25A] transition-colors whitespace-nowrap shrink-0"
+                    className="inline-flex items-center gap-1.5 hover:text-[#3DDBB0] transition-colors whitespace-nowrap shrink-0"
                   >
-                    <GitBranch className="h-3.5 w-3.5 text-[#93C5FD]" />
+                    <GitBranch className="h-3.5 w-3.5 text-[#7EB6FF]" />
                     <span>GitHub Repo</span>
                     <ExternalLink className="h-3 w-3 opacity-60" />
                   </a>
@@ -169,7 +169,7 @@ export function Footer({ onNavigateSection }: FooterProps) {
                     href="https://13-202-0-130.sslip.io"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 hover:text-[#B8F25A] transition-colors whitespace-nowrap shrink-0"
+                    className="inline-flex items-center gap-1.5 hover:text-[#3DDBB0] transition-colors whitespace-nowrap shrink-0"
                   >
                     <span>Live demo</span>
                     <ExternalLink className="h-3 w-3 opacity-60" />
@@ -180,9 +180,9 @@ export function Footer({ onNavigateSection }: FooterProps) {
                     href="https://github.com/Meetamadhu/mayfly/issues"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 hover:text-[#B8F25A] transition-colors whitespace-nowrap shrink-0"
+                    className="inline-flex items-center gap-1.5 hover:text-[#3DDBB0] transition-colors whitespace-nowrap shrink-0"
                   >
-                    <Mail className="h-3.5 w-3.5 text-[#C4B5FD]" />
+                    <Mail className="h-3.5 w-3.5 text-[#F0C27A]" />
                     <span>Contact us</span>
                     <ExternalLink className="h-3 w-3 opacity-60" />
                   </a>
@@ -192,13 +192,13 @@ export function Footer({ onNavigateSection }: FooterProps) {
 
             {/* Legal */}
             <div className="md:col-span-3">
-              <p className="font-mono text-xs text-[#F6F5F1]/50">Legal &amp; Trust</p>
-              <ul className="mt-3 space-y-2 text-sm text-[#F6F5F1]/80">
+              <p className="font-mono text-xs text-[#E6EDF7]/50">Legal &amp; Trust</p>
+              <ul className="mt-3 space-y-2 text-sm text-[#E6EDF7]/80">
                 <li>
                   <button
                     type="button"
                     onClick={() => setActiveDialog('privacy')}
-                    className="hover:text-[#B8F25A] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                    className="hover:text-[#3DDBB0] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                   >
                     Privacy Policy
                   </button>
@@ -207,7 +207,7 @@ export function Footer({ onNavigateSection }: FooterProps) {
                   <button
                     type="button"
                     onClick={() => setActiveDialog('terms')}
-                    className="hover:text-[#B8F25A] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                    className="hover:text-[#3DDBB0] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                   >
                     Terms of Service
                   </button>
@@ -216,9 +216,9 @@ export function Footer({ onNavigateSection }: FooterProps) {
                   <button
                     type="button"
                     onClick={() => setActiveDialog('security')}
-                    className="inline-flex items-center gap-1.5 hover:text-[#B8F25A] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                    className="inline-flex items-center gap-1.5 hover:text-[#3DDBB0] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                   >
-                    <Shield className="h-3.5 w-3.5 text-[#B8F25A]" />
+                    <Shield className="h-3.5 w-3.5 text-[#3DDBB0]" />
                     <span>Security Overview</span>
                   </button>
                 </li>
@@ -227,12 +227,12 @@ export function Footer({ onNavigateSection }: FooterProps) {
           </div>
 
           {/* Quiet Copyright & Back-to-top Bar */}
-          <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-6 text-xs text-[#F6F5F1]/55 sm:flex-row sm:items-center">
+          <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-6 text-xs text-[#E6EDF7]/55 sm:flex-row sm:items-center">
             <p>© {new Date().getFullYear()} Mayfly. Ephemeral preview environments for GitHub.</p>
             <button
               type="button"
               onClick={scrollToTop}
-              className="inline-flex items-center gap-1.5 rounded-md border border-white/15 px-3 py-1.5 font-mono text-xs text-[#F6F5F1]/80 hover:border-[#B8F25A]/50 hover:text-[#B8F25A] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-md border border-white/15 px-3 py-1.5 font-mono text-xs text-[#E6EDF7]/80 hover:border-[#3DDBB0]/50 hover:text-[#3DDBB0] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               <ArrowUp className="h-3.5 w-3.5" />
               <span>Back to Top</span>
@@ -252,13 +252,13 @@ export function Footer({ onNavigateSection }: FooterProps) {
             if (e.target === e.currentTarget) setActiveDialog(null);
           }}
         >
-          <div className="w-full max-w-lg rounded-xl border border-white/15 bg-[#16181C] p-6 text-[#F6F5F1] shadow-2xl">
+          <div className="w-full max-w-lg rounded-xl border border-white/15 bg-[#111C33] p-6 text-[#E6EDF7] shadow-2xl">
             <div className="flex items-start justify-between gap-4 border-b border-white/10 pb-4">
               <div>
                 <h2 id="footer-dialog-title" className="font-display text-xl font-bold">
                   {activeLegal?.title}
                 </h2>
-                <p className="mt-1 text-xs text-[#F6F5F1]/65">
+                <p className="mt-1 text-xs text-[#E6EDF7]/65">
                   {activeLegal?.subtitle}
                 </p>
               </div>
@@ -266,16 +266,16 @@ export function Footer({ onNavigateSection }: FooterProps) {
                 type="button"
                 onClick={() => setActiveDialog(null)}
                 aria-label="Close dialog"
-                className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-white/10 text-[#F6F5F1]/70 hover:bg-white/10 hover:text-white cursor-pointer"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-white/10 text-[#E6EDF7]/70 hover:bg-white/10 hover:text-white cursor-pointer"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
 
             {activeLegal && (
-              <div className="mt-5 space-y-3 text-sm leading-relaxed text-[#F6F5F1]/80">
+              <div className="mt-5 space-y-3 text-sm leading-relaxed text-[#E6EDF7]/80">
                 {activeLegal.points.map((point) => (
-                  <p key={point} className="rounded-lg border border-white/10 bg-[#111214] p-3.5 text-xs">
+                  <p key={point} className="rounded-lg border border-white/10 bg-[#0B1322] p-3.5 text-xs">
                     {point}
                   </p>
                 ))}
@@ -283,7 +283,7 @@ export function Footer({ onNavigateSection }: FooterProps) {
                   <button
                     type="button"
                     onClick={() => setActiveDialog(null)}
-                    className="rounded-md bg-[#B8F25A] px-4 py-2 text-xs font-semibold text-[#111214] hover:bg-[#c8f679] cursor-pointer"
+                    className="rounded-md bg-[#3DDBB0] px-4 py-2 text-xs font-semibold text-[#0B1322] hover:bg-[#5FE6C2] cursor-pointer"
                   >
                     Close
                   </button>

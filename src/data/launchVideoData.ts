@@ -104,7 +104,7 @@ export const KINETIC_BLADES: KineticBlade[] = [
     headline: 'A dedicated container for every pull request.',
     summary: 'Each branch compiles inside its own isolated runtime—eliminating shared staging overwrites and branch conflicts.',
     spec: 'PR #418 · container:isolated',
-    accentHex: '#B8F25A',
+    accentHex: '#3DDBB0',
     sketchType: 'branch',
   },
   {
@@ -114,7 +114,7 @@ export const KINETIC_BLADES: KineticBlade[] = [
     headline: 'Direct HTTPS preview links posted to GitHub.',
     summary: 'Reviewers, QA, and product designers open the live pull request build directly from the PR thread.',
     spec: 'mayfly.example.com/p/acme/web/418',
-    accentHex: '#93C5FD',
+    accentHex: '#7EB6FF',
     sketchType: 'container',
   },
   {
@@ -124,7 +124,7 @@ export const KINETIC_BLADES: KineticBlade[] = [
     headline: 'Idle previews scale down between reviews.',
     summary: 'When traffic stops across the inactivity window, Mayfly puts the container to sleep automatically.',
     spec: 'idle_timeout -> 0 active compute',
-    accentHex: '#C4B5FD',
+    accentHex: '#F0C27A',
     sketchType: 'sleep',
   },
   {
@@ -134,7 +134,7 @@ export const KINETIC_BLADES: KineticBlade[] = [
     headline: 'Incoming requests wake sleeping previews.',
     summary: 'Reopening a pull request URL intercepts the HTTP request and restores the preview container automatically.',
     spec: 'GET /preview -> resume container',
-    accentHex: '#B8F25A',
+    accentHex: '#3DDBB0',
     sketchType: 'wake',
   },
   {
@@ -144,7 +144,7 @@ export const KINETIC_BLADES: KineticBlade[] = [
     headline: 'Merged or closed PRs leave nothing behind.',
     summary: 'Mayfly listens for pull_request.closed and removes containers, temporary routes, and ephemeral resources.',
     spec: 'PR closed -> 0 B retained',
-    accentHex: '#93C5FD',
+    accentHex: '#7EB6FF',
     sketchType: 'cleanup',
   },
 ];
