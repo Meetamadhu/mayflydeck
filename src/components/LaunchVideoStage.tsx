@@ -339,7 +339,7 @@ export function LaunchVideoStage({
           ref={stageWrapRef}
           className="overflow-hidden rounded-2xl border border-white/15 bg-[#08101D] shadow-2xl"
         >
-          <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#08101D]">
+          <div className="relative h-[calc(56.25vw-150px)] max-h-[560px] min-h-[220px] w-full overflow-hidden bg-[#08101D]">
             {/* Ambient flowing vector wave ribbon (signature motif from reference video) */}
             <svg
               viewBox="0 0 1440 420"
