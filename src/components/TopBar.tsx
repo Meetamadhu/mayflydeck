@@ -8,6 +8,7 @@ interface TopBarProps {
 const NAV_ITEMS = [
   { id: 'launch-video', label: 'Launch Video' },
   { id: 'designs-sketches', label: 'Designs & Sketches' },
+  { id: 'working-today', label: 'Working today' },
   { id: 'economics', label: 'Economics' },
   { id: 'roadmap', label: 'Roadmap' },
 ];
@@ -59,7 +60,15 @@ export function TopBar({
         </nav>
 
         {/* Zone 3: Single primary action button */}
-        <div className="flex items-center shrink-0">
+        <div className="flex items-center gap-3 shrink-0">
+          <a
+            href="https://13-202-0-130.sslip.io"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="rounded-md border border-white/20 px-3 py-1.5 text-xs font-semibold text-[#F6F5F1] transition-colors duration-150 hover:border-[#B8F25A]/60 hover:text-[#B8F25A] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B8F25A]"
+          >
+            Live demo
+          </a>
           <button
             type="button"
             onClick={onTogglePlayVideo}

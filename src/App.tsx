@@ -4,6 +4,7 @@ import { TopBar } from './components/TopBar';
 import { LaunchVideoStage } from './components/LaunchVideoStage';
 import { DesignsAndSketches } from './components/DesignsAndSketches';
 import { GitHubPrStatsProof } from './components/GitHubPrStatsProof';
+import { WorkingToday } from './components/WorkingToday';
 import { LaunchDetails } from './components/LaunchDetails';
 import { Footer } from './components/Footer';
 import { SectionDotNav } from './components/SectionDotNav';
@@ -142,6 +143,7 @@ export default function App() {
           onJumpToDesigns={() => navigateToSection('designs-sketches')}
         />
         <DesignsAndSketches />
+        <WorkingToday />
         <GitHubPrStatsProof />
         <LaunchDetails
           onReplayVideo={() => {

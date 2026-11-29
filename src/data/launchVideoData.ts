@@ -113,7 +113,7 @@ export const KINETIC_BLADES: KineticBlade[] = [
     label: 'Shareable URLs',
     headline: 'Direct HTTPS preview links posted to GitHub.',
     summary: 'Reviewers, QA, and product designers open the live pull request build directly from the PR thread.',
-    spec: 'https://pr-418.mayfly.app',
+    spec: 'mayfly.example.com/p/acme/web/418',
     accentHex: '#93C5FD',
     sketchType: 'container',
   },
@@ -177,8 +177,8 @@ export const WORKFLOW_STEPS: WorkflowStep[] = [
     label: 'Webhook',
     shortTitle: 'Webhook',
     eventTag: 'github.webhook',
-    description: 'Mayfly GitHub App receives the signed webhook event and resolves the repository config.',
-    payloadSnippet: 'POST /hooks/github · event: pull_request · hmac-sha256 verified',
+    description: 'Mayfly receives the signed GitHub webhook, checks the signature, and checks the repository is allowed.',
+    payloadSnippet: 'POST /api/webhooks/github · event: pull_request · hmac-sha256 verified',
     accentColor: 'lavender',
   },
   {
@@ -188,7 +188,7 @@ export const WORKFLOW_STEPS: WorkflowStep[] = [
     shortTitle: 'Container Build',
     eventTag: 'builder.isolated',
     description: 'Pull request code builds inside an isolated ephemeral container.',
-    payloadSnippet: 'docker build --tag mayfly/acme-web:pr-418 · isolated layer cache',
+    payloadSnippet: 'docker build -t mayfly-pr-acme-web-418:9f3a1c2 · repository Dockerfile',
     accentColor: 'lime',
   },
   {
@@ -198,7 +198,7 @@ export const WORKFLOW_STEPS: WorkflowStep[] = [
     shortTitle: 'Preview URL',
     eventTag: 'route.provisioned',
     description: 'Mayfly generates a shareable HTTPS URL and comments it onto the GitHub pull request.',
-    payloadSnippet: 'https://pr-418.acme-web.mayfly.app -> container:8080',
+    payloadSnippet: 'https://mayfly.example.com/p/acme/web/418 -> container:3000',
     accentColor: 'lime',
   },
   {
@@ -228,7 +228,7 @@ export const WORKFLOW_STEPS: WorkflowStep[] = [
     shortTitle: 'Auto Wake',
     eventTag: 'http.request_wake',
     description: 'Revisiting the preview URL triggers automatic wake-up back into serving state.',
-    payloadSnippet: 'Incoming GET https://pr-418.acme-web.mayfly.app -> waking container',
+    payloadSnippet: 'Incoming GET https://mayfly.example.com/p/acme/web/418 -> waking container',
     accentColor: 'lime',
   },
   {
@@ -273,7 +273,7 @@ export const INITIAL_SHOWCASE_ENVS: ShowcaseEnvironment[] = [
     prNumber: 418,
     branch: 'feat/checkout-rework',
     commitSha: '9f3a1c2',
-    previewUrl: 'https://pr-418.web-store.mayfly.app',
+    previewUrl: 'https://mayfly.example.com/p/acme/web-store/418',
     status: 'Running',
     cpuUsage: '0.24 vCPU',
     memoryUsage: '312 MB',
@@ -285,7 +285,7 @@ export const INITIAL_SHOWCASE_ENVS: ShowcaseEnvironment[] = [
     prNumber: 415,
     branch: 'fix/cart-discount-edge',
     commitSha: '4d82b10',
-    previewUrl: 'https://pr-415.web-store.mayfly.app',
+    previewUrl: 'https://mayfly.example.com/p/acme/web-store/415',
     status: 'Sleeping',
     cpuUsage: '0.00 vCPU',
     memoryUsage: '0 MB',
@@ -297,7 +297,7 @@ export const INITIAL_SHOWCASE_ENVS: ShowcaseEnvironment[] = [
     prNumber: 109,
     branch: 'feat/webhook-retries',
     commitSha: 'c17e90a',
-    previewUrl: 'https://pr-109.api-core.mayfly.app',
+    previewUrl: 'https://mayfly.example.com/p/acme/api-core/109',
     status: 'Running',
     cpuUsage: '0.18 vCPU',
     memoryUsage: '240 MB',
@@ -309,7 +309,7 @@ export const INITIAL_SHOWCASE_ENVS: ShowcaseEnvironment[] = [
     prNumber: 104,
     branch: 'chore/rate-limit-headers',
     commitSha: '7b55e44',
-    previewUrl: 'https://pr-104.api-core.mayfly.app',
+    previewUrl: 'https://mayfly.example.com/p/acme/api-core/104',
     status: 'Sleeping',
     cpuUsage: '0.00 vCPU',
     memoryUsage: '0 MB',
@@ -380,6 +380,9 @@ export const TARGET_SEGMENTS: TargetSegment[] = [
 export interface PricingTier {
   id: string;
   name: string;
+  /** The price as shown on the card, and what it is per. */
+  price: string;
+  per: string;
   audience: string;
   tierLabel: string;
   summary: string;
@@ -387,56 +390,50 @@ export interface PricingTier {
   accent: 'neutral' | 'blue' | 'lime' | 'lavender';
 }
 
+/** The same three plans as the Pricing page in the Mayfly app (demo pricing: nothing is charged yet). */
 export const PRICING_TIERS: PricingTier[] = [
   {
-    id: 'free',
-    name: 'Free',
-    audience: 'Individual developers',
-    tierLabel: 'Proposed Entry Tier',
-    summary: 'Explore automated GitHub pull request previews on personal repositories and small experiments.',
+    id: 'sandbox',
+    name: 'Sandbox',
+    price: '₹0',
+    per: 'a month',
+    audience: 'Trying Mayfly on one project',
+    tierLabel: 'Free',
+    summary: 'Every pull request gets its own preview, with a monthly allowance of awake time. No card needed.',
     highlights: [
-      'GitHub App PR webhook integration',
-      'Isolated container previews',
-      'Automatic sleep and cleanup',
+      '30 awake hours a month included',
+      '2 previews at a time, 1 repository',
+      'Small or Standard preview sizes',
     ],
     accent: 'neutral',
   },
   {
-    id: 'pro',
-    name: 'Pro',
-    audience: 'Small development teams',
-    tierLabel: 'Proposed Team Tier',
-    summary: 'Built for fast-moving product squads running concurrent pull request reviews every day.',
+    id: 'payg',
+    name: 'Pay as you go',
+    price: '₹5',
+    per: 'per awake hour',
+    audience: 'Teams opening pull requests every day',
+    tierLabel: 'Usage-based',
+    summary: 'Pay only while someone is looking at a preview, billed by the second. Asleep previews are free.',
     highlights: [
-      'Higher concurrent preview capacity',
-      'Configurable inactivity sleep rules',
-      'Repository-level cost visibility',
-    ],
-    accent: 'blue',
-  },
-  {
-    id: 'business',
-    name: 'Business',
-    audience: 'Growing organizations',
-    tierLabel: 'Proposed Org Tier',
-    summary: 'Multi-repository preview orchestration with team controls and lifecycle governance.',
-    highlights: [
-      'Organization-wide GitHub policy defaults',
-      'Shared resource utilization reporting',
-      'Priority container build concurrency',
+      'Small ₹2.50/hr, Standard ₹5/hr, Large ₹10/hr',
+      'Unlimited previews and repositories, no seat fees',
+      'Prepaid credit through Razorpay (UPI, cards, net banking)',
     ],
     accent: 'lime',
   },
   {
     id: 'enterprise',
     name: 'Enterprise',
-    audience: 'Custom infrastructure & support requirements',
-    tierLabel: 'Proposed Custom Tier',
-    summary: 'Tailored deployment topologies, security reviews, and dedicated engineering onboarding.',
+    price: 'Custom',
+    per: 'rates and terms',
+    audience: 'Many teams and repositories',
+    tierLabel: 'Custom',
+    summary: 'Volume rates, Mayfly running on your own servers, and help setting it up.',
     highlights: [
-      'Custom infrastructure integration options',
-      'Dedicated onboarding and SLA alignment',
-      'Custom billing and procurement terms',
+      'Everything in Pay as you go',
+      'Lower hourly rates at volume',
+      'Setup help and support',
     ],
     accent: 'lavender',
   },
@@ -456,10 +453,10 @@ export const ROADMAP_PHASES: RoadmapPhase[] = [
     phase: 'Phase 1',
     title: 'Core platform and product validation',
     horizon: 'Foundation',
-    focus: 'Establish reliable GitHub webhook ingestion, isolated container builds, and automated sleep/wake/cleanup.',
+    focus: 'Built: GitHub webhook handling, isolated container builds, and automatic sleep, wake and cleanup, running on an AWS test server.',
     milestones: [
-      'GitHub App PR lifecycle engine',
-      'Automated container build & preview URL routing',
+      'GitHub webhook PR lifecycle engine',
+      'Container builds and a preview link on every pull request',
       'Idle sleep, on-demand wake, and PR-close cleanup',
     ],
     color: 'lime',
@@ -480,10 +477,10 @@ export const ROADMAP_PHASES: RoadmapPhase[] = [
     phase: 'Phase 3',
     title: 'Monetization and integrations',
     horizon: 'Commercial Launch',
-    focus: 'Launch GitHub Marketplace distribution, tiered subscriptions, and optional usage-based infrastructure billing.',
+    focus: 'Turn on usage-based billing for real, add integrations, and reach teams where they look for developer tools.',
     milestones: [
-      'GitHub Marketplace public listing',
-      'Free, Pro, and Business subscription activation',
+      'Sandbox, Pay as you go and Enterprise plans (built; demo pricing today)',
+      'Razorpay prepaid credit taken live (built; test mode today)',
       'Expanded stack templates & notification integrations',
     ],
     color: 'lavender',

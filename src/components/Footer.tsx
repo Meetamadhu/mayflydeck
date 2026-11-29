@@ -1,8 +1,8 @@
-import { type FormEvent, useEffect, useState } from 'react';
-import { ArrowUp, Check, ExternalLink, GitBranch, Mail, Shield, X } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { ArrowUp, ExternalLink, GitBranch, Mail, Shield, X } from 'lucide-react';
 import { MayflyLogo } from './MayflyLogo';
 
-type FooterDialogType = 'privacy' | 'terms' | 'security' | 'contact' | null;
+type FooterDialogType = 'privacy' | 'terms' | 'security' | null;
 
 interface FooterProps {
   onNavigateSection: (sectionId: string) => void;
@@ -25,17 +25,17 @@ const LEGAL_COPY: Record<
     title: 'Terms of Service',
     subtitle: 'Illustrative pre-launch terms for pilot and commercial previews',
     points: [
-      'Subscription tiers and optional usage-based compute billing apply per connected GitHub organization according to selected workspace limits.',
+      'Pricing is usage-based: Sandbox is free with 30 awake hours a month, Pay as you go is billed per awake hour, and Enterprise is agreed case by case. Pricing in the current build is a demo and nothing is charged.',
       'Customers retain full ownership of source code, container images, and application data deployed inside isolated previews.',
       'Preview URLs are intended for development, QA, and stakeholder review workflows prior to production release.',
     ],
   },
   security: {
     title: 'Security & Isolation',
-    subtitle: 'Container boundaries and least-privilege GitHub access',
+    subtitle: 'Locked-down containers and checked GitHub events',
     points: [
       'Each pull request builds and runs inside an isolated container environment rather than a shared staging server.',
-      'GitHub App permissions follow least-privilege repository scopes for pull request status checks, webhook events, and preview URL comments.',
+      'Mayfly connects to GitHub with a token and a webhook: every webhook is checked against its signature, only allowed repositories are built, and pull requests from forks are refused.',
       'Idle containers transition automatically to sleep mode with zero active compute until accessed via an authorized preview request.',
     ],
   },
@@ -43,11 +43,6 @@ const LEGAL_COPY: Record<
 
 export function Footer({ onNavigateSection }: FooterProps) {
   const [activeDialog, setActiveDialog] = useState<FooterDialogType>(null);
-  const [email, setEmail] = useState('');
-  const [orgName, setOrgName] = useState('');
-  const [message, setMessage] = useState('');
-  const [formError, setFormError] = useState<string | null>(null);
-  const [submitted, setSubmitted] = useState(false);
 
   useEffect(() => {
     if (!activeDialog) return;
@@ -68,32 +63,7 @@ export function Footer({ onNavigateSection }: FooterProps) {
     });
   };
 
-  const openContact = () => {
-    setFormError(null);
-    setSubmitted(false);
-    setActiveDialog('contact');
-  };
-
-  const handleContactSubmit = (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    const trimmedEmail = email.trim();
-    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-    if (!emailPattern.test(trimmedEmail)) {
-      setFormError('Please enter a valid work email address.');
-      return;
-    }
-    if (message.trim().length < 10) {
-      setFormError('Please share a brief note (at least 10 characters) about your team or PR workflow.');
-      return;
-    }
-
-    setFormError(null);
-    setSubmitted(true);
-  };
-
-  const activeLegal =
-    activeDialog && activeDialog !== 'contact' ? LEGAL_COPY[activeDialog] : null;
+  const activeLegal = activeDialog ? LEGAL_COPY[activeDialog] : null;
 
   return (
     <>
@@ -142,10 +112,19 @@ export function Footer({ onNavigateSection }: FooterProps) {
                 <li>
                   <button
                     type="button"
+                    onClick={() => onNavigateSection('working-today')}
+                    className="hover:text-[#B8F25A] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                  >
+                    Working today
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
                     onClick={() => onNavigateSection('pr-social-proof')}
                     className="hover:text-[#B8F25A] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                   >
-                    PR Activity Proof
+                    Sample activity
                   </button>
                 </li>
                 <li>
@@ -175,7 +154,7 @@ export function Footer({ onNavigateSection }: FooterProps) {
               <ul className="mt-3 space-y-2 text-sm text-[#F6F5F1]/80">
                 <li>
                   <a
-                    href="https://github.com/mayfly-dev/mayfly"
+                    href="https://github.com/Meetamadhu/mayfly"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 hover:text-[#B8F25A] transition-colors whitespace-nowrap shrink-0"
@@ -187,24 +166,26 @@ export function Footer({ onNavigateSection }: FooterProps) {
                 </li>
                 <li>
                   <a
-                    href="https://github.com/marketplace"
+                    href="https://13-202-0-130.sslip.io"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 hover:text-[#B8F25A] transition-colors whitespace-nowrap shrink-0"
                   >
-                    <span>GitHub Marketplace</span>
+                    <span>Live demo</span>
                     <ExternalLink className="h-3 w-3 opacity-60" />
                   </a>
                 </li>
                 <li>
-                  <button
-                    type="button"
-                    onClick={openContact}
-                    className="inline-flex items-center gap-1.5 hover:text-[#B8F25A] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                  <a
+                    href="https://github.com/Meetamadhu/mayfly/issues"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 hover:text-[#B8F25A] transition-colors whitespace-nowrap shrink-0"
                   >
                     <Mail className="h-3.5 w-3.5 text-[#C4B5FD]" />
-                    <span>Contact Us</span>
-                  </button>
+                    <span>Contact us</span>
+                    <ExternalLink className="h-3 w-3 opacity-60" />
+                  </a>
                 </li>
               </ul>
             </div>
@@ -260,7 +241,7 @@ export function Footer({ onNavigateSection }: FooterProps) {
         </div>
       </footer>
 
-      {/* Accessible Legal & Contact Modal */}
+      {/* Accessible Legal Modal */}
       {activeDialog && (
         <div
           role="dialog"
@@ -275,12 +256,10 @@ export function Footer({ onNavigateSection }: FooterProps) {
             <div className="flex items-start justify-between gap-4 border-b border-white/10 pb-4">
               <div>
                 <h2 id="footer-dialog-title" className="font-display text-xl font-bold">
-                  {activeDialog === 'contact' ? 'Contact Mayfly' : activeLegal?.title}
+                  {activeLegal?.title}
                 </h2>
                 <p className="mt-1 text-xs text-[#F6F5F1]/65">
-                  {activeDialog === 'contact'
-                    ? 'Request pilot onboarding or share your GitHub pull request workflow.'
-                    : activeLegal?.subtitle}
+                  {activeLegal?.subtitle}
                 </p>
               </div>
               <button
@@ -312,104 +291,6 @@ export function Footer({ onNavigateSection }: FooterProps) {
               </div>
             )}
 
-            {activeDialog === 'contact' && (
-              <div className="mt-5">
-                {submitted ? (
-                  <div className="rounded-lg border border-[#B8F25A]/40 bg-[#111214] p-5">
-                    <div className="flex items-center gap-2 font-display text-base font-bold text-[#B8F25A]">
-                      <Check className="h-4 w-4" />
-                      <span>Inquiry recorded</span>
-                    </div>
-                    <p className="mt-2 text-xs leading-relaxed text-[#F6F5F1]/80">
-                      Thank you. Your note from <span className="font-mono">{email.trim()}</span>
-                      {orgName.trim() ? ` (${orgName.trim()})` : ''} has been logged for pilot
-                      follow-up.
-                    </p>
-                    <div className="mt-4 flex justify-end">
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setActiveDialog(null);
-                          setEmail('');
-                          setOrgName('');
-                          setMessage('');
-                          setSubmitted(false);
-                        }}
-                        className="rounded-md bg-[#B8F25A] px-4 py-2 text-xs font-semibold text-[#111214] hover:bg-[#c8f679] cursor-pointer"
-                      >
-                        Done
-                      </button>
-                    </div>
-                  </div>
-                ) : (
-                  <form onSubmit={handleContactSubmit} noValidate className="space-y-4">
-                    <div>
-                      <label htmlFor="contact-email" className="block font-mono text-xs text-[#F6F5F1]/75">
-                        Work Email
-                      </label>
-                      <input
-                        id="contact-email"
-                        type="email"
-                        required
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
-                        placeholder="team@company.dev"
-                        className="mt-1.5 w-full rounded-md border border-white/15 bg-[#111214] px-3 py-2 text-sm text-[#F6F5F1] placeholder:text-[#F6F5F1]/35 focus:border-[#B8F25A] focus:outline-none"
-                      />
-                    </div>
-                    <div>
-                      <label htmlFor="contact-org" className="block font-mono text-xs text-[#F6F5F1]/75">
-                        GitHub Organization (optional)
-                      </label>
-                      <input
-                        id="contact-org"
-                        type="text"
-                        value={orgName}
-                        onChange={(e) => setOrgName(e.target.value)}
-                        placeholder="acme-engineering"
-                        className="mt-1.5 w-full rounded-md border border-white/15 bg-[#111214] px-3 py-2 text-sm text-[#F6F5F1] placeholder:text-[#F6F5F1]/35 focus:border-[#B8F25A] focus:outline-none"
-                      />
-                    </div>
-                    <div>
-                      <label htmlFor="contact-msg" className="block font-mono text-xs text-[#F6F5F1]/75">
-                        How can we help?
-                      </label>
-                      <textarea
-                        id="contact-msg"
-                        rows={3}
-                        required
-                        value={message}
-                        onChange={(e) => setMessage(e.target.value)}
-                        placeholder="Tell us about your staging bottlenecks or pilot interest..."
-                        className="mt-1.5 w-full rounded-md border border-white/15 bg-[#111214] px-3 py-2 text-sm text-[#F6F5F1] placeholder:text-[#F6F5F1]/35 focus:border-[#B8F25A] focus:outline-none"
-                      />
-                    </div>
-
-                    {formError && (
-                      <p role="alert" className="font-mono text-xs text-red-300">
-                        {formError}
-                      </p>
-                    )}
-
-                    <div className="flex items-center justify-end gap-2 pt-1">
-                      <button
-                        type="button"
-                        onClick={() => setActiveDialog(null)}
-                        className="rounded-md border border-white/15 px-3.5 py-2 text-xs text-[#F6F5F1]/75 hover:bg-white/10 cursor-pointer"
-                      >
-                        Cancel
-                      </button>
-                      <button
-                        type="submit"
-                        className="rounded-md bg-[#B8F25A] px-4 py-2 text-xs font-semibold text-[#111214] hover:bg-[#c8f679] cursor-pointer"
-                      >
-                        Send Message
-                      </button>
-                    </div>
-                  </form>
-                )}
-              </div>
-            )}
           </div>
         </div>
       )}

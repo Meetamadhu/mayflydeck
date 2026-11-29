@@ -346,9 +346,9 @@ export function DesignsAndSketches() {
 
                     {/* 3 Isolated Containers */}
                     {[
-                      { y: 26, title: 'Container PR #412', url: 'pr-412.mayfly.app', fill: '#BFDBFE' },
-                      { y: 122, title: 'Container PR #418', url: 'pr-418.mayfly.app', fill: '#B8F25A' },
-                      { y: 218, title: 'Container PR #421', url: 'pr-421.mayfly.app', fill: '#DDD6FE' },
+                      { y: 26, title: 'Container PR #412', url: '/p/acme/web/412', fill: '#BFDBFE' },
+                      { y: 122, title: 'Container PR #418', url: '/p/acme/web/418', fill: '#B8F25A' },
+                      { y: 218, title: 'Container PR #421', url: '/p/acme/web/421', fill: '#DDD6FE' },
                     ].map((box) => (
                       <g key={box.title}>
                         <rect x="290" y={box.y} width="220" height="60" rx="6" fill={box.fill} stroke="#111214" strokeWidth="2" className="sketch-ink-line" />
@@ -407,10 +407,10 @@ export function DesignsAndSketches() {
                         <rect x="48" y={y} width="584" height="36" rx="4" stroke="#111214" strokeWidth="1.4" strokeDasharray={idx === 1 ? '4 3' : undefined} className="sketch-ink-line" />
                         <text x="64" y={y + 22} fill="#111214" fontSize="11" fontFamily="JetBrains Mono">
                           {idx === 0
-                            ? 'PR #418 · Running · https://pr-418.mayfly.app · $0.05/hr'
+                            ? 'PR #418 · Running · /p/acme/web/418 · $0.05/hr'
                             : idx === 1
                             ? 'PR #415 · Sleeping · URL retained · $0.00/hr'
-                            : 'PR #109 · Running · https://pr-109.mayfly.app · $0.05/hr'}
+                            : 'PR #109 · Running · /p/acme/api/109 · $0.05/hr'}
                         </text>
                       </g>
                     ))}
@@ -461,11 +461,23 @@ export function DesignsAndSketches() {
           <div className="flex flex-wrap items-end justify-between gap-6">
             <div>
               <p className="font-mono text-xs tracking-wide text-[#B8F25A]">
-                Product UI Design · Interactive Prototype
+                Design concept · sample data
               </p>
               <h2 className="mt-2 font-display text-3xl font-bold tracking-tight sm:text-4xl">
-                Conceptual Mayfly control plane.
+                A concept for the Mayfly console.
               </h2>
+              <p className="mt-2 max-w-xl text-sm text-[#F6F5F1]/65">
+                An early design, not the shipped screen. The real board, admin and Cost pages are on the{' '}
+                <a
+                  href="https://13-202-0-130.sslip.io/board"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#B8F25A] underline underline-offset-2 hover:text-[#c8f679]"
+                >
+                  live demo
+                </a>
+                .
+              </p>
             </div>
             <div className="flex items-center gap-2">
               {(['all', 'acme/web-store', 'acme/api-core'] as const).map((repo) => (
@@ -489,7 +501,7 @@ export function DesignsAndSketches() {
             <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 bg-[#111214] px-5 py-3 font-mono text-xs text-[#F6F5F1]/75">
               <span className="inline-flex items-center gap-2">
                 <Globe className="h-3.5 w-3.5 text-[#B8F25A]" />
-                <span>app.mayfly.dev/org/acme/environments</span>
+                <span>mayfly.example.com/admin</span>
               </span>
               <span className="inline-flex items-center gap-2 text-[#93C5FD]">
                 <GitBranch className="h-3.5 w-3.5" />

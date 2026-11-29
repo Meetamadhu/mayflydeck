@@ -568,23 +568,23 @@ export function LaunchDetails({ onReplayVideo }: LaunchDetailsProps) {
           {/* Proposed Subscription Tiers */}
           <div id="business-model" className="scroll-mt-4">
             <p className="ld-biz-head font-mono text-xs tracking-wide text-[#C4B5FD]">
-              Business Model · Proposed Tiers
+              Business Model · Plans
             </p>
             <h2 className="ld-biz-head mt-2 font-display text-3xl font-bold tracking-tight sm:text-4xl">
-              Subscription tiers plus optional usage-based infrastructure billing.
+              Pay for the hours someone is looking.
             </h2>
             <p className="ld-biz-head mt-2 text-xs text-[#F6F5F1]/60">
-              Proposed commercial packaging; finalized pricing will follow pilot validation.
+              The same plans as the Pricing page in the Mayfly app. Demo pricing for now: nothing is charged, and final prices will follow pilot customers.
             </p>
 
             <div id="business-model-area">
               <SectionProgressBar
                 progress={sectionProgress['business-model']}
                 tone="dark"
-                label="03 · Business Model · Proposed Tiers"
+                label="03 · Business Model · Plans"
               />
 
-              <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {PRICING_TIERS.map((tier) => (
                   <div
                     key={tier.id}
@@ -602,6 +602,10 @@ export function LaunchDetails({ onReplayVideo }: LaunchDetailsProps) {
                       <div>
                         <span className="font-mono text-[11px] text-[#B8F25A]">{tier.tierLabel}</span>
                         <h3 className="mt-2 font-display text-2xl font-bold">{tier.name}</h3>
+                        <p className="mt-2 flex items-baseline gap-1.5">
+                          <span className="font-display text-3xl font-bold tracking-tight text-[#F6F5F1]">{tier.price}</span>
+                          <span className="text-xs text-[#F6F5F1]/60">{tier.per}</span>
+                        </p>
                         <p className="mt-1 text-sm text-[#F6F5F1]/85">{tier.audience}</p>
                         <p className="mt-3 text-xs leading-relaxed text-[#F6F5F1]/65">{tier.summary}</p>
                       </div>
@@ -634,7 +638,7 @@ export function LaunchDetails({ onReplayVideo }: LaunchDetailsProps) {
               </div>
               <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
                 {[
-                  'GitHub Marketplace distribution',
+                  'GitHub Marketplace (as a GitHub App)',
                   'Developer communities',
                   'Product Hunt launch',
                   'Technical content marketing',
