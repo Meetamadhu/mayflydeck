@@ -6,10 +6,3 @@ coverage/
 *.log
 .env*
 !.env.example
-
-# Generated recordings and video exports
-output/
-*.mp4
-*.webm
-*.mov
-*.avi

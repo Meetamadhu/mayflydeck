@@ -1,65 +1,77 @@
-import { useLayoutEffect, useRef } from 'react';
-
 interface MayflyLogoProps {
   className?: string;
-  animate?: boolean;
   animateStrokes?: boolean;
   tone?: 'dark' | 'light';
 }
 
 export function MayflyLogo({
   className = 'h-12 w-12',
-  animate = true,
-  animateStrokes,
+  animateStrokes = false,
   tone = 'dark',
 }: MayflyLogoProps) {
-  const shouldAnimate = animateStrokes ?? animate;
-  const ink = tone === 'dark' ? '#F6F5F1' : '#0c1a16';
-  const mint = '#3cc79c';
-  const frameRef = useRef<SVGPathElement>(null);
-  const letterRef = useRef<SVGPathElement>(null);
-
-  useLayoutEffect(() => {
-    if (!shouldAnimate) return;
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced) return;
-
-    [frameRef.current, letterRef.current].forEach((path) => {
-      if (!path) return;
-      const len = path.getTotalLength();
-      path.style.strokeDasharray = `${len}`;
-      path.style.strokeDashoffset = `${len}`;
-    });
-  }, [shouldAnimate]);
+  const strokePrimary = tone === 'dark' ? '#F6F5F1' : '#111214';
+  const accentStroke = '#B8F25A';
+  const secondaryStroke = '#C4B5FD';
 
   return (
     <svg
-      viewBox="84 64 364 364"
+      viewBox="0 0 64 64"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
-      className={`mayfly-logo overflow-visible ${shouldAnimate ? 'mayfly-logo--live' : ''} ${className}`}
-      aria-label="Mayfly"
+      className={className}
+      aria-label="Mayfly geometric emblem"
     >
-      <g fill="none" stroke={ink} strokeLinecap="round" strokeLinejoin="round">
-        <path
-          ref={frameRef}
-          d="M305 103 H207 A100 100 0 0 0 107 203 V310 A100 100 0 0 0 207 410 H313 A100 100 0 0 0 413 310 V205"
-          strokeWidth="34"
-          className="mayfly-logo__stroke mayfly-logo__stroke--frame"
-        />
-        <path
-          ref={letterRef}
-          d="M178 218 V296 M178 257 A40 40 0 0 1 258 257 V296 M258 257 A40 40 0 0 1 338 257 V296"
-          strokeWidth="40"
-          className="mayfly-logo__stroke mayfly-logo__stroke--letter"
-        />
-      </g>
-      <g fill={mint} className="mayfly-logo__trail">
-        <circle className="mayfly-logo__spark" cx="347.5" cy="164" r="25" />
-        <circle className="mayfly-logo__spark" cx="385" cy="130" r="14.5" />
-        <circle className="mayfly-logo__spark" cx="414" cy="104.5" r="11" />
-        <circle className="mayfly-logo__spark" cx="437.5" cy="85" r="7.5" />
-      </g>
+      {/* Outer upper wings */}
+      <path
+        d="M32 30C27 16 14 10 6 14C8 24 17 31 32 30Z"
+        stroke={accentStroke}
+        strokeWidth="2.2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className={animateStrokes ? 'mayfly-draw-path' : ''}
+      />
+      <path
+        d="M32 30C37 16 50 10 58 14C56 24 47 31 32 30Z"
+        stroke={accentStroke}
+        strokeWidth="2.2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className={animateStrokes ? 'mayfly-draw-path' : ''}
+      />
+      {/* Lower ephemeral secondary wings */}
+      <path
+        d="M32 34C24 34 15 39 14 46C22 46 28 41 32 34Z"
+        stroke={secondaryStroke}
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className={animateStrokes ? 'mayfly-draw-path' : ''}
+      />
+      <path
+        d="M32 34C40 34 49 39 50 46C42 46 36 41 32 34Z"
+        stroke={secondaryStroke}
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className={animateStrokes ? 'mayfly-draw-path' : ''}
+      />
+      {/* Central axis & ephemeral tail filaments */}
+      <path
+        d="M32 18V48M32 48L26 57M32 48L38 57"
+        stroke={strokePrimary}
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className={animateStrokes ? 'mayfly-draw-path' : ''}
+      />
+      <circle
+        cx="32"
+        cy="31"
+        r="3.2"
+        fill={accentStroke}
+        stroke={strokePrimary}
+        strokeWidth="1.5"
+      />
     </svg>
   );
 }

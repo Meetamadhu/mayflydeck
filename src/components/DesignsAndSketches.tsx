@@ -17,6 +17,8 @@ import {
   KINETIC_BLADES,
   ShowcaseEnvironment,
 } from '../data/launchVideoData';
+import { AmbientGlow } from './AmbientGlow';
+import { SectionTip } from './SectionTip';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -43,7 +45,7 @@ export function DesignsAndSketches() {
         gsap.set(p, { strokeDasharray: len, strokeDashoffset: len });
         gsap.to(p, {
           strokeDashoffset: 0,
-          duration: 0.35,
+          duration: 0.9,
           ease: 'power2.out',
           stagger: 0.05,
         });
@@ -101,8 +103,9 @@ export function DesignsAndSketches() {
       {/* ================================================================= */}
       {/* A. KINETIC BLADE MOTION STUDY (INSPIRED BY UPLOADED VIDEO)        */}
       {/* ================================================================= */}
-      <section className="border-t border-white/10 bg-[#16181C] py-20 text-[#F6F5F1]">
-        <div className="mx-auto max-w-[1840px] px-4 sm:px-6 lg:px-8">
+      <section className="relative snap-start border-t border-white/10 bg-[#16181C] py-20 text-[#F6F5F1]">
+        <AmbientGlow variant="studio" />
+        <div className="relative z-10 mx-auto max-w-[1360px] px-6 lg:px-10">
           <div className="flex flex-wrap items-end justify-between gap-6">
             <div>
               <p className="font-mono text-xs tracking-wide text-[#C4B5FD]">
@@ -153,7 +156,7 @@ export function DesignsAndSketches() {
                     type="button"
                     onMouseEnter={() => setActiveBladeId(blade.id)}
                     onClick={() => setActiveBladeId(blade.id)}
-                    className="group relative flex flex-col justify-between overflow-hidden rounded-xl border p-5 text-left transition-all duration-200 ease-out cursor-pointer focus-visible:outline-2 focus-visible:outline-[#B8F25A]"
+                    className="group relative flex flex-col justify-between overflow-hidden rounded-xl border p-5 text-left transition-all duration-500 ease-out cursor-pointer focus-visible:outline-2 focus-visible:outline-[#B8F25A]"
                     style={{
                       flex: isOpen ? 3.5 : 1,
                       borderColor: isOpen ? blade.accentHex : 'rgba(255,255,255,0.12)',
@@ -241,14 +244,21 @@ export function DesignsAndSketches() {
               })}
             </div>
           </div>
+          <SectionTip
+            sectionLabel="Kinetic Blades"
+            tone="dark"
+            className="mt-5"
+            tip="Hover or click any blade to expand its architectural schematic and inspect how PR lifecycle stages fit together."
+          />
         </div>
       </section>
 
       {/* ================================================================= */}
       {/* B. HAND-DRAWN ARCHITECTURAL & UI SKETCHBOOK (OFF-WHITE DRAFTING)  */}
       {/* ================================================================= */}
-      <section className="border-t border-black/10 bg-[#F6F5F1] py-20 text-[#111214] lg:py-28">
-        <div className="mx-auto max-w-[1840px] px-4 sm:px-6 lg:px-8">
+      <section className="relative snap-start border-t border-black/10 bg-[#F6F5F1] py-20 text-[#111214] lg:py-28">
+        <AmbientGlow variant="drafting" />
+        <div className="relative z-10 mx-auto max-w-[1360px] px-6 lg:px-10">
           <div className="flex flex-wrap items-end justify-between gap-6">
             <div>
               <p className="font-mono text-xs tracking-wide text-[#111214]/60">
@@ -433,14 +443,21 @@ export function DesignsAndSketches() {
               </div>
             </div>
           </div>
+          <SectionTip
+            sectionLabel="System Blueprints"
+            tone="light"
+            className="mt-6"
+            tip="Switch between the four hand-drawn schematics on the left or click Replay Ink Sketch to watch the vector stroke-draw animation."
+          />
         </div>
       </section>
 
       {/* ================================================================= */}
       {/* C. INTERACTIVE CONCEPTUAL CONSOLE UI DESIGN (DARK CHARCOAL)       */}
       {/* ================================================================= */}
-      <section className="border-t border-white/10 bg-[#111214] py-20 text-[#F6F5F1]">
-        <div className="mx-auto max-w-[1840px] px-4 sm:px-6 lg:px-8">
+      <section className="relative snap-start border-t border-white/10 bg-[#111214] py-20 text-[#F6F5F1]">
+        <AmbientGlow variant="proof" />
+        <div className="relative z-10 mx-auto max-w-[1360px] px-6 lg:px-10">
           <div className="flex flex-wrap items-end justify-between gap-6">
             <div>
               <p className="font-mono text-xs tracking-wide text-[#B8F25A]">
@@ -556,6 +573,12 @@ export function DesignsAndSketches() {
               )}
             </div>
           </div>
+          <SectionTip
+            sectionLabel="Control Plane Prototype"
+            tone="dark"
+            className="mt-5"
+            tip="Filter by repository, toggle any environment between Running and Sleeping to compare hourly compute, or remove and restore preview rows."
+          />
         </div>
       </section>
     </div>

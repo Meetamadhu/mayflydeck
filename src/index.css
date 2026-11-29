@@ -37,69 +37,8 @@
   will-change: transform, opacity;
 }
 
-.mayfly-logo--live .mayfly-logo__stroke--frame {
-  animation: mayfly-stroke-draw 0.7s ease-out forwards;
-}
-
-.mayfly-logo--live .mayfly-logo__stroke--letter {
-  animation: mayfly-stroke-draw 0.55s 0.18s ease-out both;
-}
-
-.mayfly-logo--live .mayfly-logo__spark {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: mayfly-spark-drift 2.4s ease-in-out infinite;
-}
-
-.mayfly-logo--live .mayfly-logo__spark:nth-child(1) {
-  animation-delay: 0.45s;
-}
-
-.mayfly-logo--live .mayfly-logo__spark:nth-child(2) {
-  animation-delay: 0.62s;
-}
-
-.mayfly-logo--live .mayfly-logo__spark:nth-child(3) {
-  animation-delay: 0.78s;
-}
-
-.mayfly-logo--live .mayfly-logo__spark:nth-child(4) {
-  animation-delay: 0.92s;
-}
-
-@keyframes mayfly-stroke-draw {
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-
-@keyframes mayfly-spark-drift {
-  0%,
-  100% {
-    transform: translate(0, 0) scale(1);
-    opacity: 1;
-  }
-  45% {
-    transform: translate(10px, -12px) scale(1.12);
-    opacity: 0.9;
-  }
-  70% {
-    transform: translate(18px, -22px) scale(0.72);
-    opacity: 0.25;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-
-  .mayfly-logo--live .mayfly-logo__stroke,
-  .mayfly-logo--live .mayfly-logo__spark {
-    animation: none !important;
-    stroke-dasharray: none !important;
-    stroke-dashoffset: 0 !important;
-    transform: none !important;
-    opacity: 1 !important;
   }
 }

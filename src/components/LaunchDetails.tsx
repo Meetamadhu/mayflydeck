@@ -1,13 +1,15 @@
-import { useEffect, useRef, useState } from 'react';
+import { type PointerEvent as ReactPointerEvent, useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ArrowUp, Check, Compass, Github, Play, TrendingUp, Users } from 'lucide-react';
+import { ArrowUp, Check, Compass, Play, TrendingUp, Users } from 'lucide-react';
 import {
   PRICING_TIERS,
   ROADMAP_PHASES,
   TARGET_SEGMENTS,
 } from '../data/launchVideoData';
 import { MayflyLogo } from './MayflyLogo';
+import { AmbientGlow } from './AmbientGlow';
+import { SectionTip } from './SectionTip';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -49,7 +51,7 @@ function SectionProgressBar({ progress, tone, label }: SectionProgressBarProps) 
       aria-valuemax={100}
       aria-valuenow={pctRemaining}
       aria-valuetext={pctRemaining === 0 ? 'Section complete' : `${pctRemaining}% remaining`}
-      className={`mt-4 py-2.5 md:sticky md:top-24 md:z-20 md:backdrop-blur-sm ${
+      className={`mt-4 py-2.5 md:sticky md:top-0 md:z-20 md:backdrop-blur-sm ${
         tone === 'light' ? 'md:bg-[#F6F5F1]/92' : 'md:bg-[#111214]/92'
       }`}
     >
@@ -110,6 +112,7 @@ export function LaunchDetails({ onReplayVideo }: LaunchDetailsProps) {
     if (!container) return;
 
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const scroller = document.getElementById('main-content') ?? undefined;
 
     const triggerIds: Record<LandmarkId, string> = {
       economics: 'economics-area',
@@ -121,10 +124,13 @@ export function LaunchDetails({ onReplayVideo }: LaunchDetailsProps) {
 
     const ctx = gsap.context(() => {
       ScrollTrigger.create({
+        scroller,
         trigger: container,
         start: 'top 75%',
-        end: 'bottom bottom',
+        end: 'bottom 85%',
         onEnter: () => setIsDetailsVisible(true),
+        onLeave: () => setIsDetailsVisible(false),
+        onEnterBack: () => setIsDetailsVisible(true),
         onLeaveBack: () => setIsDetailsVisible(false),
         onUpdate: (self) => {
           const p = Math.min(1, Math.max(0, self.progress));
@@ -147,6 +153,7 @@ export function LaunchDetails({ onReplayVideo }: LaunchDetailsProps) {
         const isLast = idx === DETAIL_LANDMARKS.length - 1;
 
         ScrollTrigger.create({
+          scroller,
           trigger: el,
           start: 'top 72%',
           end: isLast ? 'bottom bottom' : 'bottom 35%',
@@ -172,11 +179,12 @@ export function LaunchDetails({ onReplayVideo }: LaunchDetailsProps) {
           gsap.from(targets, {
             y: yOffset,
             opacity: 0,
-            duration: 0.28,
+            duration: 0.65,
             stagger,
             ease: 'power3.out',
             clearProps: 'transform,opacity',
             scrollTrigger: {
+              scroller,
               trigger: triggerSelector,
               start: 'top 84%',
               once: true,
@@ -195,6 +203,8 @@ export function LaunchDetails({ onReplayVideo }: LaunchDetailsProps) {
       }
     }, container);
 
+    ScrollTrigger.refresh();
+
     // Track active subsection landmark inside LaunchDetails without outer-section overlap
     const landmarkByEl = new Map<HTMLElement, LandmarkId>();
     DETAIL_LANDMARKS.forEach((l) => {
@@ -211,16 +221,62 @@ export function LaunchDetails({ onReplayVideo }: LaunchDetailsProps) {
           }
         });
       },
-      { rootMargin: '-35% 0px -45% 0px', threshold: 0.01 }
+      { root: scroller ?? null, rootMargin: '-35% 0px -45% 0px', threshold: 0.01 }
     );
 
     landmarkByEl.forEach((_, el) => observer.observe(el));
 
     return () => {
+      const hoverLayers = container.querySelectorAll('.ld-card-bg, .ld-card-content, .ld-card-sheen');
+      if (hoverLayers.length > 0) gsap.killTweensOf(hoverLayers);
       ctx.revert();
       observer.disconnect();
     };
   }, []);
+
+  const animateCardHover = (card: HTMLElement, isHovering: boolean) => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const bg = card.querySelector<HTMLElement>('.ld-card-bg');
+    const content = card.querySelector<HTMLElement>('.ld-card-content');
+    const sheen = card.querySelector<HTMLElement>('.ld-card-sheen');
+    if (!bg || !content) return;
+
+    const isSubtle = card.dataset.hoverScale === 'subtle';
+    const targetScale = isHovering ? (isSubtle ? 1.014 : 1.024) : 1;
+
+    gsap.to(bg, {
+      scale: targetScale,
+      duration: isHovering ? 0.26 : 0.34,
+      ease: 'power3.out',
+      overwrite: 'auto',
+    });
+
+    gsap.to(content, {
+      y: isHovering ? -3 : 0,
+      duration: isHovering ? 0.24 : 0.3,
+      ease: 'power3.out',
+      overwrite: 'auto',
+    });
+
+    if (sheen) {
+      gsap.to(sheen, {
+        opacity: isHovering ? 1 : 0,
+        duration: isHovering ? 0.22 : 0.3,
+        ease: 'power2.out',
+        overwrite: 'auto',
+      });
+    }
+  };
+
+  const handleCardEnter = (e: ReactPointerEvent<HTMLElement>) => {
+    if (e.pointerType === 'touch') return;
+    animateCardHover(e.currentTarget, true);
+  };
+
+  const handleCardLeave = (e: ReactPointerEvent<HTMLElement>) => {
+    if (e.pointerType === 'touch') return;
+    animateCardHover(e.currentTarget, false);
+  };
 
   const scrollToLandmark = (id: string) => {
     const target = document.getElementById(id);
@@ -240,9 +296,10 @@ export function LaunchDetails({ onReplayVideo }: LaunchDetailsProps) {
       <section
         id="economics"
         data-section-id="economics"
-        className="border-t border-black/10 bg-[#F6F5F1] py-20 text-[#111214] lg:py-28"
+        className="relative snap-start border-t border-black/10 bg-[#F6F5F1] py-20 text-[#111214] lg:py-28"
       >
-        <div className="mx-auto max-w-[1840px] px-4 sm:px-6 lg:px-8">
+        <AmbientGlow variant="economics" />
+        <div className="relative z-10 mx-auto max-w-[1360px] px-6 lg:px-10">
           <p className="ld-econ-head font-mono text-xs tracking-wide text-[#111214]/60">
             Infrastructure Cost Economics
           </p>
@@ -258,99 +315,132 @@ export function LaunchDetails({ onReplayVideo }: LaunchDetailsProps) {
             />
 
             <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12">
-            <div className="ld-econ-card flex flex-col justify-between rounded-xl bg-[#111214] p-8 text-[#F6F5F1] lg:col-span-5">
-              <div>
-                <span className="font-mono text-xs text-[#B8F25A]">
-                  Illustrative Running-Compute Scenario
-                </span>
-                <p className="mt-4 font-display text-6xl font-bold tabular-nums text-[#B8F25A]">
-                  {savingsPct}%
-                </p>
-                <p className="mt-2 font-display text-xl font-semibold">
-                  Potential running-compute savings
-                </p>
-                <p className="mt-3 text-sm leading-relaxed text-[#F6F5F1]/75">
-                  Based on 10 preview environments at $0.05 per running environment per hour over a
-                  30-day month.
-                </p>
+            <div
+              data-hover-scale="subtle"
+              onPointerEnter={handleCardEnter}
+              onPointerLeave={handleCardLeave}
+              className="ld-econ-card relative rounded-xl p-8 text-[#F6F5F1] lg:col-span-5"
+            >
+              <div
+                aria-hidden="true"
+                className="ld-card-bg pointer-events-none absolute inset-0 rounded-[inherit] border border-white/10 bg-[#111214]"
+              >
+                <div className="ld-card-sheen pointer-events-none absolute inset-0 rounded-[inherit] border border-[#B8F25A]/35 opacity-0" />
               </div>
-              <div className="mt-8 border-t border-white/12 pt-4 font-mono text-xs text-[#F6F5F1]/65 space-y-1 tabular-nums">
-                <div>Traditional monthly compute: $360</div>
-                <div>Mayfly estimated running compute: ${mayflyMonthly}</div>
-                <div>Active usage assumption: {activeUsagePct}%</div>
+              <div className="ld-card-content relative z-10 flex h-full flex-col justify-between">
+                <div>
+                  <span className="font-mono text-xs text-[#B8F25A]">
+                    Illustrative Running-Compute Scenario
+                  </span>
+                  <p className="mt-4 font-display text-6xl font-bold tabular-nums text-[#B8F25A]">
+                    {savingsPct}%
+                  </p>
+                  <p className="mt-2 font-display text-xl font-semibold">
+                    Potential running-compute savings
+                  </p>
+                  <p className="mt-3 text-sm leading-relaxed text-[#F6F5F1]/75">
+                    Based on 10 preview environments at $0.05 per running environment per hour over a
+                    30-day month.
+                  </p>
+                </div>
+                <div className="mt-8 border-t border-white/12 pt-4 font-mono text-xs text-[#F6F5F1]/65 space-y-1 tabular-nums">
+                  <div>Traditional monthly compute: $360</div>
+                  <div>Mayfly estimated running compute: ${mayflyMonthly}</div>
+                  <div>Active usage assumption: {activeUsagePct}%</div>
+                </div>
               </div>
             </div>
 
-            <div className="ld-econ-card flex flex-col justify-between rounded-xl border border-black/12 bg-white p-8 lg:col-span-7">
-              <div className="space-y-6">
-                <div>
-                  <div className="flex items-baseline justify-between">
-                    <span className="font-display text-lg font-semibold">
-                      Always-on staging (100% uptime)
-                    </span>
-                    <span className="font-mono text-2xl font-bold tabular-nums">$360 / mo</span>
+            <div
+              data-hover-scale="subtle"
+              onPointerEnter={handleCardEnter}
+              onPointerLeave={handleCardLeave}
+              className="ld-econ-card relative rounded-xl p-8 lg:col-span-7"
+            >
+              <div
+                aria-hidden="true"
+                className="ld-card-bg pointer-events-none absolute inset-0 rounded-[inherit] border border-black/12 bg-white"
+              >
+                <div className="ld-card-sheen pointer-events-none absolute inset-0 rounded-[inherit] border border-[#111214]/25 opacity-0" />
+              </div>
+              <div className="ld-card-content relative z-10 flex h-full flex-col justify-between">
+                <div className="space-y-6">
+                  <div>
+                    <div className="flex items-baseline justify-between">
+                      <span className="font-display text-lg font-semibold">
+                        Always-on staging (100% uptime)
+                      </span>
+                      <span className="font-mono text-2xl font-bold tabular-nums">$360 / mo</span>
+                    </div>
+                    <div className="mt-2 h-8 w-full rounded bg-[#F6F5F1]">
+                      <div className="h-full w-full rounded bg-[#C4B5FD]" />
+                    </div>
                   </div>
-                  <div className="mt-2 h-8 w-full rounded bg-[#F6F5F1]">
-                    <div className="h-full w-full rounded bg-[#C4B5FD]" />
-                  </div>
-                </div>
 
-                <div>
-                  <div className="flex items-baseline justify-between">
-                    <span className="font-display text-lg font-semibold">
-                      Mayfly estimated running compute ({activeUsagePct}% active)
-                    </span>
-                    <span className="font-mono text-2xl font-bold tabular-nums">
-                      ${mayflyMonthly} / mo
-                    </span>
+                  <div>
+                    <div className="flex items-baseline justify-between">
+                      <span className="font-display text-lg font-semibold">
+                        Mayfly estimated running compute ({activeUsagePct}% active)
+                      </span>
+                      <span className="font-mono text-2xl font-bold tabular-nums">
+                        ${mayflyMonthly} / mo
+                      </span>
+                    </div>
+                    <div className="mt-2 h-8 w-full rounded bg-[#F6F5F1]">
+                      <div
+                        className="h-full rounded bg-[#B8F25A] transition-all duration-300"
+                        style={{ width: `${activeUsagePct}%` }}
+                      />
+                    </div>
                   </div>
-                  <div className="mt-2 h-8 w-full rounded bg-[#F6F5F1]">
-                    <div
-                      className="h-full rounded bg-[#B8F25A] transition-all duration-300"
-                      style={{ width: `${activeUsagePct}%` }}
+
+                  <div className="rounded-lg border border-black/10 bg-[#F6F5F1] p-4">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <label htmlFor="econ-slider" className="text-xs font-semibold">
+                        Active usage assumption: {activeUsagePct}%
+                      </label>
+                      {activeUsagePct !== 20 && (
+                        <button
+                          type="button"
+                          onClick={() => setActiveUsagePct(20)}
+                          className="font-mono text-xs underline cursor-pointer"
+                        >
+                          Reset to 20% scenario ($72 / 80%)
+                        </button>
+                      )}
+                    </div>
+                    <input
+                      id="econ-slider"
+                      type="range"
+                      min={10}
+                      max={60}
+                      step={5}
+                      value={activeUsagePct}
+                      onChange={(e) => setActiveUsagePct(Number(e.target.value))}
+                      className="mt-3 w-full accent-[#111214] cursor-pointer"
                     />
                   </div>
                 </div>
 
-                <div className="rounded-lg border border-black/10 bg-[#F6F5F1] p-4">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <label htmlFor="econ-slider" className="text-xs font-semibold">
-                      Active usage assumption: {activeUsagePct}%
-                    </label>
-                    {activeUsagePct !== 20 && (
-                      <button
-                        type="button"
-                        onClick={() => setActiveUsagePct(20)}
-                        className="font-mono text-xs underline cursor-pointer"
-                      >
-                        Reset to 20% scenario ($72 / 80%)
-                      </button>
-                    )}
-                  </div>
-                  <input
-                    id="econ-slider"
-                    type="range"
-                    min={10}
-                    max={60}
-                    step={5}
-                    value={activeUsagePct}
-                    onChange={(e) => setActiveUsagePct(Number(e.target.value))}
-                    className="mt-3 w-full accent-[#111214] cursor-pointer"
-                  />
-                </div>
+                <p className="mt-6 border-t border-black/10 pt-4 text-xs leading-relaxed text-[#111214]/65">
+                  Disclaimer: Assumes 20% active usage over a 30-day month at $0.05 per running
+                  environment per hour and excludes other infrastructure expenses. Illustrative
+                  estimates only, not verified customer results.
+                </p>
               </div>
+            </div>
+            </div>
 
-              <p className="mt-6 border-t border-black/10 pt-4 text-xs leading-relaxed text-[#111214]/65">
-                Disclaimer: Assumes 20% active usage over a 30-day month at $0.05 per running
-                environment per hour and excludes other infrastructure expenses. Illustrative
-                estimates only, not verified customer results.
-              </p>
-            </div>
-            </div>
+            <SectionTip
+              sectionLabel="Cost Calculator"
+              tone="light"
+              className="mt-6"
+              tip="Drag the active usage assumption slider between 10% and 60% to model monthly running-compute savings vs. always-on staging."
+            />
           </div>
 
           {/* Target Market & Positioning */}
-          <div id="target-market" className="scroll-mt-20 mt-20 pt-6">
+          <div id="target-market" className="snap-start scroll-mt-4 mt-20 pt-6">
             <SectionProgressBar
               progress={sectionProgress['target-market']}
               tone="light"
@@ -373,20 +463,36 @@ export function LaunchDetails({ onReplayVideo }: LaunchDetailsProps) {
                       key={seg.id}
                       type="button"
                       onClick={() => setSelectedSegmentId(seg.id)}
-                      className={`rounded-lg border p-3.5 text-left transition-colors cursor-pointer ${
-                        selected
-                          ? 'border-[#111214] bg-[#111214] text-[#F6F5F1]'
-                          : 'border-black/12 bg-white text-[#111214] hover:border-black/30'
+                      onPointerEnter={handleCardEnter}
+                      onPointerLeave={handleCardLeave}
+                      className={`relative rounded-lg p-3.5 text-left cursor-pointer ${
+                        selected ? 'text-[#F6F5F1]' : 'text-[#111214]'
                       }`}
                     >
-                      <span
-                        className={`font-mono text-[10px] ${
-                          selected ? 'text-[#B8F25A]' : 'text-[#111214]/55'
+                      <div
+                        aria-hidden="true"
+                        className={`ld-card-bg pointer-events-none absolute inset-0 rounded-[inherit] border transition-colors ${
+                          selected
+                            ? 'border-[#111214] bg-[#111214]'
+                            : 'border-black/12 bg-white'
                         }`}
                       >
-                        {seg.category}
-                      </span>
-                      <p className="mt-1 font-display text-sm font-semibold">{seg.name}</p>
+                        <div
+                          className={`ld-card-sheen pointer-events-none absolute inset-0 rounded-[inherit] border opacity-0 ${
+                            selected ? 'border-[#B8F25A]/45' : 'border-[#111214]/30'
+                          }`}
+                        />
+                      </div>
+                      <div className="ld-card-content relative z-10">
+                        <span
+                          className={`font-mono text-[10px] ${
+                            selected ? 'text-[#B8F25A]' : 'text-[#111214]/55'
+                          }`}
+                        >
+                          {seg.category}
+                        </span>
+                        <p className="mt-1 font-display text-sm font-semibold">{seg.name}</p>
+                      </div>
                     </button>
                   );
                 })}
@@ -426,10 +532,20 @@ export function LaunchDetails({ onReplayVideo }: LaunchDetailsProps) {
                 ].map((row) => (
                   <div
                     key={row.pillar}
-                    className="rounded-lg border border-black/10 bg-[#F6F5F1] p-3.5"
+                    onPointerEnter={handleCardEnter}
+                    onPointerLeave={handleCardLeave}
+                    className="relative rounded-lg p-3.5"
                   >
-                    <p className="font-display text-sm font-bold text-[#111214]">{row.pillar}</p>
-                    <p className="mt-1 text-[#111214]/75">{row.detail}</p>
+                    <div
+                      aria-hidden="true"
+                      className="ld-card-bg pointer-events-none absolute inset-0 rounded-[inherit] border border-black/10 bg-[#F6F5F1]"
+                    >
+                      <div className="ld-card-sheen pointer-events-none absolute inset-0 rounded-[inherit] border border-[#111214]/25 opacity-0" />
+                    </div>
+                    <div className="ld-card-content relative z-10">
+                      <p className="font-display text-sm font-bold text-[#111214]">{row.pillar}</p>
+                      <p className="mt-1 text-[#111214]/75">{row.detail}</p>
+                    </div>
                   </div>
                 ))}
               </div>
@@ -445,11 +561,12 @@ export function LaunchDetails({ onReplayVideo }: LaunchDetailsProps) {
       <section
         id="roadmap"
         data-section-id="roadmap"
-        className="border-t border-white/10 bg-[#111214] pt-20 pb-28 text-[#F6F5F1] lg:pt-28 lg:pb-32"
+        className="relative snap-start border-t border-white/10 bg-[#111214] pt-20 pb-28 text-[#F6F5F1] lg:pt-28 lg:pb-32"
       >
-        <div className="mx-auto max-w-[1840px] px-4 sm:px-6 lg:px-8">
+        <AmbientGlow variant="roadmap" />
+        <div className="relative z-10 mx-auto max-w-[1360px] px-6 lg:px-10">
           {/* Proposed Subscription Tiers */}
-          <div id="business-model" className="scroll-mt-20">
+          <div id="business-model" className="scroll-mt-4">
             <p className="ld-biz-head font-mono text-xs tracking-wide text-[#C4B5FD]">
               Business Model · Proposed Tiers
             </p>
@@ -471,22 +588,32 @@ export function LaunchDetails({ onReplayVideo }: LaunchDetailsProps) {
                 {PRICING_TIERS.map((tier) => (
                   <div
                     key={tier.id}
-                    className="ld-tier-card flex flex-col justify-between rounded-xl border border-white/12 bg-[#16181C] p-6"
+                    onPointerEnter={handleCardEnter}
+                    onPointerLeave={handleCardLeave}
+                    className="ld-tier-card relative rounded-xl p-6"
                   >
-                    <div>
-                      <span className="font-mono text-[11px] text-[#B8F25A]">{tier.tierLabel}</span>
-                      <h3 className="mt-2 font-display text-2xl font-bold">{tier.name}</h3>
-                      <p className="mt-1 text-sm text-[#F6F5F1]/85">{tier.audience}</p>
-                      <p className="mt-3 text-xs leading-relaxed text-[#F6F5F1]/65">{tier.summary}</p>
+                    <div
+                      aria-hidden="true"
+                      className="ld-card-bg pointer-events-none absolute inset-0 rounded-[inherit] border border-white/12 bg-[#16181C]"
+                    >
+                      <div className="ld-card-sheen pointer-events-none absolute inset-0 rounded-[inherit] border border-[#B8F25A]/35 opacity-0" />
                     </div>
-                    <ul className="mt-5 space-y-2 border-t border-white/10 pt-4 text-xs text-[#F6F5F1]/80">
-                      {tier.highlights.map((h) => (
-                        <li key={h} className="flex items-start gap-2">
-                          <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#B8F25A]" />
-                          <span>{h}</span>
-                        </li>
-                      ))}
-                    </ul>
+                    <div className="ld-card-content relative z-10 flex h-full flex-col justify-between">
+                      <div>
+                        <span className="font-mono text-[11px] text-[#B8F25A]">{tier.tierLabel}</span>
+                        <h3 className="mt-2 font-display text-2xl font-bold">{tier.name}</h3>
+                        <p className="mt-1 text-sm text-[#F6F5F1]/85">{tier.audience}</p>
+                        <p className="mt-3 text-xs leading-relaxed text-[#F6F5F1]/65">{tier.summary}</p>
+                      </div>
+                      <ul className="mt-5 space-y-2 border-t border-white/10 pt-4 text-xs text-[#F6F5F1]/80">
+                        {tier.highlights.map((h) => (
+                          <li key={h} className="flex items-start gap-2">
+                            <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#B8F25A]" />
+                            <span>{h}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
                   </div>
                 ))}
               </div>
@@ -494,7 +621,7 @@ export function LaunchDetails({ onReplayVideo }: LaunchDetailsProps) {
           </div>
 
           {/* Go-to-Market Channels */}
-          <div id="gtm-funnel" className="scroll-mt-20 mt-16 pt-4">
+          <div id="gtm-funnel" className="snap-start scroll-mt-4 mt-16 pt-4">
             <SectionProgressBar
               progress={sectionProgress['gtm-funnel']}
               tone="dark"
@@ -517,14 +644,24 @@ export function LaunchDetails({ onReplayVideo }: LaunchDetailsProps) {
                 ].map((channel, i) => (
                   <div
                     key={channel}
-                    className="rounded-lg border border-white/10 bg-[#111214] p-4"
+                    onPointerEnter={handleCardEnter}
+                    onPointerLeave={handleCardLeave}
+                    className="relative rounded-lg p-4"
                   >
-                    <span className="font-mono text-[11px] text-[#C4B5FD]">
-                      0{i + 1}
-                    </span>
-                    <p className="mt-1 font-display text-sm font-semibold text-[#F6F5F1]">
-                      {channel}
-                    </p>
+                    <div
+                      aria-hidden="true"
+                      className="ld-card-bg pointer-events-none absolute inset-0 rounded-[inherit] border border-white/10 bg-[#111214]"
+                    >
+                      <div className="ld-card-sheen pointer-events-none absolute inset-0 rounded-[inherit] border border-[#93C5FD]/40 opacity-0" />
+                    </div>
+                    <div className="ld-card-content relative z-10">
+                      <span className="font-mono text-[11px] text-[#C4B5FD]">
+                        0{i + 1}
+                      </span>
+                      <p className="mt-1 font-display text-sm font-semibold text-[#F6F5F1]">
+                        {channel}
+                      </p>
+                    </div>
                   </div>
                 ))}
               </div>
@@ -532,7 +669,7 @@ export function LaunchDetails({ onReplayVideo }: LaunchDetailsProps) {
           </div>
 
           {/* 4-Phase Horizontal Roadmap */}
-          <div id="product-roadmap" className="scroll-mt-20 mt-16 pt-6">
+          <div id="product-roadmap" className="snap-start scroll-mt-4 mt-16 pt-6">
             <div className="ld-roadmap-reveal flex items-center gap-2 font-mono text-xs text-[#B8F25A]">
               <Compass className="h-3.5 w-3.5" />
               <span>Product Roadmap</span>
@@ -543,23 +680,36 @@ export function LaunchDetails({ onReplayVideo }: LaunchDetailsProps) {
               label="05 · 4-Phase Product Roadmap"
             />
             <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-              {ROADMAP_PHASES.map((phase, idx) => (
-                <button
-                  key={phase.phase}
-                  type="button"
-                  onClick={() => setActivePhaseIdx(idx)}
-                  className={`ld-roadmap-reveal rounded-xl border p-5 text-left transition-colors cursor-pointer ${
-                    activePhaseIdx === idx
-                      ? 'border-[#B8F25A] bg-[#1C1F26]'
-                      : 'border-white/10 bg-[#16181C] hover:border-white/25'
-                  }`}
-                >
-                  <span className="font-mono text-xs text-[#B8F25A]">
-                    {phase.phase} · {phase.horizon}
-                  </span>
-                  <h3 className="mt-1.5 font-display text-lg font-bold">{phase.title}</h3>
-                </button>
-              ))}
+              {ROADMAP_PHASES.map((phase, idx) => {
+                const isActive = activePhaseIdx === idx;
+                return (
+                  <button
+                    key={phase.phase}
+                    type="button"
+                    onClick={() => setActivePhaseIdx(idx)}
+                    onPointerEnter={handleCardEnter}
+                    onPointerLeave={handleCardLeave}
+                    className="ld-roadmap-reveal relative rounded-xl p-5 text-left cursor-pointer"
+                  >
+                    <div
+                      aria-hidden="true"
+                      className={`ld-card-bg pointer-events-none absolute inset-0 rounded-[inherit] border transition-colors ${
+                        isActive
+                          ? 'border-[#B8F25A] bg-[#1C1F26]'
+                          : 'border-white/10 bg-[#16181C]'
+                      }`}
+                    >
+                      <div className="ld-card-sheen pointer-events-none absolute inset-0 rounded-[inherit] border border-[#B8F25A]/45 opacity-0" />
+                    </div>
+                    <div className="ld-card-content relative z-10">
+                      <span className="font-mono text-xs text-[#B8F25A]">
+                        {phase.phase} · {phase.horizon}
+                      </span>
+                      <h3 className="mt-1.5 font-display text-lg font-bold">{phase.title}</h3>
+                    </div>
+                  </button>
+                );
+              })}
             </div>
 
             <div className="ld-roadmap-reveal mt-4 rounded-xl border border-white/10 bg-[#16181C] p-6">
@@ -568,20 +718,37 @@ export function LaunchDetails({ onReplayVideo }: LaunchDetailsProps) {
                 {activePhase.milestones.map((m) => (
                   <div
                     key={m}
-                    className="flex items-center gap-2 rounded-lg border border-white/10 bg-[#111214] px-3.5 py-2.5 text-xs"
+                    onPointerEnter={handleCardEnter}
+                    onPointerLeave={handleCardLeave}
+                    className="relative rounded-lg px-3.5 py-2.5 text-xs"
                   >
-                    <Check className="h-3.5 w-3.5 shrink-0 text-[#B8F25A]" />
-                    <span>{m}</span>
+                    <div
+                      aria-hidden="true"
+                      className="ld-card-bg pointer-events-none absolute inset-0 rounded-[inherit] border border-white/10 bg-[#111214]"
+                    >
+                      <div className="ld-card-sheen pointer-events-none absolute inset-0 rounded-[inherit] border border-[#B8F25A]/35 opacity-0" />
+                    </div>
+                    <div className="ld-card-content relative z-10 flex items-center gap-2">
+                      <Check className="h-3.5 w-3.5 shrink-0 text-[#B8F25A]" />
+                      <span>{m}</span>
+                    </div>
                   </div>
                 ))}
               </div>
             </div>
+
+            <SectionTip
+              sectionLabel="Roadmap Phases"
+              tone="dark"
+              className="mt-5"
+              tip="Select any phase card above to inspect its target horizon, strategic focus, and three concrete delivery milestones."
+            />
           </div>
 
           {/* Closing Brand Footer */}
           <div className="ld-footer-reveal mt-20 flex flex-col items-center justify-between gap-6 border-t border-white/10 pt-12 text-center sm:flex-row sm:text-left">
             <div className="flex items-center gap-4">
-              <MayflyLogo className="h-16 w-16" tone="dark" />
+              <MayflyLogo className="h-10 w-10" tone="dark" />
               <div>
                 <p className="font-display text-xl font-bold text-[#F6F5F1]">
                   Build. Preview. Sleep. Repeat.
@@ -593,15 +760,6 @@ export function LaunchDetails({ onReplayVideo }: LaunchDetailsProps) {
             </div>
 
             <div className="flex items-center gap-3">
-              <a
-                href="https://github.com/Meetamadhu/mayflydeck"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Mayfly on GitHub"
-                className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-white/15 text-[#F6F5F1] transition-colors hover:border-[#B8F25A]/50 hover:text-[#B8F25A]"
-              >
-                <Github className="h-4 w-4" />
-              </a>
               <button
                 type="button"
                 onClick={onReplayVideo}
@@ -612,7 +770,17 @@ export function LaunchDetails({ onReplayVideo }: LaunchDetailsProps) {
               </button>
               <button
                 type="button"
-                onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+                onClick={() => {
+                  const prefersReducedMotion = window.matchMedia(
+                    '(prefers-reduced-motion: reduce)'
+                  ).matches;
+                  const mainEl = document.getElementById('main-content');
+                  const target = mainEl ?? window;
+                  target.scrollTo({
+                    top: 0,
+                    behavior: prefersReducedMotion ? 'auto' : 'smooth',
+                  });
+                }}
                 className="inline-flex items-center gap-1.5 rounded-md border border-white/15 px-3.5 py-2 text-xs text-[#F6F5F1]/80 hover:bg-white/10 cursor-pointer"
               >
                 <ArrowUp className="h-3.5 w-3.5" />

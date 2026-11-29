@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import {
   GitBranch,
-  Github,
   GitPullRequest,
   Globe,
   Maximize2,
@@ -17,7 +16,8 @@ import {
   Zap,
 } from 'lucide-react';
 import { MayflyLogo } from './MayflyLogo';
-import { LandingHighlights } from './LandingHighlights';
+import { AmbientGlow } from './AmbientGlow';
+import { SectionTip } from './SectionTip';
 import { mayflyAudio } from '../audio/mayflyAudioEngine';
 import {
   KINETIC_BLADES,
@@ -45,7 +45,7 @@ export function LaunchVideoStage({
   onJumpToDesigns,
 }: LaunchVideoStageProps) {
   const [currentTime, setCurrentTime] = useState(0);
-  const [speed, setSpeed] = useState<1 | 2 | 3>(1);
+  const [speed, setSpeed] = useState<1 | 1.5>(1);
   const [showCaptions, setShowCaptions] = useState(true);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [soundEnabled, setSoundEnabled] = useState(true);
@@ -60,15 +60,13 @@ export function LaunchVideoStage({
   const prevOpeningCardsRef = useRef<number>(0);
   const prevSleepStateRef = useRef<'active' | 'sleeping' | 'waking'>('active');
 
-  const unlockAudioIfEnabled = async (playChime = false) => {
+  const unlockAudioIfEnabled = async () => {
     const ok = await mayflyAudio.unlock();
     if (ok) {
-      const wasLocked = !audioUnlocked;
       setAudioUnlocked(true);
-      if (soundEnabled) {
+      if (soundEnabled && isPlaying) {
         mayflyAudio.setMuted(false);
-        if (isPlaying) mayflyAudio.startAmbient();
-        if (playChime && wasLocked) mayflyAudio.playUnlockChime();
+        mayflyAudio.startAmbient();
       }
     }
     return ok;
@@ -121,27 +119,30 @@ export function LaunchVideoStage({
     }
   };
 
-  // Unlock audio on the first real user gesture (browsers block autoplay sound)
+  // Unlock audio cleanly on first user interaction anywhere on the page if sound is enabled
   useEffect(() => {
-    if (audioUnlocked || !soundEnabled) return;
-
-    const handleFirstGesture = () => {
+    const handleFirstGesture = (e: Event) => {
+      if (!soundEnabled) return;
+      const target = e.target as HTMLElement | null;
+      if (target?.closest('[data-mute-toggle="true"]')) return;
       void mayflyAudio.unlock().then((ok) => {
-        if (!ok) return;
-        setAudioUnlocked(true);
-        mayflyAudio.setMuted(false);
-        mayflyAudio.playUnlockChime();
-        if (isPlaying) mayflyAudio.startAmbient();
+        if (ok) {
+          setAudioUnlocked(true);
+          mayflyAudio.setMuted(false);
+          if (isPlaying) {
+            mayflyAudio.startAmbient();
+          }
+        }
       });
     };
 
-    window.addEventListener('pointerdown', handleFirstGesture);
-    window.addEventListener('keydown', handleFirstGesture);
+    window.addEventListener('pointerdown', handleFirstGesture, { once: true });
+    window.addEventListener('keydown', handleFirstGesture, { once: true });
     return () => {
       window.removeEventListener('pointerdown', handleFirstGesture);
       window.removeEventListener('keydown', handleFirstGesture);
     };
-  }, [soundEnabled, isPlaying, audioUnlocked]);
+  }, [soundEnabled, isPlaying]);
 
   // Sync ambient soundscape with play/pause & mute state
   useEffect(() => {
@@ -271,15 +272,16 @@ export function LaunchVideoStage({
       el,
       {
         opacity: 0,
-        scale: 0.985,
+        y: 10,
+        clipPath: 'inset(0% 0% 6% 0%)',
       },
       {
         opacity: 1,
-        scale: 1,
-        duration: 0.42,
-        ease: 'power2.out',
-        transformOrigin: '50% 50%',
-        clearProps: 'transform,opacity',
+        y: 0,
+        clipPath: 'inset(0% 0% 0% 0%)',
+        duration: 0.36,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity,clipPath',
       }
     );
 
@@ -292,41 +294,24 @@ export function LaunchVideoStage({
     <section
       id="launch-video"
       data-section-id="launch-video"
-      className="bg-[#111214] pt-5 pb-16 text-[#F6F5F1] lg:pt-6 lg:pb-20"
+      className="relative snap-start bg-[#111214] pt-8 pb-16 text-[#F6F5F1] lg:pt-12 lg:pb-24"
     >
-      <div className="mx-auto max-w-[1840px] px-4 sm:px-6 lg:px-8">
+      <AmbientGlow variant="hero" />
+      <div className="relative z-10 mx-auto max-w-[1360px] px-6 lg:px-10">
         {/* Top Editorial Video Header */}
-        <div className="mb-6 flex flex-col items-center text-center">
-          <p className="font-mono text-xs tracking-wide text-[#B8F25A]">
-            Mayfly Product Film · 00:24 Continuous Motion
-          </p>
-          <h1 className="mt-2 max-w-4xl font-display text-3xl leading-[1.06] font-bold tracking-tight text-[#F6F5F1] sm:text-5xl">
-            Every pull request deserves its own environment.
-          </h1>
-          <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-[#181A1F] px-2.5 py-1 font-mono text-[11px] text-[#F6F5F1]/70">
-              <Github className="h-3 w-3" />
-              GitHub-native
-            </span>
-            {['Auto sleep & wake', 'Cleans up on merge'].map((pill) => (
-              <span
-                key={pill}
-                className="rounded-full border border-white/12 bg-[#181A1F] px-2.5 py-1 font-mono text-[11px] text-[#F6F5F1]/70"
-              >
-                {pill}
-              </span>
-            ))}
+        <div className="mb-6 flex flex-wrap items-end justify-between gap-6">
+          <div>
+            <p className="font-mono text-xs tracking-wide text-[#B8F25A]">
+              Mayfly Product Film · 00:48 Continuous Motion
+            </p>
+            <h1 className="mt-2 font-display text-3xl leading-[1.06] font-bold tracking-tight text-[#F6F5F1] sm:text-5xl">
+              Every pull request deserves its own environment.
+            </h1>
           </div>
-          <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
+          <div className="flex flex-wrap items-center gap-3">
             <p className="font-display text-sm font-medium text-[#C4B5FD]">
               Preview smarter. Ship faster. Spend less.
             </p>
-            <a
-              href="#waitlist"
-              className="rounded-md bg-[#B8F25A] px-3.5 py-2 text-xs font-semibold text-[#111214] transition-colors hover:bg-[#c8f679] whitespace-nowrap shrink-0"
-            >
-              Join the waitlist
-            </a>
             <button
               type="button"
               onClick={() => {
@@ -347,9 +332,9 @@ export function LaunchVideoStage({
         {/* ================================================================= */}
         <div
           ref={stageWrapRef}
-          className="overflow-hidden rounded-xl border border-white/15 bg-[#0B0C0E] shadow-2xl"
+          className="overflow-hidden rounded-2xl border border-white/15 bg-[#0B0C0E] shadow-2xl"
         >
-          <div className="relative aspect-[16/9] min-h-[min(72vh,820px)] w-full overflow-hidden bg-[#0B0C0E]">
+          <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#0B0C0E]">
             {/* Ambient flowing vector wave ribbon (signature motif from reference video) */}
             <svg
               viewBox="0 0 1440 420"
@@ -390,32 +375,18 @@ export function LaunchVideoStage({
               />
             </svg>
 
-            {soundEnabled && !audioUnlocked && (
-              <button
-                type="button"
-                onPointerDown={(e) => e.stopPropagation()}
-                onClick={() => {
-                  void unlockAudioIfEnabled(true);
-                }}
-                className="absolute top-4 right-4 z-20 inline-flex items-center gap-2 rounded-full border border-[#B8F25A]/40 bg-[#111214]/90 px-3.5 py-2 font-mono text-[11px] text-[#B8F25A] shadow-lg backdrop-blur-sm hover:bg-[#1C1F26] cursor-pointer"
-              >
-                <Volume2 className="h-3.5 w-3.5" />
-                Click to enable sound
-              </button>
-            )}
-
-            {/* Active Scene Container with centered cross-fade */}
-            <div ref={sceneStageRef} className="relative flex h-full w-full items-center justify-center">
+            {/* Active Scene Container with Slide-Mask & Cross-Fade */}
+            <div ref={sceneStageRef} className="relative h-full w-full">
             {/* SCENE 1 (0-6s): OPENING REVEAL */}
             {activeChapter.id === 'opening' && (
-              <div className="relative flex h-full w-full flex-col items-center justify-center p-6 text-center sm:p-12">
+              <div className="relative flex h-full flex-col items-center justify-center p-6 text-center sm:p-12">
                 <div
-                  className="mb-8 flex items-center justify-center"
+                  className="mb-6 flex h-20 w-20 items-center justify-center rounded-2xl border border-white/15 bg-[#14161A] transition-transform duration-500"
                   style={{
                     transform: `scale(${0.92 + Math.min(1, chapterProgress * 2.2) * 0.08})`,
                   }}
                 >
-                  <MayflyLogo className="h-36 w-36 sm:h-48 sm:w-48 lg:h-56 lg:w-56" tone="dark" />
+                  <MayflyLogo className="h-12 w-12" tone="dark" />
                 </div>
 
                 <p className="font-mono text-xs tracking-widest text-[#B8F25A] uppercase">
@@ -436,7 +407,7 @@ export function LaunchVideoStage({
                     return (
                       <div
                         key={item.pr}
-                        className="flex items-center gap-2 rounded-lg border border-white/15 bg-[#16181C]/90 px-3.5 py-2 transition-all duration-200"
+                        className="flex items-center gap-2 rounded-lg border border-white/15 bg-[#16181C]/90 px-3.5 py-2 transition-all duration-500"
                         style={{
                           opacity: visible ? 1 : 0,
                           transform: `translateY(${visible ? 0 : 14}px)`,
@@ -455,7 +426,7 @@ export function LaunchVideoStage({
 
             {/* SCENE 2 (6-12s): STAGING BOTTLENECK SKETCH */}
             {activeChapter.id === 'problem-sketch' && (
-              <div className="relative flex h-full w-full flex-col items-center justify-center p-6 sm:p-12">
+              <div className="relative flex h-full flex-col justify-center p-6 sm:p-12">
                 <div className="mx-auto grid w-full max-w-5xl grid-cols-1 items-center gap-8 md:grid-cols-12">
                   <div className="md:col-span-5">
                     <span className="font-mono text-xs text-[#C4B5FD]">
@@ -523,7 +494,7 @@ export function LaunchVideoStage({
 
             {/* SCENE 3 (12-20s): KINETIC EXPANDING BLADES (INSPIRED BY REFERENCE VIDEO) */}
             {activeChapter.id === 'kinetic-blades' && (
-              <div className="relative flex h-full w-full flex-col items-center justify-center gap-6 p-6 sm:p-10">
+              <div className="relative flex h-full flex-col justify-between p-6 sm:p-10">
                 <div className="text-center">
                   <p className="font-display text-xl font-semibold text-[#F6F5F1] sm:text-3xl">
                     Automated previews—from open to close.
@@ -534,13 +505,13 @@ export function LaunchVideoStage({
                 </div>
 
                 {/* Fanning / Expanding Glass Blades Row */}
-                <div className="mx-auto flex h-[68%] w-full max-w-5xl items-stretch justify-center gap-2.5 sm:gap-3.5">
+                <div className="mx-auto flex h-[68%] w-full max-w-5xl items-stretch gap-2.5 sm:gap-3.5">
                   {KINETIC_BLADES.map((blade, idx) => {
                     const isExpanded = idx === activeBladeIndex;
                     return (
                       <div
                         key={blade.id}
-                        className="relative flex flex-col justify-between overflow-hidden rounded-xl border transition-all duration-200 ease-out"
+                        className="relative flex flex-col justify-between overflow-hidden rounded-xl border transition-all duration-500 ease-out"
                         style={{
                           flex: isExpanded ? 3.8 : 1,
                           borderColor: isExpanded
@@ -603,7 +574,7 @@ export function LaunchVideoStage({
 
             {/* SCENE 4 (20-27s): 9-STEP GITHUB WORKFLOW */}
             {activeChapter.id === 'pipeline-flow' && (
-              <div className="relative flex h-full w-full flex-col items-center justify-center p-6 sm:p-12">
+              <div className="relative flex h-full flex-col justify-center p-6 sm:p-12">
                 <div className="mx-auto w-full max-w-5xl">
                   <div className="mb-6 flex items-center justify-between">
                     <div>
@@ -668,7 +639,7 @@ export function LaunchVideoStage({
 
             {/* SCENE 5 (27-33s): SLEEP & WAKE ENGINE */}
             {activeChapter.id === 'sleep-wake' && (
-              <div className="relative flex h-full w-full flex-col items-center justify-center p-6 sm:p-12">
+              <div className="relative flex h-full flex-col justify-center p-6 sm:p-12">
                 <div className="mx-auto grid w-full max-w-5xl grid-cols-1 items-center gap-8 md:grid-cols-12">
                   <div className="md:col-span-5">
                     <span className="font-mono text-xs text-[#C4B5FD]">
@@ -722,9 +693,9 @@ export function LaunchVideoStage({
 
             {/* SCENE 6 (33-38s): CONTROL PLANE UI ZOOM */}
             {activeChapter.id === 'console-ui' && (
-              <div className="relative flex h-full w-full flex-col items-center justify-center p-6 sm:p-10">
+              <div className="relative flex h-full flex-col justify-center p-6 sm:p-10">
                 <div
-                  className="mx-auto w-full max-w-4xl rounded-xl border border-white/15 bg-[#16181C] p-5 transition-transform duration-200"
+                  className="mx-auto w-full max-w-4xl rounded-xl border border-white/15 bg-[#16181C] p-5 transition-transform duration-500"
                   style={{
                     transform: `scale(${0.94 + chapterProgress * 0.06})`,
                   }}
@@ -763,7 +734,7 @@ export function LaunchVideoStage({
 
             {/* SCENE 7 (38-43s): INFRASTRUCTURE COST SAVINGS */}
             {activeChapter.id === 'economics' && (
-              <div className="relative flex h-full w-full flex-col items-center justify-center p-6 sm:p-12">
+              <div className="relative flex h-full flex-col justify-center p-6 sm:p-12">
                 <div className="mx-auto grid w-full max-w-5xl grid-cols-1 items-center gap-8 md:grid-cols-12">
                   <div className="md:col-span-5">
                     <span className="font-mono text-xs text-[#B8F25A]">
@@ -788,7 +759,7 @@ export function LaunchVideoStage({
                       </div>
                       <div className="mt-2 h-6 w-full rounded bg-white/10">
                         <div
-                          className="h-full rounded bg-[#C4B5FD] transition-all duration-200"
+                          className="h-full rounded bg-[#C4B5FD] transition-all duration-500"
                           style={{ width: `${Math.min(100, chapterProgress * 140)}%` }}
                         />
                       </div>
@@ -800,7 +771,7 @@ export function LaunchVideoStage({
                       </div>
                       <div className="mt-2 h-6 w-full rounded bg-white/10">
                         <div
-                          className="h-full rounded bg-[#B8F25A] transition-all duration-200"
+                          className="h-full rounded bg-[#B8F25A] transition-all duration-500"
                           style={{ width: `${Math.min(20, chapterProgress * 45)}%` }}
                         />
                       </div>
@@ -812,8 +783,8 @@ export function LaunchVideoStage({
 
             {/* SCENE 8 (43-48s): CLOSING BRAND REVEAL */}
             {activeChapter.id === 'closing' && (
-              <div className="relative flex h-full w-full flex-col items-center justify-center p-6 text-center sm:p-12">
-                <MayflyLogo className="mb-8 h-32 w-32 sm:h-44 sm:w-44 lg:h-52 lg:w-52" tone="dark" />
+              <div className="relative flex h-full flex-col items-center justify-center p-6 text-center sm:p-12">
+                <MayflyLogo className="mb-6 h-16 w-16" tone="dark" />
                 <h2 className="font-display text-3xl leading-tight font-bold tracking-tight text-[#F6F5F1] sm:text-5xl lg:text-6xl">
                   Build. Preview. <span className="text-[#B8F25A]">Sleep. Repeat.</span>
                 </h2>
@@ -916,7 +887,7 @@ export function LaunchVideoStage({
                         if (ok) {
                           setAudioUnlocked(true);
                           mayflyAudio.setMuted(false);
-                          mayflyAudio.playUnlockChime();
+                          mayflyAudio.playPlayToggle(true);
                           if (isPlaying) {
                             mayflyAudio.startAmbient();
                           }
@@ -940,7 +911,7 @@ export function LaunchVideoStage({
                     <VolumeX className="h-3.5 w-3.5" />
                   )}
                   <span className="hidden sm:inline">
-                    {soundEnabled ? (audioUnlocked ? 'Sound On' : 'Click for sound') : 'Muted'}
+                    {soundEnabled ? (audioUnlocked ? 'Sound On' : 'Audio Ready') : 'Muted'}
                   </span>
                 </button>
 
@@ -950,7 +921,7 @@ export function LaunchVideoStage({
                     void unlockAudioIfEnabled().then((ok) => {
                       if (ok && soundEnabled) mayflyAudio.playUiClick();
                     });
-                    setSpeed((s) => (s === 1 ? 2 : s === 2 ? 3 : 1));
+                    setSpeed((s) => (s === 1 ? 1.5 : 1));
                   }}
                   className="rounded-md border border-white/15 px-2.5 py-1 font-mono text-xs text-[#F6F5F1]/80 hover:bg-white/10 cursor-pointer"
                 >
@@ -1027,7 +998,12 @@ export function LaunchVideoStage({
           })}
         </div>
 
-        <LandingHighlights />
+        <SectionTip
+          sectionLabel="Launch Film"
+          tone="dark"
+          className="mt-4"
+          tip="Jump straight to any chapter below, toggle 1.5x playback or captions in the player bar, and enable Sound for ambient Web Audio cues."
+        />
       </div>
     </section>
   );

@@ -3,8 +3,11 @@ import gsap from 'gsap';
 import { TopBar } from './components/TopBar';
 import { LaunchVideoStage } from './components/LaunchVideoStage';
 import { DesignsAndSketches } from './components/DesignsAndSketches';
+import { GitHubPrStatsProof } from './components/GitHubPrStatsProof';
 import { LaunchDetails } from './components/LaunchDetails';
+import { Footer } from './components/Footer';
 import { SectionDotNav } from './components/SectionDotNav';
+import { AmbientMouseFollower } from './components/AmbientMouseFollower';
 
 export default function App() {
   const [activeSection, setActiveSection] = useState('launch-video');
@@ -42,7 +45,7 @@ export default function App() {
         .to(maskEl, {
           clipPath: 'inset(0% 0% 0% 0%)',
           opacity: 0.86,
-          duration: 0.1,
+          duration: 0.18,
           ease: 'power2.inOut',
         })
         .add(() => {
@@ -54,7 +57,7 @@ export default function App() {
             {
               opacity: 1,
               y: 0,
-              duration: 0.16,
+              duration: 0.32,
               ease: 'power3.out',
               clearProps: 'transform,opacity',
             }
@@ -63,7 +66,7 @@ export default function App() {
         .to(maskEl, {
           clipPath: 'inset(0% 0% 100% 0%)',
           opacity: 0,
-          duration: 0.12,
+          duration: 0.24,
           ease: 'power3.out',
         });
     },
@@ -80,6 +83,7 @@ export default function App() {
     const sections = Array.from(document.querySelectorAll<HTMLElement>('[data-section-id]'));
     if (sections.length === 0) return;
 
+    const mainEl = document.getElementById('main-content');
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -89,7 +93,7 @@ export default function App() {
           }
         });
       },
-      { rootMargin: '-30% 0px -50% 0px', threshold: 0.01 }
+      { root: mainEl, rootMargin: '-30% 0px -50% 0px', threshold: 0.01 }
     );
 
     sections.forEach((s) => observer.observe(s));
@@ -102,7 +106,10 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#111214] text-[#F6F5F1]">
+    <div className="flex h-dvh flex-col overflow-hidden bg-[#111214] text-[#F6F5F1]">
+      {/* Ambient Mouse Follower */}
+      <AmbientMouseFollower activeSection={activeSection} />
+
       {/* Cinematic Slide-Mask & Cross-Fade Section Transition Curtain */}
       <div
         ref={transitionMaskRef}
@@ -125,19 +132,24 @@ export default function App() {
         onNavigateSection={navigateToSection}
       />
 
-      <main>
+      <main
+        id="main-content"
+        className="relative flex-1 overflow-y-auto [overflow-x:clip] scroll-smooth snap-y snap-proximity motion-reduce:scroll-auto motion-reduce:snap-none"
+      >
         <LaunchVideoStage
           isPlaying={isPlayingVideo}
           onSetPlaying={setIsPlayingVideo}
           onJumpToDesigns={() => navigateToSection('designs-sketches')}
         />
         <DesignsAndSketches />
+        <GitHubPrStatsProof />
         <LaunchDetails
           onReplayVideo={() => {
             setIsPlayingVideo(true);
             navigateToSection('launch-video');
           }}
         />
+        <Footer onNavigateSection={navigateToSection} />
       </main>
     </div>
   );

@@ -1,6 +1,3 @@
-import { Github } from 'lucide-react';
-import { MayflyLogo } from './MayflyLogo';
-
 interface TopBarProps {
   activeSection: string;
   isPlayingVideo: boolean;
@@ -22,9 +19,22 @@ export function TopBar({
   onTogglePlayVideo,
 }: TopBarProps) {
   return (
-    <header className="sticky top-0 z-40 border-b border-white/10 bg-[#111214]/92 backdrop-blur-md">
-      <div className="mx-auto grid h-20 max-w-[1840px] grid-cols-[1fr_auto_1fr] items-center gap-3 px-4 sm:px-6 lg:h-24 lg:px-8">
-        <nav aria-label="Product showcase sections" className="hidden items-center gap-5 md:flex">
+    <header className="relative z-40 shrink-0 border-b border-white/10 bg-[#111214]/92 backdrop-blur-md">
+      <div className="mx-auto flex h-14 max-w-[1360px] items-center justify-between gap-8 px-6 lg:px-10">
+        {/* Zone 1: Single clean text wordmark */}
+        <a
+          href="#launch-video"
+          onClick={(e) => {
+            e.preventDefault();
+            onNavigateSection('launch-video');
+          }}
+          className="font-display text-lg font-bold tracking-tight text-[#F6F5F1] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B8F25A]"
+        >
+          Mayfly
+        </a>
+
+        {/* Zone 2: 4 concise single-line navigation links */}
+        <nav aria-label="Product showcase sections" className="hidden md:flex items-center gap-7">
           {NAV_ITEMS.map((item) => {
             const isActive = activeSection === item.id;
             return (
@@ -48,28 +58,8 @@ export function TopBar({
           })}
         </nav>
 
-        <a
-          href="#launch-video"
-          onClick={(e) => {
-            e.preventDefault();
-            onNavigateSection('launch-video');
-          }}
-          className="col-start-2 inline-flex items-center gap-3 font-display text-xl font-bold tracking-tight text-[#F6F5F1] whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B8F25A] lg:text-2xl"
-        >
-          <MayflyLogo className="h-12 w-12 lg:h-16 lg:w-16" tone="dark" />
-          Mayfly
-        </a>
-
-        <div className="flex items-center justify-end gap-3">
-          <a
-            href="https://github.com/Meetamadhu/mayflydeck"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Mayfly on GitHub"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-white/15 text-[#F6F5F1] transition-colors hover:border-[#B8F25A]/50 hover:text-[#B8F25A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B8F25A]"
-          >
-            <Github className="h-4 w-4" />
-          </a>
+        {/* Zone 3: Single primary action button */}
+        <div className="flex items-center shrink-0">
           <button
             type="button"
             onClick={onTogglePlayVideo}
