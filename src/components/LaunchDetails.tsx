@@ -638,7 +638,7 @@ export function LaunchDetails({ onReplayVideo }: LaunchDetailsProps) {
               </div>
               <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
                 {[
-                  'GitHub Marketplace (as a GitHub App)',
+                  'LinkedIn and direct outreach to engineering teams',
                   'Developer communities',
                   'Product Hunt launch',
                   'Technical content marketing',

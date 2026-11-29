@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ArrowUp, ExternalLink, GitBranch, Mail, Shield, X } from 'lucide-react';
+import { ArrowUp, ExternalLink, Github, Linkedin, Mail, Shield, X } from 'lucide-react';
 import { MayflyLogo } from './MayflyLogo';
 
 type FooterDialogType = 'privacy' | 'terms' | 'security' | null;
@@ -154,13 +154,13 @@ export function Footer({ onNavigateSection }: FooterProps) {
               <ul className="mt-3 space-y-2 text-sm text-[#E6EDF7]/80">
                 <li>
                   <a
-                    href="https://github.com/Meetamadhu/mayfly"
+                    href="https://www.linkedin.com/company/mayflyy/posts/"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 hover:text-[#3DDBB0] transition-colors whitespace-nowrap shrink-0"
                   >
-                    <GitBranch className="h-3.5 w-3.5 text-[#7EB6FF]" />
-                    <span>GitHub Repo</span>
+                    <Linkedin className="h-3.5 w-3.5 text-[#7EB6FF]" />
+                    <span>LinkedIn</span>
                     <ExternalLink className="h-3 w-3 opacity-60" />
                   </a>
                 </li>
@@ -177,7 +177,7 @@ export function Footer({ onNavigateSection }: FooterProps) {
                 </li>
                 <li>
                   <a
-                    href="https://github.com/Meetamadhu/mayfly/issues"
+                    href="https://13-202-0-130.sslip.io/contact"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 hover:text-[#3DDBB0] transition-colors whitespace-nowrap shrink-0"
@@ -228,7 +228,13 @@ export function Footer({ onNavigateSection }: FooterProps) {
 
           {/* Quiet Copyright & Back-to-top Bar */}
           <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-6 text-xs text-[#E6EDF7]/55 sm:flex-row sm:items-center">
-            <p>© {new Date().getFullYear()} Mayfly. Ephemeral preview environments for GitHub.</p>
+            <div className="flex items-center gap-3">
+              <p>© {new Date().getFullYear()} Mayfly. Ephemeral preview environments for GitHub.</p>
+              {/* Placeholder: no link until Mayfly's public GitHub page is ready. */}
+              <span className="inline-flex opacity-50" aria-hidden="true" title="GitHub (coming soon)">
+                <Github className="h-4 w-4" />
+              </span>
+            </div>
             <button
               type="button"
               onClick={scrollToTop}
