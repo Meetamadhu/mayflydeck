@@ -1,20 +1,21 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# Mayfly deck
 
-# Run and deploy your AI Studio app
+The interactive pitch page for [Mayfly](https://www.linkedin.com/company/mayflyy/), automatic preview environments for GitHub pull requests.
 
-This contains everything you need to run your app locally.
+Live at https://mayflydeck.vercel.app
 
-View your app in AI Studio: https://ai.studio/apps/738a700f-e301-44d6-aa83-a0ba47867132
+## Run locally
 
-## Run Locally
+Needs Node.js 20+ (or Bun).
 
-**Prerequisites:**  Node.js
+```bash
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # production build in dist/
+```
 
+## Changing the demo server address
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+All "Live demo" and "Contact us" links read one value, `VITE_DEMO_URL`.
+Set it in `.env` locally (see `.env.example`) and in the Vercel project's environment variables, then redeploy.
+If it isn't set, the deck falls back to the address in `src/config.ts`.

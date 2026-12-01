@@ -14,7 +14,7 @@ export const VIDEO_CHAPTERS: VideoChapter[] = [
   {
     id: 'opening',
     index: '01',
-    title: 'Opening Reveal',
+    title: 'Intro',
     startSec: 0,
     endSec: 6,
     caption: 'Every pull request deserves its own environment. Preview smarter. Ship faster. Spend less.',
@@ -23,7 +23,7 @@ export const VIDEO_CHAPTERS: VideoChapter[] = [
   {
     id: 'problem-sketch',
     index: '02',
-    title: 'Staging Bottleneck Sketch',
+    title: 'The staging problem',
     startSec: 6,
     endSec: 12,
     caption: 'Shared staging servers collide when teams push parallel pull requests—wasting compute and stalling reviews.',
@@ -32,7 +32,7 @@ export const VIDEO_CHAPTERS: VideoChapter[] = [
   {
     id: 'kinetic-blades',
     index: '03',
-    title: 'Kinetic Feature Blades',
+    title: 'What Mayfly does',
     startSec: 12,
     endSec: 20,
     caption: 'Mayfly provisions isolated PR containers, shareable URLs, automatic sleep, on-demand wake, and cleanup.',
@@ -41,7 +41,7 @@ export const VIDEO_CHAPTERS: VideoChapter[] = [
   {
     id: 'pipeline-flow',
     index: '04',
-    title: 'GitHub Pipeline',
+    title: 'How it works',
     startSec: 20,
     endSec: 27,
     caption: 'GitHub PR → Webhook → Container build → Live URL → Review → Sleep → Wake → PR closed → Cleanup.',
@@ -50,7 +50,7 @@ export const VIDEO_CHAPTERS: VideoChapter[] = [
   {
     id: 'sleep-wake',
     index: '05',
-    title: 'Sleep & Wake Engine',
+    title: 'Sleep and wake',
     startSec: 27,
     endSec: 33,
     caption: 'Inactive previews sleep automatically to cut idle compute, then wake when accessed.',
@@ -59,7 +59,7 @@ export const VIDEO_CHAPTERS: VideoChapter[] = [
   {
     id: 'console-ui',
     index: '06',
-    title: 'Control Plane UI',
+    title: 'The board',
     startSec: 33,
     endSec: 38,
     caption: 'Track running and sleeping containers, connected GitHub repositories, and cost estimates in one console.',
@@ -68,10 +68,10 @@ export const VIDEO_CHAPTERS: VideoChapter[] = [
   {
     id: 'economics',
     index: '07',
-    title: 'Compute Economics',
+    title: 'What it saves',
     startSec: 38,
     endSec: 43,
-    caption: 'Illustrative scenario: $360 always-on vs. $72 estimated Mayfly running compute (80% potential savings at 20% usage).',
+    caption: 'Example: 10 previews kept awake all month cost ₹36,000. Awake only 20% of the time with Mayfly, ₹7,200.',
     accent: 'lime',
   },
   {
@@ -277,7 +277,7 @@ export const INITIAL_SHOWCASE_ENVS: ShowcaseEnvironment[] = [
     status: 'Running',
     cpuUsage: '0.24 vCPU',
     memoryUsage: '312 MB',
-    estHourlyCost: '$0.05 / hr',
+    estHourlyCost: '₹5 / hr',
   },
   {
     id: 'env-415',
@@ -289,7 +289,7 @@ export const INITIAL_SHOWCASE_ENVS: ShowcaseEnvironment[] = [
     status: 'Sleeping',
     cpuUsage: '0.00 vCPU',
     memoryUsage: '0 MB',
-    estHourlyCost: '$0.00 / hr (sleeping)',
+    estHourlyCost: '₹0 / hr (asleep)',
   },
   {
     id: 'env-109',
@@ -301,7 +301,7 @@ export const INITIAL_SHOWCASE_ENVS: ShowcaseEnvironment[] = [
     status: 'Running',
     cpuUsage: '0.18 vCPU',
     memoryUsage: '240 MB',
-    estHourlyCost: '$0.05 / hr',
+    estHourlyCost: '₹5 / hr',
   },
   {
     id: 'env-104',
@@ -313,7 +313,7 @@ export const INITIAL_SHOWCASE_ENVS: ShowcaseEnvironment[] = [
     status: 'Sleeping',
     cpuUsage: '0.00 vCPU',
     memoryUsage: '0 MB',
-    estHourlyCost: '$0.00 / hr (sleeping)',
+    estHourlyCost: '₹0 / hr (asleep)',
   },
 ];
 

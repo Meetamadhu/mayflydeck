@@ -1,4 +1,5 @@
 import { MayflyLogo } from './MayflyLogo';
+import { demoLink } from '../config';
 
 interface TopBarProps {
   activeSection: string;
@@ -8,11 +9,11 @@ interface TopBarProps {
 }
 
 const NAV_ITEMS = [
-  { id: 'launch-video', label: 'Launch Video' },
-  { id: 'designs-sketches', label: 'Designs & Sketches' },
+  { id: 'launch-video', label: 'Film' },
+  { id: 'designs-sketches', label: 'How it works' },
   { id: 'working-today', label: 'Working today' },
   { id: 'economics', label: 'Economics' },
-  { id: 'roadmap', label: 'Roadmap' },
+  { id: 'roadmap', label: 'Plans & roadmap' },
 ];
 
 export function TopBar({
@@ -24,7 +25,7 @@ export function TopBar({
   return (
     <header className="relative z-40 shrink-0 border-b border-white/10 bg-[#0B1322]/92 backdrop-blur-md">
       <div className="mx-auto flex h-14 max-w-[1360px] items-center justify-between gap-8 px-6 lg:px-10">
-        {/* Zone 1: Single clean text wordmark */}
+        
         <a
           href="#launch-video"
           onClick={(e) => {
@@ -37,7 +38,7 @@ export function TopBar({
           Mayfly
         </a>
 
-        {/* Zone 2: 4 concise single-line navigation links */}
+        
         <nav aria-label="Product showcase sections" className="hidden md:flex items-center gap-7">
           {NAV_ITEMS.map((item) => {
             const isActive = activeSection === item.id;
@@ -62,10 +63,10 @@ export function TopBar({
           })}
         </nav>
 
-        {/* Zone 3: Single primary action button */}
+        
         <div className="flex items-center gap-3 shrink-0">
           <a
-            href="https://13-202-0-130.sslip.io"
+            href={demoLink()}
             target="_blank"
             rel="noopener noreferrer"
             className="rounded-md border border-white/20 px-3 py-1.5 text-xs font-semibold text-[#E6EDF7] transition-colors duration-150 hover:border-[#3DDBB0]/60 hover:text-[#3DDBB0] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3DDBB0]"
@@ -77,7 +78,7 @@ export function TopBar({
             onClick={onTogglePlayVideo}
             className="rounded-md bg-[#3DDBB0] px-4 py-1.5 text-xs font-semibold text-[#0B1322] transition-transform duration-150 hover:bg-[#5FE6C2] active:scale-[0.98] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3DDBB0]"
           >
-            {isPlayingVideo ? 'Pause Video' : 'Play Launch Video'}
+            {activeSection !== 'launch-video' ? 'Watch film' : isPlayingVideo ? 'Pause film' : 'Play film'}
           </button>
         </div>
       </div>

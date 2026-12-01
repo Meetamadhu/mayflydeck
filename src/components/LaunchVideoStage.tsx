@@ -16,7 +16,6 @@ import {
 } from 'lucide-react';
 import { MayflyLogo } from './MayflyLogo';
 import { AmbientGlow } from './AmbientGlow';
-import { SectionTip } from './SectionTip';
 import { mayflyAudio } from '../audio/mayflyAudioEngine';
 import {
   KINETIC_BLADES,
@@ -434,7 +433,7 @@ export function LaunchVideoStage({
                   className="mt-4 hidden font-mono text-xs tracking-wide text-[#3DDBB0] sm:mt-6 sm:block"
                   style={revealStyle(introAt(0.52, 0.6))}
                 >
-                  Mayfly Product Film · 00:48 Continuous Motion
+                  Mayfly in 48 seconds
                 </p>
 
                 <h2
@@ -463,7 +462,7 @@ export function LaunchVideoStage({
                   className="mt-2 rounded-md border border-white/15 bg-[#13203A] px-3 py-1 text-[11px] font-medium text-[#E6EDF7] transition-colors hover:border-[#3DDBB0]/50 hover:text-[#3DDBB0] whitespace-nowrap cursor-pointer sm:mt-6 sm:px-3.5 sm:py-2 sm:text-xs"
                   style={revealStyle(introAt(0.71, 0.8))}
                 >
-                  Inspect Designs &amp; Sketches
+                  See how it works
                 </button>
                 </div>
               </div>
@@ -475,7 +474,7 @@ export function LaunchVideoStage({
                 <div className="mx-auto grid w-full max-w-5xl grid-cols-1 items-center gap-8 md:grid-cols-12">
                   <div className="md:col-span-5">
                     <span className="font-mono text-xs text-[#F0C27A]">
-                      Scene 02 · Architectural Sketch
+                      The problem
                     </span>
                     <h2 className="mt-2 font-display text-2xl font-bold text-[#E6EDF7] sm:text-4xl">
                       Always-on shared staging breaks parallel velocity.
@@ -498,13 +497,13 @@ export function LaunchVideoStage({
                       <rect x="0" y="0" width="480" height="210" fill="#E6EDF7" />
                       {/* Branch boxes */}
                       <rect x="18" y="24" width="132" height="36" rx="4" stroke="#0B1322" strokeWidth="1.8" strokeDasharray="4 2" />
-                      <text x="30" y="46" fill="#0B1322" fontSize="11" fontFamily="JetBrains Mono">PR #391 feat/pay</text>
+                      <text x="30" y="46" fill="#0B1322" fontSize="11" fontFamily="IBM Plex Mono">PR #391 feat/pay</text>
 
                       <rect x="18" y="86" width="132" height="36" rx="4" stroke="#0B1322" strokeWidth="1.8" strokeDasharray="4 2" />
-                      <text x="30" y="108" fill="#0B1322" fontSize="11" fontFamily="JetBrains Mono">PR #394 fix/auth</text>
+                      <text x="30" y="108" fill="#0B1322" fontSize="11" fontFamily="IBM Plex Mono">PR #394 fix/auth</text>
 
                       <rect x="18" y="148" width="132" height="36" rx="4" stroke="#0B1322" strokeWidth="1.8" strokeDasharray="4 2" />
-                      <text x="30" y="170" fill="#0B1322" fontSize="11" fontFamily="JetBrains Mono">PR #398 ui/cart</text>
+                      <text x="30" y="170" fill="#0B1322" fontSize="11" fontFamily="IBM Plex Mono">PR #398 ui/cart</text>
 
                       {/* Animated Sketch Arrows */}
                       {[
@@ -524,11 +523,11 @@ export function LaunchVideoStage({
 
                       {/* Bottleneck Server Box */}
                       <rect x="296" y="54" width="164" height="102" rx="6" fill="#0B1322" />
-                      <text x="314" y="82" fill="#3DDBB0" fontSize="11" fontFamily="JetBrains Mono">staging.internal</text>
-                      <text x="314" y="106" fill="#E6EDF7" fontSize="10" fontFamily="JetBrains Mono">
+                      <text x="314" y="82" fill="#3DDBB0" fontSize="11" fontFamily="IBM Plex Mono">staging.internal</text>
+                      <text x="314" y="106" fill="#E6EDF7" fontSize="10" fontFamily="IBM Plex Mono">
                         {chapterProgress > 0.45 ? 'CONFLICT: QUEUE LOCKED' : '1 shared slot'}
                       </text>
-                      <text x="314" y="130" fill="#F0C27A" fontSize="10" fontFamily="JetBrains Mono">
+                      <text x="314" y="130" fill="#F0C27A" fontSize="10" fontFamily="IBM Plex Mono">
                         24/7 idle burn
                       </text>
                     </svg>
@@ -624,7 +623,7 @@ export function LaunchVideoStage({
                   <div className="mb-6 flex items-center justify-between">
                     <div>
                       <span className="font-mono text-xs text-[#3DDBB0]">
-                        Scene 04 · End-to-End Lifecycle
+                        How it works
                       </span>
                       <h2 className="mt-1 font-display text-2xl font-bold text-[#E6EDF7] sm:text-3xl">
                         From pull request to automated cleanup.
@@ -688,7 +687,7 @@ export function LaunchVideoStage({
                 <div className="mx-auto grid w-full max-w-5xl grid-cols-1 items-center gap-8 md:grid-cols-12">
                   <div className="md:col-span-5">
                     <span className="font-mono text-xs text-[#F0C27A]">
-                      Scene 05 · Intelligent Resource Management
+                      Sleep and wake
                     </span>
                     <h2 className="mt-2 font-display text-2xl font-bold text-[#E6EDF7] sm:text-4xl">
                       Automatic sleep when idle. Wake on demand.
@@ -757,9 +756,9 @@ export function LaunchVideoStage({
                   </div>
                   <div className="mt-4 space-y-2.5 font-mono text-xs">
                     {[
-                      { pr: '#418 feat/checkout-rework', state: 'Running', cost: '$0.05/hr', color: '#3DDBB0' },
-                      { pr: '#415 fix/cart-discount', state: 'Sleeping', cost: '$0.00/hr', color: '#F0C27A' },
-                      { pr: '#109 feat/webhook-retries', state: 'Running', cost: '$0.05/hr', color: '#3DDBB0' },
+                      { pr: '#418 feat/checkout-rework', state: 'Running', cost: '₹5/hr', color: '#3DDBB0' },
+                      { pr: '#415 fix/cart-discount', state: 'Sleeping', cost: '₹0/hr', color: '#F0C27A' },
+                      { pr: '#109 feat/webhook-retries', state: 'Running', cost: '₹5/hr', color: '#3DDBB0' },
                     ].map((row) => (
                       <div
                         key={row.pr}
@@ -783,24 +782,24 @@ export function LaunchVideoStage({
                 <div className="mx-auto grid w-full max-w-5xl grid-cols-1 items-center gap-8 md:grid-cols-12">
                   <div className="md:col-span-5">
                     <span className="font-mono text-xs text-[#3DDBB0]">
-                      Scene 07 · Illustrative Cost Comparison
+                      Example
                     </span>
                     <p className="mt-2 font-display text-6xl font-bold tabular-nums text-[#3DDBB0]">
                       80%
                     </p>
                     <p className="mt-1 font-display text-xl font-semibold text-[#E6EDF7]">
-                      Potential running-compute savings
+                      Less spent on idle previews
                     </p>
                     <p className="mt-3 text-xs leading-relaxed text-[#E6EDF7]/65">
-                      Illustrative 10-environment scenario at $0.05/hr assuming 20% active usage
+                      Example: 10 previews at ₹5/hr, awake 20% of the time
                       over a 30-day month (excludes other infrastructure expenses).
                     </p>
                   </div>
                   <div className="space-y-5 rounded-xl border border-white/12 bg-[#111C33] p-6 md:col-span-7">
                     <div>
                       <div className="flex justify-between font-mono text-xs">
-                        <span>Traditional Always-On Staging</span>
-                        <span className="tabular-nums">$360 / mo</span>
+                        <span>Kept awake 24/7</span>
+                        <span className="tabular-nums">₹36,000 / mo</span>
                       </div>
                       <div className="mt-2 h-6 w-full rounded bg-white/10">
                         <div
@@ -811,8 +810,8 @@ export function LaunchVideoStage({
                     </div>
                     <div>
                       <div className="flex justify-between font-mono text-xs">
-                        <span>Mayfly Estimated Running Compute (20% active)</span>
-                        <span className="tabular-nums text-[#3DDBB0]">$72 / mo</span>
+                        <span>With Mayfly (awake 20%)</span>
+                        <span className="tabular-nums text-[#3DDBB0]">₹7,200 / mo</span>
                       </div>
                       <div className="mt-2 h-6 w-full rounded bg-white/10">
                         <div
@@ -1043,12 +1042,6 @@ export function LaunchVideoStage({
           })}
         </div>
 
-        <SectionTip
-          sectionLabel="Launch Film"
-          tone="dark"
-          className="mt-4"
-          tip="Jump straight to any chapter below, toggle 1.5x playback or captions in the player bar, and enable Sound for ambient Web Audio cues."
-        />
       </div>
     </section>
   );
