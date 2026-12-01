@@ -98,7 +98,7 @@ export function Footer({ onNavigateSection }: FooterProps) {
                     onClick={() => onNavigateSection('launch-video')}
                     className="hover:text-[#3DDBB0] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                   >
-                    Launch Video
+                    Film
                   </button>
                 </li>
                 <li>
@@ -107,7 +107,7 @@ export function Footer({ onNavigateSection }: FooterProps) {
                     onClick={() => onNavigateSection('designs-sketches')}
                     className="hover:text-[#3DDBB0] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                   >
-                    Designs &amp; Sketches
+                    How it works
                   </button>
                 </li>
                 <li>
@@ -117,15 +117,6 @@ export function Footer({ onNavigateSection }: FooterProps) {
                     className="hover:text-[#3DDBB0] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                   >
                     Working today
-                  </button>
-                </li>
-                <li>
-                  <button
-                    type="button"
-                    onClick={() => onNavigateSection('pr-social-proof')}
-                    className="hover:text-[#3DDBB0] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-                  >
-                    Sample activity
                   </button>
                 </li>
                 <li>
@@ -143,7 +134,7 @@ export function Footer({ onNavigateSection }: FooterProps) {
                     onClick={() => onNavigateSection('roadmap')}
                     className="hover:text-[#3DDBB0] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                   >
-                    Roadmap
+                    Plans &amp; roadmap
                   </button>
                 </li>
               </ul>

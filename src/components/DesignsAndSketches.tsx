@@ -18,7 +18,6 @@ import {
   ShowcaseEnvironment,
 } from '../data/launchVideoData';
 import { AmbientGlow } from './AmbientGlow';
-import { SectionTip } from './SectionTip';
 import { demoLink } from '../config';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -66,7 +65,7 @@ export function DesignsAndSketches() {
           status: nextStatus,
           cpuUsage: nextStatus === 'Running' ? '0.22 vCPU' : '0.00 vCPU',
           memoryUsage: nextStatus === 'Running' ? '290 MB' : '0 MB',
-          estHourlyCost: nextStatus === 'Running' ? '$0.05 / hr' : '$0.00 / hr (sleeping)',
+          estHourlyCost: nextStatus === 'Running' ? '₹5 / hr' : '₹0 / hr (asleep)',
         };
       })
     );
@@ -78,12 +77,12 @@ export function DesignsAndSketches() {
     {
       id: 'branching',
       label: '01. Branch Isolation Sketch',
-      caption: 'Hand-drawn system topology showing parallel GitHub PRs isolated in separate containers.',
+      caption: 'Each open pull request runs in its own container, so branches never overwrite each other.',
     },
     {
       id: 'sleepwake',
       label: '02. Sleep & Wake Sketch',
-      caption: 'State-machine napkin sketch mapping idle sleep transitions and request-triggered wake.',
+      caption: 'An idle preview goes to sleep; the next visit to its link wakes it up.',
     },
     {
       id: 'wireframe',
@@ -110,14 +109,14 @@ export function DesignsAndSketches() {
           <div className="flex flex-wrap items-end justify-between gap-6">
             <div>
               <p className="font-mono text-xs tracking-wide text-[#F0C27A]">
-                Designs &amp; Sketches · Kinetic Motion Study
+                What Mayfly does
               </p>
               <h2 className="mt-2 font-display text-3xl font-bold tracking-tight sm:text-4xl">
-                Interactive expanding feature blades.
+                Five things that happen on every pull request.
               </h2>
             </div>
             <p className="text-xs text-[#E6EDF7]/60">
-              Hover or click any blade to inspect its architectural sketch
+              Hover or tap a card to open it
             </p>
           </div>
 
@@ -205,30 +204,30 @@ export function DesignsAndSketches() {
                             {blade.sketchType === 'container' && (
                               <>
                                 <rect x="12" y="12" width="120" height="44" rx="4" stroke="#7EB6FF" strokeWidth="1.6" strokeDasharray="4 3" />
-                                <text x="24" y="38" fill="#E6EDF7" fontSize="10" fontFamily="JetBrains Mono">PR #418 build</text>
+                                <text x="24" y="38" fill="#E6EDF7" fontSize="10" fontFamily="IBM Plex Mono">PR #418 build</text>
                                 <path d="M136 34 H184" stroke="#7EB6FF" strokeWidth="1.8" />
                                 <rect x="188" y="12" width="120" height="44" rx="4" fill="#13203A" stroke="#3DDBB0" strokeWidth="1.6" />
-                                <text x="198" y="38" fill="#3DDBB0" fontSize="10" fontFamily="JetBrains Mono">pr-418.mayfly</text>
+                                <text x="198" y="38" fill="#3DDBB0" fontSize="10" fontFamily="IBM Plex Mono">pr-418.mayfly</text>
                               </>
                             )}
                             {blade.sketchType === 'sleep' && (
                               <>
                                 <path d="M12 18 H90 L130 54 H304" stroke="#F0C27A" strokeWidth="2" />
-                                <text x="148" y="42" fill="#F0C27A" fontSize="10" fontFamily="JetBrains Mono">Sleeping (0 active compute)</text>
+                                <text x="148" y="42" fill="#F0C27A" fontSize="10" fontFamily="IBM Plex Mono">Sleeping (0 active compute)</text>
                               </>
                             )}
                             {blade.sketchType === 'wake' && (
                               <>
                                 <path d="M12 52 H110 L150 18 H304" stroke="#3DDBB0" strokeWidth="2" />
                                 <circle cx="150" cy="18" r="5" fill="#3DDBB0" />
-                                <text x="166" y="38" fill="#E6EDF7" fontSize="10" fontFamily="JetBrains Mono">HTTP access wakes container</text>
+                                <text x="166" y="38" fill="#E6EDF7" fontSize="10" fontFamily="IBM Plex Mono">HTTP access wakes container</text>
                               </>
                             )}
                             {blade.sketchType === 'cleanup' && (
                               <>
                                 <rect x="16" y="14" width="90" height="40" rx="4" stroke="#E6EDF7" strokeOpacity="0.4" strokeDasharray="3 3" />
                                 <path d="M116 34 H196" stroke="#7EB6FF" strokeWidth="1.8" />
-                                <text x="206" y="38" fill="#7EB6FF" fontSize="10" fontFamily="JetBrains Mono">PR Closed → Clean</text>
+                                <text x="206" y="38" fill="#7EB6FF" fontSize="10" fontFamily="IBM Plex Mono">PR Closed → Clean</text>
                               </>
                             )}
                           </svg>
@@ -245,12 +244,6 @@ export function DesignsAndSketches() {
               })}
             </div>
           </div>
-          <SectionTip
-            sectionLabel="Kinetic Blades"
-            tone="dark"
-            className="mt-5"
-            tip="Hover or click any blade to expand its architectural schematic and inspect how PR lifecycle stages fit together."
-          />
         </div>
       </section>
 
@@ -263,10 +256,10 @@ export function DesignsAndSketches() {
           <div className="flex flex-wrap items-end justify-between gap-6">
             <div>
               <p className="font-mono text-xs tracking-wide text-[#0B1322]/60">
-                System Blueprints &amp; Hand-Drawn Sketches
+                How it fits together
               </p>
               <h2 className="mt-2 font-display text-3xl font-bold tracking-tight sm:text-4xl">
-                Product architecture sketched from first principles.
+                The architecture, sketched out.
               </h2>
             </div>
 
@@ -276,7 +269,7 @@ export function DesignsAndSketches() {
               className="inline-flex items-center gap-2 rounded-md bg-[#0B1322] px-4 py-2 text-xs font-semibold text-[#3DDBB0] hover:bg-[#16223B] whitespace-nowrap shrink-0 cursor-pointer"
             >
               <RotateCcw className="h-3.5 w-3.5" />
-              <span>Replay Ink Sketch</span>
+              <span>Redraw</span>
             </button>
           </div>
 
@@ -320,7 +313,7 @@ export function DesignsAndSketches() {
             <div className="rounded-xl border border-black/15 bg-white p-6 lg:col-span-8 lg:p-8">
               <div className="mb-4 flex items-center justify-between border-b border-black/10 pb-3 font-mono text-xs text-[#0B1322]/65">
                 <span>{currentSketchMeta.label}</span>
-                <span>Drafting Scale 1:1 · Vector Ink</span>
+                <span>Architecture sketch</span>
               </div>
 
               <div
@@ -337,8 +330,8 @@ export function DesignsAndSketches() {
                   <svg viewBox="0 0 680 310" className="w-full" fill="none">
                     {/* GitHub Repo Box */}
                     <rect x="24" y="110" width="130" height="84" rx="6" stroke="#0B1322" strokeWidth="2" className="sketch-ink-line" />
-                    <text x="42" y="148" fill="#0B1322" fontSize="13" fontFamily="JetBrains Mono" fontWeight="600">GitHub Repo</text>
-                    <text x="42" y="168" fill="#0B1322" fontSize="11" fontFamily="JetBrains Mono" opacity="0.65">main + PRs</text>
+                    <text x="42" y="148" fill="#0B1322" fontSize="13" fontFamily="IBM Plex Mono" fontWeight="600">GitHub Repo</text>
+                    <text x="42" y="168" fill="#0B1322" fontSize="11" fontFamily="IBM Plex Mono" opacity="0.65">main + PRs</text>
 
                     {/* Branch Splines */}
                     <path d="M154 130 C220 130, 210 56, 290 56" stroke="#0B1322" strokeWidth="2" className="sketch-ink-line" />
@@ -353,15 +346,15 @@ export function DesignsAndSketches() {
                     ].map((box) => (
                       <g key={box.title}>
                         <rect x="290" y={box.y} width="220" height="60" rx="6" fill={box.fill} stroke="#0B1322" strokeWidth="2" className="sketch-ink-line" />
-                        <text x="308" y={box.y + 26} fill="#0B1322" fontSize="12" fontFamily="JetBrains Mono" fontWeight="600">{box.title}</text>
-                        <text x="308" y={box.y + 44} fill="#0B1322" fontSize="10" fontFamily="JetBrains Mono">{box.url}</text>
+                        <text x="308" y={box.y + 26} fill="#0B1322" fontSize="12" fontFamily="IBM Plex Mono" fontWeight="600">{box.title}</text>
+                        <text x="308" y={box.y + 44} fill="#0B1322" fontSize="10" fontFamily="IBM Plex Mono">{box.url}</text>
                       </g>
                     ))}
 
                     {/* Hand-drawn margin bracket note */}
                     <path d="M530 40 H548 V264 H530" stroke="#0B1322" strokeWidth="1.6" strokeDasharray="4 3" className="sketch-ink-line" />
-                    <text x="560" y="148" fill="#0B1322" fontSize="11" fontFamily="JetBrains Mono">Zero branch</text>
-                    <text x="560" y="164" fill="#0B1322" fontSize="11" fontFamily="JetBrains Mono">collisions</text>
+                    <text x="560" y="148" fill="#0B1322" fontSize="11" fontFamily="IBM Plex Mono">Zero branch</text>
+                    <text x="560" y="164" fill="#0B1322" fontSize="11" fontFamily="IBM Plex Mono">collisions</text>
                   </svg>
                 )}
 
@@ -369,21 +362,21 @@ export function DesignsAndSketches() {
                   <svg viewBox="0 0 680 310" className="w-full" fill="none">
                     {/* Active Node */}
                     <rect x="44" y="110" width="160" height="76" rx="8" fill="#3DDBB0" stroke="#0B1322" strokeWidth="2" className="sketch-ink-line" />
-                    <text x="72" y="145" fill="#0B1322" fontSize="14" fontFamily="Bricolage Grotesque" fontWeight="700">Active Preview</text>
-                    <text x="72" y="166" fill="#0B1322" fontSize="11" fontFamily="JetBrains Mono">Serving HTTP</text>
+                    <text x="72" y="145" fill="#0B1322" fontSize="14" fontFamily="Schibsted Grotesk" fontWeight="700">Active Preview</text>
+                    <text x="72" y="166" fill="#0B1322" fontSize="11" fontFamily="IBM Plex Mono">Serving HTTP</text>
 
                     {/* Top Arc -> Sleep */}
                     <path d="M160 110 C220 34, 430 34, 490 110" stroke="#0B1322" strokeWidth="2" strokeDasharray="5 3" className="sketch-ink-line" />
-                    <text x="245" y="42" fill="#0B1322" fontSize="11" fontFamily="JetBrains Mono">No traffic across idle timeout</text>
+                    <text x="245" y="42" fill="#0B1322" fontSize="11" fontFamily="IBM Plex Mono">No traffic across idle timeout</text>
 
                     {/* Sleeping Node */}
                     <rect x="456" y="110" width="176" height="76" rx="8" fill="#F6DCAE" stroke="#0B1322" strokeWidth="2" className="sketch-ink-line" />
-                    <text x="484" y="145" fill="#0B1322" fontSize="14" fontFamily="Bricolage Grotesque" fontWeight="700">Sleeping Mode</text>
-                    <text x="484" y="166" fill="#0B1322" fontSize="11" fontFamily="JetBrains Mono">Zero active compute</text>
+                    <text x="484" y="145" fill="#0B1322" fontSize="14" fontFamily="Schibsted Grotesk" fontWeight="700">Sleeping Mode</text>
+                    <text x="484" y="166" fill="#0B1322" fontSize="11" fontFamily="IBM Plex Mono">Zero active compute</text>
 
                     {/* Bottom Arc -> Wake */}
                     <path d="M490 186 C430 264, 220 264, 160 186" stroke="#0B1322" strokeWidth="2" className="sketch-ink-line" />
-                    <text x="240" y="274" fill="#0B1322" fontSize="11" fontFamily="JetBrains Mono">Incoming request triggers wake-up</text>
+                    <text x="240" y="274" fill="#0B1322" fontSize="11" fontFamily="IBM Plex Mono">Incoming request triggers wake-up</text>
                   </svg>
                 )}
 
@@ -391,7 +384,7 @@ export function DesignsAndSketches() {
                   <svg viewBox="0 0 680 310" className="w-full" fill="none">
                     <rect x="28" y="20" width="624" height="270" rx="8" fill="#FFFFFF" stroke="#0B1322" strokeWidth="2" className="sketch-ink-line" />
                     <line x1="28" y1="56" x2="652" y2="56" stroke="#0B1322" strokeWidth="1.6" className="sketch-ink-line" />
-                    <text x="48" y="42" fill="#0B1322" fontSize="12" fontFamily="JetBrains Mono" fontWeight="600">Mayfly Dashboard Wireframe · Env Matrix</text>
+                    <text x="48" y="42" fill="#0B1322" fontSize="12" fontFamily="IBM Plex Mono" fontWeight="600">Mayfly Dashboard Wireframe · Env Matrix</text>
 
                     {/* KPI wireframe boxes */}
                     {[48, 200, 352, 504].map((x, idx) => (
@@ -406,12 +399,12 @@ export function DesignsAndSketches() {
                     {[142, 188, 234].map((y, idx) => (
                       <g key={y}>
                         <rect x="48" y={y} width="584" height="36" rx="4" stroke="#0B1322" strokeWidth="1.4" strokeDasharray={idx === 1 ? '4 3' : undefined} className="sketch-ink-line" />
-                        <text x="64" y={y + 22} fill="#0B1322" fontSize="11" fontFamily="JetBrains Mono">
+                        <text x="64" y={y + 22} fill="#0B1322" fontSize="11" fontFamily="IBM Plex Mono">
                           {idx === 0
-                            ? 'PR #418 · Running · /p/acme/web/418 · $0.05/hr'
+                            ? 'PR #418 · Running · /p/acme/web/418 · ₹5/hr'
                             : idx === 1
-                            ? 'PR #415 · Sleeping · URL retained · $0.00/hr'
-                            : 'PR #109 · Running · /p/acme/api/109 · $0.05/hr'}
+                            ? 'PR #415 · Sleeping · URL kept · ₹0/hr'
+                            : 'PR #109 · Running · /p/acme/api/109 · ₹5/hr'}
                         </text>
                       </g>
                     ))}
@@ -433,7 +426,7 @@ export function DesignsAndSketches() {
                     ].map((node) => (
                       <g key={node.label}>
                         <rect x={node.x} y={node.y} width="140" height="50" rx="5" fill={node.fill} stroke="#0B1322" strokeWidth="1.8" className="sketch-ink-line" />
-                        <text x={node.x + 16} y={node.y + 30} fill="#0B1322" fontSize="11" fontFamily="JetBrains Mono" fontWeight="600">
+                        <text x={node.x + 16} y={node.y + 30} fill="#0B1322" fontSize="11" fontFamily="IBM Plex Mono" fontWeight="600">
                           {node.label}
                         </text>
                       </g>
@@ -444,12 +437,6 @@ export function DesignsAndSketches() {
               </div>
             </div>
           </div>
-          <SectionTip
-            sectionLabel="System Blueprints"
-            tone="light"
-            className="mt-6"
-            tip="Switch between the four hand-drawn schematics on the left or click Replay Ink Sketch to watch the vector stroke-draw animation."
-          />
         </div>
       </section>
 
@@ -586,12 +573,6 @@ export function DesignsAndSketches() {
               )}
             </div>
           </div>
-          <SectionTip
-            sectionLabel="Control Plane Prototype"
-            tone="dark"
-            className="mt-5"
-            tip="Filter by repository, toggle any environment between Running and Sleeping to compare hourly compute, or remove and restore preview rows."
-          />
         </div>
       </section>
     </div>

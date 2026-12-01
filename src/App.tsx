@@ -3,11 +3,9 @@ import gsap from 'gsap';
 import { TopBar } from './components/TopBar';
 import { LaunchVideoStage } from './components/LaunchVideoStage';
 import { DesignsAndSketches } from './components/DesignsAndSketches';
-import { GitHubPrStatsProof } from './components/GitHubPrStatsProof';
 import { WorkingToday } from './components/WorkingToday';
 import { LaunchDetails } from './components/LaunchDetails';
 import { Footer } from './components/Footer';
-import { SectionDotNav } from './components/SectionDotNav';
 import { AmbientMouseFollower } from './components/AmbientMouseFollower';
 
 export default function App() {
@@ -102,7 +100,12 @@ export default function App() {
   }, []);
 
   const handleTogglePlayVideo = () => {
-    setIsPlayingVideo((prev) => !prev);
+    // Away from the film, the header button always means "go watch it".
+    if (activeSection !== 'launch-video') {
+      setIsPlayingVideo(true);
+    } else {
+      setIsPlayingVideo((prev) => !prev);
+    }
     navigateToSection('launch-video');
   };
 
@@ -111,7 +114,6 @@ export default function App() {
       {/* Ambient Mouse Follower */}
       <AmbientMouseFollower activeSection={activeSection} />
 
-      {/* Cinematic Slide-Mask & Cross-Fade Section Transition Curtain */}
       <div
         ref={transitionMaskRef}
         aria-hidden="true"
@@ -128,11 +130,6 @@ export default function App() {
         onTogglePlayVideo={handleTogglePlayVideo}
       />
 
-      <SectionDotNav
-        activeSection={activeSection}
-        onNavigateSection={navigateToSection}
-      />
-
       <main
         id="main-content"
         className="relative flex-1 overflow-y-auto [overflow-x:clip] scroll-smooth snap-y snap-proximity motion-reduce:scroll-auto motion-reduce:snap-none"
@@ -144,7 +141,6 @@ export default function App() {
         />
         <DesignsAndSketches />
         <WorkingToday />
-        <GitHubPrStatsProof />
         <LaunchDetails
           onReplayVideo={() => {
             setIsPlayingVideo(true);
