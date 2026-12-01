@@ -71,7 +71,7 @@ export const VIDEO_CHAPTERS: VideoChapter[] = [
     title: 'What it saves',
     startSec: 38,
     endSec: 43,
-    caption: 'Example: 10 previews kept awake all month cost ₹36,000. Awake only 20% of the time with Mayfly, ₹7,200.',
+    caption: 'Example: 10 previews kept awake all month cost ₹21,600. Awake only 20% of the time with Mayfly, ₹4,320.',
     accent: 'lime',
   },
   {
@@ -277,7 +277,7 @@ export const INITIAL_SHOWCASE_ENVS: ShowcaseEnvironment[] = [
     status: 'Running',
     cpuUsage: '0.24 vCPU',
     memoryUsage: '312 MB',
-    estHourlyCost: '₹5 / hr',
+    estHourlyCost: '₹3 / hr',
   },
   {
     id: 'env-415',
@@ -301,7 +301,7 @@ export const INITIAL_SHOWCASE_ENVS: ShowcaseEnvironment[] = [
     status: 'Running',
     cpuUsage: '0.18 vCPU',
     memoryUsage: '240 MB',
-    estHourlyCost: '₹5 / hr',
+    estHourlyCost: '₹3 / hr',
   },
   {
     id: 'env-104',
@@ -410,13 +410,13 @@ export const PRICING_TIERS: PricingTier[] = [
   {
     id: 'payg',
     name: 'Pay as you go',
-    price: '₹5',
+    price: '₹3',
     per: 'per awake hour',
     audience: 'Teams opening pull requests every day',
     tierLabel: 'Usage-based',
     summary: 'Pay only while someone is looking at a preview, billed by the second. Asleep previews are free.',
     highlights: [
-      'Small ₹2.50/hr, Standard ₹5/hr, Large ₹10/hr',
+      'Small ₹1.50/hr, Standard ₹3/hr, Large ₹6/hr',
       'Unlimited previews and repositories, no seat fees',
       'Prepaid credit through Razorpay (UPI, cards, net banking)',
     ],

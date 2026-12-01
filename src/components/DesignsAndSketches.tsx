@@ -65,7 +65,7 @@ export function DesignsAndSketches() {
           status: nextStatus,
           cpuUsage: nextStatus === 'Running' ? '0.22 vCPU' : '0.00 vCPU',
           memoryUsage: nextStatus === 'Running' ? '290 MB' : '0 MB',
-          estHourlyCost: nextStatus === 'Running' ? '₹5 / hr' : '₹0 / hr (asleep)',
+          estHourlyCost: nextStatus === 'Running' ? '₹3 / hr' : '₹0 / hr (asleep)',
         };
       })
     );
@@ -401,10 +401,10 @@ export function DesignsAndSketches() {
                         <rect x="48" y={y} width="584" height="36" rx="4" stroke="#0B1322" strokeWidth="1.4" strokeDasharray={idx === 1 ? '4 3' : undefined} className="sketch-ink-line" />
                         <text x="64" y={y + 22} fill="#0B1322" fontSize="11" fontFamily="IBM Plex Mono">
                           {idx === 0
-                            ? 'PR #418 · Running · /p/acme/web/418 · ₹5/hr'
+                            ? 'PR #418 · Running · /p/acme/web/418 · ₹3/hr'
                             : idx === 1
                             ? 'PR #415 · Sleeping · URL kept · ₹0/hr'
-                            : 'PR #109 · Running · /p/acme/api/109 · ₹5/hr'}
+                            : 'PR #109 · Running · /p/acme/api/109 · ₹3/hr'}
                         </text>
                       </g>
                     ))}

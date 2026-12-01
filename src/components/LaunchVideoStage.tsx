@@ -756,9 +756,9 @@ export function LaunchVideoStage({
                   </div>
                   <div className="mt-4 space-y-2.5 font-mono text-xs">
                     {[
-                      { pr: '#418 feat/checkout-rework', state: 'Running', cost: '₹5/hr', color: '#3DDBB0' },
+                      { pr: '#418 feat/checkout-rework', state: 'Running', cost: '₹3/hr', color: '#3DDBB0' },
                       { pr: '#415 fix/cart-discount', state: 'Sleeping', cost: '₹0/hr', color: '#F0C27A' },
-                      { pr: '#109 feat/webhook-retries', state: 'Running', cost: '₹5/hr', color: '#3DDBB0' },
+                      { pr: '#109 feat/webhook-retries', state: 'Running', cost: '₹3/hr', color: '#3DDBB0' },
                     ].map((row) => (
                       <div
                         key={row.pr}
@@ -791,7 +791,7 @@ export function LaunchVideoStage({
                       Less spent on idle previews
                     </p>
                     <p className="mt-3 text-xs leading-relaxed text-[#E6EDF7]/65">
-                      Example: 10 previews at ₹5/hr, awake 20% of the time
+                      Example: 10 previews at ₹3/hr, awake 20% of the time
                       over a 30-day month (excludes other infrastructure expenses).
                     </p>
                   </div>
@@ -799,7 +799,7 @@ export function LaunchVideoStage({
                     <div>
                       <div className="flex justify-between font-mono text-xs">
                         <span>Kept awake 24/7</span>
-                        <span className="tabular-nums">₹36,000 / mo</span>
+                        <span className="tabular-nums">₹21,600 / mo</span>
                       </div>
                       <div className="mt-2 h-6 w-full rounded bg-white/10">
                         <div
@@ -811,7 +811,7 @@ export function LaunchVideoStage({
                     <div>
                       <div className="flex justify-between font-mono text-xs">
                         <span>With Mayfly (awake 20%)</span>
-                        <span className="tabular-nums text-[#3DDBB0]">₹7,200 / mo</span>
+                        <span className="tabular-nums text-[#3DDBB0]">₹4,320 / mo</span>
                       </div>
                       <div className="mt-2 h-6 w-full rounded bg-white/10">
                         <div

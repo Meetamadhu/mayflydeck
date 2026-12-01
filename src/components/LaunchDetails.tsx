@@ -17,7 +17,7 @@ interface LaunchDetailsProps {
 }
 
 // Example used in the cost section: Standard preview size, 30-day month.
-const STANDARD_RATE_INR = 5;
+const STANDARD_RATE_INR = 3;
 const EXAMPLE_PREVIEWS = 10;
 const HOURS_PER_MONTH = 720;
 const inr = (n: number) => `₹${n.toLocaleString('en-IN')}`;
