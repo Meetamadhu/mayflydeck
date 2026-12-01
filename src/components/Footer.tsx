@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { ArrowUp, ExternalLink, Github, Linkedin, Mail, Shield, X } from 'lucide-react';
 import { MayflyLogo } from './MayflyLogo';
+import { demoLink } from '../config';
 
 type FooterDialogType = 'privacy' | 'terms' | 'security' | null;
 
@@ -166,7 +167,7 @@ export function Footer({ onNavigateSection }: FooterProps) {
                 </li>
                 <li>
                   <a
-                    href="https://13-202-0-130.sslip.io"
+                    href={demoLink()}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 hover:text-[#3DDBB0] transition-colors whitespace-nowrap shrink-0"
@@ -177,7 +178,7 @@ export function Footer({ onNavigateSection }: FooterProps) {
                 </li>
                 <li>
                   <a
-                    href="https://13-202-0-130.sslip.io/contact"
+                    href={demoLink('/contact')}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 hover:text-[#3DDBB0] transition-colors whitespace-nowrap shrink-0"

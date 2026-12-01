@@ -19,6 +19,7 @@ import {
 } from '../data/launchVideoData';
 import { AmbientGlow } from './AmbientGlow';
 import { SectionTip } from './SectionTip';
+import { demoLink } from '../config';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -469,7 +470,7 @@ export function DesignsAndSketches() {
               <p className="mt-2 max-w-xl text-sm text-[#E6EDF7]/65">
                 An early design, not the shipped screen. The real board, admin and Cost pages are on the{' '}
                 <a
-                  href="https://13-202-0-130.sslip.io/board"
+                  href={demoLink('/board')}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-[#3DDBB0] underline underline-offset-2 hover:text-[#5FE6C2]"

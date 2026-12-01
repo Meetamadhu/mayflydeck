@@ -1,4 +1,5 @@
 import { ExternalLink } from 'lucide-react';
+import { demoLink } from '../config';
 
 /** What the Mayfly build on the test server actually does today, as opposed to the concepts and sample data elsewhere on this page. */
 const FEATURES: { name: string; detail: string }[] = [
@@ -58,7 +59,7 @@ export function WorkingToday() {
           </div>
           <div className="flex flex-wrap gap-2">
             <a
-              href="https://13-202-0-130.sslip.io"
+              href={demoLink()}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 rounded-md bg-[#3DDBB0] px-4 py-2 text-xs font-semibold text-[#0B1322] hover:bg-[#5FE6C2] whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3DDBB0]"
@@ -67,7 +68,7 @@ export function WorkingToday() {
               <ExternalLink className="h-3.5 w-3.5" />
             </a>
             <a
-              href="https://13-202-0-130.sslip.io/contact"
+              href={demoLink('/contact')}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 rounded-md border border-white/20 px-4 py-2 text-xs font-semibold text-[#E6EDF7] hover:border-[#3DDBB0]/60 hover:text-[#3DDBB0] whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3DDBB0]"

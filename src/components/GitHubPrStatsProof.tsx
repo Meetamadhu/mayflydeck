@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { AmbientGlow } from './AmbientGlow';
 import { SectionTip } from './SectionTip';
+import { demoLink } from '../config';
 
 type CohortFilter = 'all' | 'startups' | 'platform' | 'agencies';
 
@@ -269,7 +270,7 @@ export function GitHubPrStatsProof() {
               Every number in this section is generated in your browser to show the idea. Mayfly has no paying
               customers yet; the working product is on the{' '}
               <a
-                href="https://13-202-0-130.sslip.io"
+                href={demoLink()}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-[#3DDBB0] underline underline-offset-2 hover:text-[#5FE6C2]"
