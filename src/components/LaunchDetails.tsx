@@ -213,11 +213,11 @@ export function LaunchDetails({ onReplayVideo }: LaunchDetailsProps) {
               <div className="ld-card-content relative z-10 flex h-full flex-col justify-between">
                 <div className="space-y-6">
                   <div>
-                    <div className="flex items-baseline justify-between">
+                    <div className="flex items-baseline justify-between gap-3">
                       <span className="font-display text-lg font-semibold">
                         Kept awake 24/7
                       </span>
-                      <span className="font-mono text-2xl font-bold tabular-nums">
+                      <span className="shrink-0 whitespace-nowrap font-mono text-xl font-bold tabular-nums sm:text-2xl">
                         {inr(traditionalMonthly)} / mo
                       </span>
                     </div>
@@ -227,11 +227,11 @@ export function LaunchDetails({ onReplayVideo }: LaunchDetailsProps) {
                   </div>
 
                   <div>
-                    <div className="flex items-baseline justify-between">
+                    <div className="flex items-baseline justify-between gap-3">
                       <span className="font-display text-lg font-semibold">
                         With Mayfly (awake {activeUsagePct}% of the time)
                       </span>
-                      <span className="font-mono text-2xl font-bold tabular-nums">
+                      <span className="shrink-0 whitespace-nowrap font-mono text-xl font-bold tabular-nums sm:text-2xl">
                         {inr(mayflyMonthly)} / mo
                       </span>
                     </div>
@@ -569,7 +569,7 @@ export function LaunchDetails({ onReplayVideo }: LaunchDetailsProps) {
                 className="inline-flex items-center gap-2 rounded-md bg-[#3DDBB0] px-4 py-2 text-xs font-semibold text-[#0B1322] hover:bg-[#5FE6C2] cursor-pointer"
               >
                 <Play className="h-3.5 w-3.5" />
-                <span>Replay Launch Video</span>
+                <span>Watch the film again</span>
               </button>
               <button
                 type="button"
