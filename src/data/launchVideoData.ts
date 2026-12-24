@@ -144,7 +144,7 @@ export const VIDEO_CHAPTERS: VideoChapter[] = [
   {
     id: 'closing',
     index: '16',
-    title: 'Try it, tell us',
+    title: 'Book a demo',
     startSec: 170,
     endSec: 180,
     accent: 'lime',
@@ -201,7 +201,7 @@ export const FILM_CAPTIONS: { at: number; text: string }[] = [
   { at: 163.9, text: 'Then live billing, and more integrations.' },
   { at: 166.4, text: 'After that, features for larger organizations.' },
   { at: 170.4, text: 'Mayfly. Preview smarter. Ship faster. Spend less.' },
-  { at: 174.4, text: 'Try the live demo, and tell us what you think.' },
+  { at: 174.4, text: 'Book a demo, and tell us what you think.' },
 ];
 
 export interface KineticBlade {

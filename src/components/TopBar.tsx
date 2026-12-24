@@ -1,5 +1,5 @@
 import { MayflyLogo } from './MayflyLogo';
-import { LIVE_DEMO_URL } from '../config';
+import { BOOK_DEMO_URL } from '../config';
 
 interface TopBarProps {
   activeSection: string;
@@ -67,12 +67,12 @@ export function TopBar({
         
         <div className="flex items-center gap-3 shrink-0">
           <a
-            href={LIVE_DEMO_URL}
+            href={BOOK_DEMO_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="rounded-md border border-white/20 px-3 py-1.5 text-xs font-semibold text-[#E6EDF7] transition-colors duration-150 hover:border-[#3DDBB0]/60 hover:text-[#3DDBB0] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3DDBB0]"
           >
-            Live demo
+            Book a demo
           </a>
           <button
             type="button"
