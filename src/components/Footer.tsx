@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { ArrowUp, ExternalLink, Github, Linkedin, Mail, Shield, X } from 'lucide-react';
 import { MayflyLogo } from './MayflyLogo';
-import { demoLink } from '../config';
+import { LIVE_DEMO_URL, demoLink } from '../config';
 
 type FooterDialogType = 'privacy' | 'terms' | 'security' | null;
 
@@ -167,7 +167,7 @@ export function Footer({ onNavigateSection }: FooterProps) {
                 </li>
                 <li>
                   <a
-                    href={demoLink()}
+                    href={LIVE_DEMO_URL}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 hover:text-[#3DDBB0] transition-colors whitespace-nowrap shrink-0"
