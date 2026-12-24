@@ -3,5 +3,5 @@ export const DEMO_URL = (import.meta.env.VITE_DEMO_URL || 'https://mayflypreview
 
 export const demoLink = (path = '') => `${DEMO_URL}${path}`;
 
-/** Where the "Live demo" buttons go: the contact page, the same as "Book a demo" on the site. */
-export const LIVE_DEMO_URL = demoLink('/contact');
+/** "Book a demo" opens the contact page, the same as on the site. */
+export const BOOK_DEMO_URL = demoLink('/contact');

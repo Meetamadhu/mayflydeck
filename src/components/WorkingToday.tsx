@@ -1,5 +1,5 @@
 import { ExternalLink } from 'lucide-react';
-import { LIVE_DEMO_URL, demoLink } from '../config';
+import { BOOK_DEMO_URL, demoLink } from '../config';
 import { FEATURES } from '../data/launchVideoData';
 
 export function WorkingToday() {
@@ -24,12 +24,12 @@ export function WorkingToday() {
           </div>
           <div className="flex flex-wrap gap-2">
             <a
-              href={LIVE_DEMO_URL}
+              href={BOOK_DEMO_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 rounded-md bg-[#3DDBB0] px-4 py-2 text-xs font-semibold text-[#0B1322] hover:bg-[#5FE6C2] whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3DDBB0]"
             >
-              Open the live demo
+              Book a demo
               <ExternalLink className="h-3.5 w-3.5" />
             </a>
             <a
