@@ -1,12 +1,8 @@
-// Web Audio API soundscape & subtle UI interaction audio engine for Mayfly LaunchVideoStage
+// Short chimes and button clicks for the film. The narration and music are in public/audio/mayfly-film.mp3.
 
 class MayflyAudioEngine {
   private ctx: AudioContext | null = null;
   private masterGain: GainNode | null = null;
-  private ambientGain: GainNode | null = null;
-  private ambientFilter: BiquadFilterNode | null = null;
-  private ambientNodes: AudioNode[] = [];
-  private isAmbientRunning = false;
   private muted = false;
 
   private ensureContext(): AudioContext | null {
@@ -44,112 +40,6 @@ class MayflyAudioEngine {
     const now = this.ctx.currentTime;
     this.masterGain.gain.cancelScheduledValues(now);
     this.masterGain.gain.setTargetAtTime(isMuted ? 0 : 0.75, now, 0.06);
-  }
-
-  public startAmbient(): void {
-    const ctx = this.ensureContext();
-    if (!ctx || !this.masterGain || ctx.state !== 'running' || this.isAmbientRunning) return;
-
-    const now = ctx.currentTime;
-
-    const filter = ctx.createBiquadFilter();
-    filter.type = 'lowpass';
-    filter.frequency.setValueAtTime(360, now);
-    filter.Q.setValueAtTime(0.8, now);
-
-    const ambGain = ctx.createGain();
-    ambGain.gain.setValueAtTime(0.0001, now);
-    ambGain.gain.linearRampToValueAtTime(0.05, now + 1.2);
-
-    filter.connect(ambGain);
-    ambGain.connect(this.masterGain);
-
-    // Warm D-major9 / Dsus2 harmonic drone (D2, A2, E3, F#4 very soft)
-    const freqs = [73.42, 110.0, 164.81, 293.66];
-    const gains = [0.42, 0.3, 0.16, 0.08];
-    const created: AudioNode[] = [filter, ambGain];
-
-    freqs.forEach((freq, i) => {
-      const osc = ctx.createOscillator();
-      osc.type = i < 2 ? 'sine' : 'triangle';
-      osc.frequency.setValueAtTime(freq, now);
-      osc.detune.setValueAtTime((i % 2 === 0 ? 1 : -1) * 3.5, now);
-
-      const voiceGain = ctx.createGain();
-      voiceGain.gain.setValueAtTime(gains[i], now);
-
-      osc.connect(voiceGain);
-      voiceGain.connect(filter);
-      osc.start(now);
-      created.push(osc, voiceGain);
-    });
-
-    // Slow breathing LFO on filter cutoff
-    const lfo = ctx.createOscillator();
-    lfo.type = 'sine';
-    lfo.frequency.setValueAtTime(0.09, now);
-    const lfoGain = ctx.createGain();
-    lfoGain.gain.setValueAtTime(95, now);
-    lfo.connect(lfoGain);
-    lfoGain.connect(filter.frequency);
-    lfo.start(now);
-    created.push(lfo, lfoGain);
-
-    this.ambientFilter = filter;
-    this.ambientGain = ambGain;
-    this.ambientNodes = created;
-    this.isAmbientRunning = true;
-  }
-
-  public setAmbientMood(chapterId: string): void {
-    if (!this.ctx || !this.ambientFilter || !this.ambientGain || !this.isAmbientRunning) return;
-    const now = this.ctx.currentTime;
-    let cutoff = 380;
-    let targetGain = 0.05;
-
-    if (chapterId === 'sleep-wake') {
-      cutoff = 230;
-      targetGain = 0.036;
-    } else if (chapterId === 'kinetic-blades' || chapterId === 'pipeline-flow') {
-      cutoff = 440;
-      targetGain = 0.052;
-    } else if (chapterId === 'closing') {
-      cutoff = 500;
-      targetGain = 0.056;
-    }
-
-    this.ambientFilter.frequency.setTargetAtTime(cutoff, now, 0.45);
-    this.ambientGain.gain.setTargetAtTime(targetGain, now, 0.45);
-  }
-
-  public stopAmbient(): void {
-    if (!this.ctx || !this.ambientGain || !this.isAmbientRunning) return;
-    const now = this.ctx.currentTime;
-    const nodesToStop = [...this.ambientNodes];
-    this.ambientGain.gain.cancelScheduledValues(now);
-    this.ambientGain.gain.setTargetAtTime(0.0001, now, 0.15);
-
-    this.isAmbientRunning = false;
-    this.ambientNodes = [];
-    this.ambientFilter = null;
-    this.ambientGain = null;
-
-    window.setTimeout(() => {
-      nodesToStop.forEach((node) => {
-        if ('stop' in node && typeof (node as OscillatorNode).stop === 'function') {
-          try {
-            (node as OscillatorNode).stop();
-          } catch {
-            // already stopped
-          }
-        }
-        try {
-          node.disconnect();
-        } catch {
-          // already disconnected
-        }
-      });
-    }, 550);
   }
 
   private playTone(

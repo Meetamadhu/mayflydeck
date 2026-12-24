@@ -4,11 +4,14 @@ export interface VideoChapter {
   title: string;
   startSec: number;
   endSec: number;
+  /** The words spoken in this chapter of public/audio/mayfly-film.mp3. */
   caption: string;
   accent: 'lime' | 'lavender' | 'blue';
 }
 
 export const VIDEO_DURATION_SEC = 48;
+
+export const FILM_AUDIO_SRC = '/audio/mayfly-film.mp3';
 
 export const VIDEO_CHAPTERS: VideoChapter[] = [
   {
@@ -17,7 +20,7 @@ export const VIDEO_CHAPTERS: VideoChapter[] = [
     title: 'Intro',
     startSec: 0,
     endSec: 6,
-    caption: 'Every pull request deserves its own environment. Preview smarter. Ship faster. Spend less.',
+    caption: 'Meet Mayfly. Every pull request deserves its own environment.',
     accent: 'lime',
   },
   {
@@ -26,7 +29,7 @@ export const VIDEO_CHAPTERS: VideoChapter[] = [
     title: 'The staging problem',
     startSec: 6,
     endSec: 12,
-    caption: 'Shared staging servers collide when teams push parallel pull requests—wasting compute and stalling reviews.',
+    caption: 'Today, teams share one staging server. Branches collide, reviews wait, and the bill keeps running.',
     accent: 'lavender',
   },
   {
@@ -35,7 +38,7 @@ export const VIDEO_CHAPTERS: VideoChapter[] = [
     title: 'What Mayfly does',
     startSec: 12,
     endSec: 20,
-    caption: 'Mayfly provisions isolated PR containers, shareable URLs, automatic sleep, on-demand wake, and cleanup.',
+    caption: 'Mayfly builds each pull request on its own, gives you a link to share, sleeps when it’s idle, wakes on a visit, and cleans up when you’re done.',
     accent: 'blue',
   },
   {
@@ -44,7 +47,7 @@ export const VIDEO_CHAPTERS: VideoChapter[] = [
     title: 'How it works',
     startSec: 20,
     endSec: 27,
-    caption: 'GitHub PR → Webhook → Container build → Live URL → Review → Sleep → Wake → PR closed → Cleanup.',
+    caption: 'Open a pull request, and Mayfly builds it, posts a live link for review, sleeps, wakes, then cleans up at the end.',
     accent: 'lime',
   },
   {
@@ -53,7 +56,7 @@ export const VIDEO_CHAPTERS: VideoChapter[] = [
     title: 'Sleep and wake',
     startSec: 27,
     endSec: 33,
-    caption: 'Inactive previews sleep automatically to cut idle compute, then wake when accessed.',
+    caption: 'When nobody’s looking, the preview goes to sleep. Open the link, and it wakes back up.',
     accent: 'lavender',
   },
   {
@@ -62,7 +65,7 @@ export const VIDEO_CHAPTERS: VideoChapter[] = [
     title: 'The board',
     startSec: 33,
     endSec: 38,
-    caption: 'Track running and sleeping containers, connected GitHub repositories, and cost estimates in one console.',
+    caption: 'One board shows what’s running, what’s asleep, and what it costs.',
     accent: 'blue',
   },
   {
@@ -71,7 +74,7 @@ export const VIDEO_CHAPTERS: VideoChapter[] = [
     title: 'What it saves',
     startSec: 38,
     endSec: 43,
-    caption: 'Example: 10 previews kept awake all month cost ₹36,000. Awake only 20% of the time with Mayfly, ₹7,200.',
+    caption: 'In this example, ten previews cost 80% less.',
     accent: 'lime',
   },
   {
@@ -80,7 +83,7 @@ export const VIDEO_CHAPTERS: VideoChapter[] = [
     title: 'Build. Preview. Sleep. Repeat.',
     startSec: 43,
     endSec: 48,
-    caption: 'Mayfly — Preview smarter. Ship faster. Spend less.',
+    caption: 'Mayfly. Preview smarter. Ship faster. Spend less.',
     accent: 'lime',
   },
 ];
