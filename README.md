@@ -16,7 +16,7 @@ npm run build    # production build in dist/
 
 ## Changing the demo server address
 
-All "Live demo" and "Contact us" links read one value, `VITE_DEMO_URL`.
+All links to the Mayfly site read one value, `VITE_DEMO_URL`. "Live demo" and "Contact us" open its `/contact` page.
 Set it in `.env` locally (see `.env.example`) and in the Vercel project's environment variables, then redeploy.
 If it isn't set, the deck falls back to the address in `src/config.ts`.
 

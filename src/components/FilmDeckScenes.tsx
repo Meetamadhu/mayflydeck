@@ -1,5 +1,5 @@
 import { Check, ExternalLink } from 'lucide-react';
-import { demoLink } from '../config';
+import { LIVE_DEMO_URL, demoLink } from '../config';
 import {
   FEATURES,
   GTM_CHANNELS,
@@ -284,7 +284,7 @@ function Closing({ t }: { t: number }) {
         Preview smarter. Ship faster. Spend less.
       </p>
       <div className="mt-6 flex flex-wrap justify-center gap-2.5 sm:mt-8" style={{ ...rise(shown), visibility: shown > 0 ? 'visible' : 'hidden' }}>
-        <a href={demoLink()} target="_blank" rel="noopener noreferrer" className={`${link} bg-[#3DDBB0] text-[#0B1322] hover:bg-[#5FE6C2]`}>
+        <a href={LIVE_DEMO_URL} target="_blank" rel="noopener noreferrer" className={`${link} bg-[#3DDBB0] text-[#0B1322] hover:bg-[#5FE6C2]`}>
           Open the live demo
           <ExternalLink className="h-3.5 w-3.5" />
         </a>
