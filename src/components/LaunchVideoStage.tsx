@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import { MayflyLogo } from './MayflyLogo';
 import { AmbientGlow } from './AmbientGlow';
+import { FilmDeckScene } from './FilmDeckScenes';
 import { mayflyAudio } from '../audio/mayflyAudioEngine';
 import {
   FILM_AUDIO_SRC,
@@ -269,7 +270,7 @@ export function LaunchVideoStage({
       prevSleepStateRef.current = 'active';
     }
 
-    // 2. Scene 01: Opening PR preview pills entering
+    // 2. Opening PR preview pills entering
     if (activeChapter.id === 'opening') {
       const visibleCount = [0.56, 0.65, 0.71].filter((t) => chapterProgress > t).length;
       if (visibleCount > prevOpeningCardsRef.current) {
@@ -278,7 +279,7 @@ export function LaunchVideoStage({
       prevOpeningCardsRef.current = visibleCount;
     }
 
-    // 3. Scene 03: Kinetic blade fan expansion cues
+    // 3. Kinetic blade fan expansion cues
     if (activeChapter.id === 'kinetic-blades') {
       if (activeBladeIndex !== prevBladeIdxRef.current) {
         mayflyAudio.playBladeExpand(activeBladeIndex);
@@ -286,7 +287,7 @@ export function LaunchVideoStage({
       }
     }
 
-    // 4. Scene 04: 9-step workflow particle ticks
+    // 4. 9-step workflow particle ticks
     if (activeChapter.id === 'pipeline-flow') {
       if (activePipelineIdx !== prevPipelineIdxRef.current) {
         mayflyAudio.playPipelineStep(activePipelineIdx);
@@ -294,7 +295,7 @@ export function LaunchVideoStage({
       }
     }
 
-    // 5. Scene 05: Sleep & Wake state transition chimes
+    // 5. Sleep & Wake state transition chimes
     if (activeChapter.id === 'sleep-wake') {
       const sleepState: 'active' | 'sleeping' | 'waking' =
         chapterProgress >= 0.72
@@ -367,7 +368,7 @@ export function LaunchVideoStage({
           ref={stageWrapRef}
           className="overflow-hidden rounded-2xl border border-white/15 bg-[#08101D] shadow-2xl"
         >
-          <div className="relative h-[calc(56.25vw-150px)] max-h-[560px] min-h-[220px] w-full overflow-hidden bg-[#08101D]">
+          <div className="relative h-[440px] lg:h-[calc(56.25vw-150px)] lg:max-h-[560px] w-full overflow-hidden bg-[#08101D]">
             {/* Ambient flowing vector wave ribbon (signature motif from reference video) */}
             <svg
               viewBox="0 0 1440 420"
@@ -414,7 +415,7 @@ export function LaunchVideoStage({
               <button
                 type="button"
                 onClick={playWithSound}
-                className="absolute top-4 right-4 z-20 hidden items-center gap-1.5 rounded-full bg-[#3DDBB0] px-4 py-2 text-xs font-semibold text-[#0B1322] shadow-lg transition-colors hover:bg-[#5FE6C2] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E6EDF7] sm:inline-flex"
+                className="absolute top-4 right-4 z-20 hidden items-center gap-1.5 rounded-full bg-[#3DDBB0] px-4 py-2 text-xs font-semibold text-[#0B1322] shadow-lg transition-colors hover:bg-[#5FE6C2] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E6EDF7] lg:inline-flex"
               >
                 <Volume2 className="h-3.5 w-3.5" />
                 <span>Play with sound</span>
@@ -423,7 +424,7 @@ export function LaunchVideoStage({
 
             {/* Active Scene Container with Slide-Mask & Cross-Fade */}
             <div ref={sceneStageRef} className="relative h-full w-full">
-            {/* SCENE 1 (0-6s): OPENING REVEAL */}
+            {/* SCENE: OPENING REVEAL */}
             {activeChapter.id === 'opening' && (
               <div className="relative flex h-full flex-col items-center justify-center p-4 text-center sm:p-12">
                 {/*
@@ -475,7 +476,7 @@ export function LaunchVideoStage({
                   className="mt-4 hidden font-mono text-xs tracking-wide text-[#3DDBB0] sm:mt-6 sm:block"
                   style={revealStyle(introAt(0.52, 0.6))}
                 >
-                  Mayfly in 48 seconds
+                  Mayfly in under two minutes
                 </p>
 
                 <h2
@@ -508,7 +509,7 @@ export function LaunchVideoStage({
               </div>
             )}
 
-            {/* SCENE 2 (6-12s): STAGING BOTTLENECK SKETCH */}
+            {/* SCENE: STAGING BOTTLENECK SKETCH */}
             {activeChapter.id === 'problem-sketch' && (
               <div className="relative flex h-full flex-col justify-center p-6 sm:p-12">
                 <div className="mx-auto grid w-full max-w-5xl grid-cols-1 items-center gap-8 md:grid-cols-12">
@@ -576,20 +577,20 @@ export function LaunchVideoStage({
               </div>
             )}
 
-            {/* SCENE 3 (12-20s): KINETIC EXPANDING BLADES (INSPIRED BY REFERENCE VIDEO) */}
+            {/* SCENE: KINETIC EXPANDING BLADES (INSPIRED BY REFERENCE VIDEO) */}
             {activeChapter.id === 'kinetic-blades' && (
               <div className="relative flex h-full flex-col justify-between p-6 sm:p-10">
                 <div className="text-center">
                   <p className="font-display text-xl font-semibold text-[#E6EDF7] sm:text-3xl">
                     Automated previews—from open to close.
                   </p>
-                  <p className="mt-1 font-mono text-xs text-[#E6EDF7]/55">
+                  <p className="mt-1 hidden font-mono text-xs text-[#E6EDF7]/55 sm:block">
                     Kinetic feature sequence · {KINETIC_BLADES[activeBladeIndex].label}
                   </p>
                 </div>
 
                 {/* Fanning / Expanding Glass Blades Row */}
-                <div className="mx-auto flex h-[68%] w-full max-w-5xl items-stretch gap-2.5 sm:gap-3.5">
+                <div className="mx-auto flex h-[80%] w-full max-w-5xl flex-col items-stretch gap-2 sm:h-[68%] sm:flex-row sm:gap-3.5">
                   {KINETIC_BLADES.map((blade, idx) => {
                     const isExpanded = idx === activeBladeIndex;
                     return (
@@ -609,29 +610,29 @@ export function LaunchVideoStage({
                             : `perspective(900px) rotateY(${idx < activeBladeIndex ? 8 : -8}deg)`,
                         }}
                       >
-                        <div className="p-3.5 sm:p-5">
-                          <div className="flex items-center justify-between font-mono text-[11px]">
+                        <div className="px-3.5 py-2.5 sm:p-5">
+                          <div className="hidden items-center justify-between font-mono text-[11px] sm:flex">
                             <span style={{ color: blade.accentHex }}>{blade.num}</span>
                             {isExpanded && (
                               <span className="text-[#E6EDF7]/60">{blade.spec}</span>
                             )}
                           </div>
                           <h3
-                            className={`mt-2 font-display font-semibold text-[#E6EDF7] ${
+                            className={`font-display font-semibold text-[#E6EDF7] sm:mt-2 ${
                               isExpanded ? 'text-lg sm:text-2xl' : 'text-xs sm:text-sm'
                             }`}
                           >
                             {blade.label}
                           </h3>
                           {isExpanded && (
-                            <p className="mt-2 max-w-md text-xs leading-relaxed text-[#E6EDF7]/75 sm:text-sm">
+                            <p className="mt-1 max-w-md text-xs leading-relaxed text-[#E6EDF7]/75 sm:mt-2 sm:text-sm">
                               {blade.summary}
                             </p>
                           )}
                         </div>
 
                         {/* Inner Technical Wireframe Preview */}
-                        <div className="p-3.5 pt-0 sm:p-5 sm:pt-0">
+                        <div className="hidden p-3.5 pt-0 sm:block sm:p-5 sm:pt-0">
                           {isExpanded ? (
                             <div className="rounded-lg border border-white/10 bg-[#08101D]/90 p-3 font-mono text-[11px]">
                               <div className="flex items-center justify-between text-[#E6EDF7]/65">
@@ -656,7 +657,7 @@ export function LaunchVideoStage({
               </div>
             )}
 
-            {/* SCENE 4 (20-27s): 9-STEP GITHUB WORKFLOW */}
+            {/* SCENE: 9-STEP GITHUB WORKFLOW */}
             {activeChapter.id === 'pipeline-flow' && (
               <div className="relative flex h-full flex-col justify-center p-6 sm:p-12">
                 <div className="mx-auto w-full max-w-5xl">
@@ -665,11 +666,11 @@ export function LaunchVideoStage({
                       <span className="font-mono text-xs text-[#3DDBB0]">
                         How it works
                       </span>
-                      <h2 className="mt-1 font-display text-2xl font-bold text-[#E6EDF7] sm:text-3xl">
+                      <h2 className="mt-1 font-display text-lg font-bold text-[#E6EDF7] sm:text-3xl">
                         From pull request to automated cleanup.
                       </h2>
                     </div>
-                    <span className="font-mono text-xs text-[#F0C27A]">
+                    <span className="shrink-0 font-mono text-xs whitespace-nowrap text-[#F0C27A]">
                       Step {WORKFLOW_STEPS[activePipelineIdx].index} / 09
                     </span>
                   </div>
@@ -709,7 +710,7 @@ export function LaunchVideoStage({
                     })}
                   </div>
 
-                  <div className="mt-5 rounded-xl border border-white/12 bg-[#111C33] p-4 font-mono text-xs">
+                  <div className="mt-5 hidden rounded-xl border border-white/12 bg-[#111C33] p-4 font-mono text-xs sm:block">
                     <span className="text-[#7EB6FF]">
                       {WORKFLOW_STEPS[activePipelineIdx].label}
                     </span>
@@ -721,7 +722,7 @@ export function LaunchVideoStage({
               </div>
             )}
 
-            {/* SCENE 5 (27-33s): SLEEP & WAKE ENGINE */}
+            {/* SCENE: SLEEP & WAKE ENGINE */}
             {activeChapter.id === 'sleep-wake' && (
               <div className="relative flex h-full flex-col justify-center p-6 sm:p-12">
                 <div className="mx-auto grid w-full max-w-5xl grid-cols-1 items-center gap-8 md:grid-cols-12">
@@ -775,7 +776,7 @@ export function LaunchVideoStage({
               </div>
             )}
 
-            {/* SCENE 6 (33-38s): CONTROL PLANE UI ZOOM */}
+            {/* SCENE: CONTROL PLANE UI ZOOM */}
             {activeChapter.id === 'console-ui' && (
               <div className="relative flex h-full flex-col justify-center p-6 sm:p-10">
                 <div
@@ -789,7 +790,7 @@ export function LaunchVideoStage({
                       <Globe className="h-3.5 w-3.5" />
                       <span>mayfly.example.com/board</span>
                     </span>
-                    <span className="inline-flex items-center gap-2 text-[#7EB6FF]">
+                    <span className="hidden items-center gap-2 text-[#7EB6FF] sm:inline-flex">
                       <GitBranch className="h-3.5 w-3.5" />
                       <span>2 Active · 2 Sleeping</span>
                     </span>
@@ -816,7 +817,7 @@ export function LaunchVideoStage({
               </div>
             )}
 
-            {/* SCENE 7 (38-43s): INFRASTRUCTURE COST SAVINGS */}
+            {/* SCENE: INFRASTRUCTURE COST SAVINGS */}
             {activeChapter.id === 'economics' && (
               <div className="relative flex h-full flex-col justify-center p-6 sm:p-12">
                 <div className="mx-auto grid w-full max-w-5xl grid-cols-1 items-center gap-8 md:grid-cols-12">
@@ -865,18 +866,11 @@ export function LaunchVideoStage({
               </div>
             )}
 
-            {/* SCENE 8 (43-48s): CLOSING BRAND REVEAL */}
-            {activeChapter.id === 'closing' && (
-              <div className="relative flex h-full flex-col items-center justify-center p-6 text-center sm:p-12">
-                <MayflyLogo className="mb-6 h-16 w-16" tone="dark" />
-                <h2 className="font-display text-3xl leading-tight font-bold tracking-tight text-[#E6EDF7] sm:text-5xl lg:text-6xl">
-                  Build. Preview. <span className="text-[#3DDBB0]">Sleep. Repeat.</span>
-                </h2>
-                <p className="mt-4 font-display text-lg font-medium text-[#F0C27A] sm:text-2xl">
-                  Preview smarter. Ship faster. Spend less.
-                </p>
-              </div>
-            )}
+            {/* The deck's other sections, and the closing */}
+            <FilmDeckScene
+              chapterId={activeChapter.id}
+              t={reducedMotion ? 99 : currentTime - activeChapter.startSec}
+            />
             </div>
           </div>
 
@@ -890,7 +884,7 @@ export function LaunchVideoStage({
           {/* Video Transport & Chapter Scrubber Bar */}
           <div className="border-t border-white/10 bg-[#0B1322] px-4 py-3 sm:px-6">
             {/* Segmented Chapter Scrubber */}
-            <div className="mb-3 grid grid-cols-8 gap-1">
+            <div className="mb-3 grid grid-flow-col auto-cols-fr gap-1">
               {VIDEO_CHAPTERS.map((chap) => {
                 const dur = chap.endSec - chap.startSec;
                 const fill =
@@ -954,12 +948,12 @@ export function LaunchVideoStage({
               </div>
 
               <div className="flex items-center gap-2">
-                {/* On phones the prompt sits here, clear of the small picture */}
+                {/* On phones and tablets the prompt sits here, clear of the small picture */}
                 {soundPromptOpen && (
                   <button
                     type="button"
                     onClick={playWithSound}
-                    className="inline-flex h-8 items-center gap-1.5 rounded-md bg-[#3DDBB0] px-3 text-xs font-semibold text-[#0B1322] cursor-pointer sm:hidden"
+                    className="inline-flex h-8 items-center gap-1.5 rounded-md bg-[#3DDBB0] px-3 text-xs font-semibold text-[#0B1322] cursor-pointer lg:hidden"
                   >
                     <Volume2 className="h-3.5 w-3.5" />
                     <span>Play with sound</span>
@@ -971,7 +965,7 @@ export function LaunchVideoStage({
                   aria-pressed={soundOn}
                   aria-label={soundOn ? 'Turn sound off' : 'Turn sound on'}
                   className={`${
-                    soundPromptOpen ? 'hidden sm:inline-flex' : 'inline-flex'
+                    soundPromptOpen ? 'hidden lg:inline-flex' : 'inline-flex'
                   } h-8 items-center gap-1.5 rounded-md border px-2.5 text-xs cursor-pointer ${
                     soundOn
                       ? 'border-[#F0C27A]/50 bg-[#F0C27A]/15 text-[#F0C27A]'
@@ -1029,7 +1023,7 @@ export function LaunchVideoStage({
         </div>
 
         {/* Chapter Quick-Jump Strip */}
-        <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-8">
+        <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
           {VIDEO_CHAPTERS.map((chap) => {
             const isCurrent = chap.id === activeChapter.id;
             return (

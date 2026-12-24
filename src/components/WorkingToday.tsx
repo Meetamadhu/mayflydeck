@@ -1,41 +1,6 @@
 import { ExternalLink } from 'lucide-react';
 import { demoLink } from '../config';
-
-/** What the Mayfly build on the test server actually does today, as opposed to the concepts and sample data elsewhere on this page. */
-const FEATURES: { name: string; detail: string }[] = [
-  {
-    name: 'A preview for every pull request',
-    detail: 'Opening a pull request builds the repository’s Dockerfile and posts a preview link on the pull request. Closing or merging it removes the preview.',
-  },
-  {
-    name: 'Sleep and wake',
-    detail: 'Previews nobody is looking at go to sleep. Opening the link wakes the preview in a few seconds.',
-  },
-  {
-    name: 'Feedback pins',
-    detail: 'Reviewers drop a pin on the preview page and type a comment, and it reaches the pull request with the spot they pinned.',
-  },
-  {
-    name: 'Board, admin and Cost pages',
-    detail: 'One board shows every preview and its state, and the Cost page shows awake hours and an estimate of what they cost.',
-  },
-  {
-    name: 'Plans and prepaid credit',
-    detail: 'Sandbox, Pay as you go and Enterprise, with credit added through Razorpay in test mode. Demo pricing: nothing is charged.',
-  },
-  {
-    name: 'Phone app',
-    detail: 'An Android app for the board, and on iPhone and iPad Mayfly installs from Safari with Add to Home Screen, so the team can check previews from a phone.',
-  },
-  {
-    name: 'Contact us and an inbox',
-    detail: 'Visitors write to the team from the Contact us page; admins read, answer by email and tidy the messages on a Messages page.',
-  },
-  {
-    name: 'Locked down',
-    detail: 'Every GitHub webhook is checked against its signature, forks are refused, preview settings are stored encrypted, and an optional team password keeps links private.',
-  },
-];
+import { FEATURES } from '../data/launchVideoData';
 
 export function WorkingToday() {
   return (
