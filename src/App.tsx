@@ -3,6 +3,7 @@ import gsap from 'gsap';
 import { TopBar } from './components/TopBar';
 import { LaunchVideoStage } from './components/LaunchVideoStage';
 import { DesignsAndSketches } from './components/DesignsAndSketches';
+import { FeedbackSection } from './components/FeedbackSection';
 import { WorkingToday } from './components/WorkingToday';
 import { LaunchDetails } from './components/LaunchDetails';
 import { Footer } from './components/Footer';
@@ -140,6 +141,7 @@ export default function App() {
           onJumpToDesigns={() => navigateToSection('designs-sketches')}
         />
         <DesignsAndSketches />
+        <FeedbackSection />
         <WorkingToday />
         <LaunchDetails
           onReplayVideo={() => {

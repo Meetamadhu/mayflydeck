@@ -3,10 +3,14 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowUp, Check, Compass, Play, Scale, TrendingUp, Users } from 'lucide-react';
 import {
+  EXAMPLE_MONTHLY_INR,
+  EXAMPLE_PREVIEWS,
   GTM_CHANNELS,
   PRICING_TIERS,
   ROADMAP_PHASES,
+  STANDARD_RATE_INR,
   TARGET_SEGMENTS,
+  inr,
 } from '../data/launchVideoData';
 import { MayflyLogo } from './MayflyLogo';
 import { AmbientGlow } from './AmbientGlow';
@@ -16,12 +20,6 @@ gsap.registerPlugin(ScrollTrigger);
 interface LaunchDetailsProps {
   onReplayVideo: () => void;
 }
-
-// Example used in the cost section: Standard preview size, 30-day month.
-const STANDARD_RATE_INR = 5;
-const EXAMPLE_PREVIEWS = 10;
-const HOURS_PER_MONTH = 720;
-const inr = (n: number) => `₹${n.toLocaleString('en-IN')}`;
 
 // Checked against each company's own docs and pricing pages (Dec 2026).
 const ALTERNATIVES = [
@@ -47,7 +45,7 @@ export function LaunchDetails({ onReplayVideo }: LaunchDetailsProps) {
   const [activeUsagePct, setActiveUsagePct] = useState(20);
   const [selectedSegmentId, setSelectedSegmentId] = useState(TARGET_SEGMENTS[0].id);
   const [activePhaseIdx, setActivePhaseIdx] = useState(0);
-  const traditionalMonthly = EXAMPLE_PREVIEWS * HOURS_PER_MONTH * STANDARD_RATE_INR;
+  const traditionalMonthly = EXAMPLE_MONTHLY_INR;
   const mayflyMonthly = Math.round(traditionalMonthly * (activeUsagePct / 100));
   const savingsPct = Math.round(((traditionalMonthly - mayflyMonthly) / traditionalMonthly) * 100);
 

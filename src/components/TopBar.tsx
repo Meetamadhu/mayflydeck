@@ -11,6 +11,7 @@ interface TopBarProps {
 const NAV_ITEMS = [
   { id: 'launch-video', label: 'Film' },
   { id: 'designs-sketches', label: 'How it works' },
+  { id: 'feedback', label: 'Feedback' },
   { id: 'working-today', label: 'Working today' },
   { id: 'economics', label: 'Economics' },
   { id: 'roadmap', label: 'Plans & roadmap' },
@@ -39,7 +40,7 @@ export function TopBar({
         </a>
 
         
-        <nav aria-label="Product showcase sections" className="hidden md:flex items-center gap-7">
+        <nav aria-label="Product showcase sections" className="hidden lg:flex items-center gap-7">
           {NAV_ITEMS.map((item) => {
             const isActive = activeSection === item.id;
             return (

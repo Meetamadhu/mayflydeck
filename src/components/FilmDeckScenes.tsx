@@ -8,6 +8,7 @@ import {
   TARGET_SEGMENTS,
 } from '../data/launchVideoData';
 import { MayflyLogo } from './MayflyLogo';
+import { MockPreviewPage, PinMarker, PullRequestComment } from './MockPreviewPage';
 
 interface FilmDeckSceneProps {
   chapterId: string;
@@ -46,7 +47,7 @@ function Architecture({ t }: { t: number }) {
         <h2 className="mt-2 font-display text-xl leading-tight font-bold text-[#E6EDF7] sm:text-4xl">
           One container for each pull request.
         </h2>
-        <p className="mt-2 text-xs text-[#E6EDF7]/75 sm:mt-4 sm:text-sm" style={rise(since(t, 3.1))}>
+        <p className="mt-2 text-xs text-[#E6EDF7]/75 sm:mt-4 sm:text-sm" style={rise(since(t, 5))}>
           Branches never share a server, so they never overwrite each other.
         </p>
       </div>
@@ -79,10 +80,45 @@ function Architecture({ t }: { t: number }) {
   );
 }
 
+function FeedbackScene({ t }: { t: number }) {
+  const comment = 'White on light green is hard to read. Can this button be darker?';
+  const typed = comment.slice(0, Math.round(comment.length * Math.min(1, Math.max(0, (t - 4.6) / 2))));
+  const drop = since(t, 3.7);
+  return (
+    <div className="mx-auto grid w-full max-w-5xl grid-cols-1 items-center gap-4 md:grid-cols-2 md:gap-10">
+      <div>
+        <span className="font-mono text-xs text-[#3DDBB0]">Feedback</span>
+        <h2 className="mt-1 font-display text-xl leading-tight font-bold text-[#E6EDF7] sm:mt-2 sm:text-4xl">
+          Comments, pinned to the page.
+        </h2>
+        <div className="mt-6 hidden md:block" style={rise(since(t, 7))}>
+          <PullRequestComment n={1} text={comment} />
+          <p className="mt-2 text-xs text-[#E6EDF7]/60">Posted on the pull request, with the spot marked.</p>
+        </div>
+      </div>
+      <div>
+        <MockPreviewPage>
+          {drop > 0 && (
+            <div className="absolute inset-0" style={{ opacity: drop, transform: `translateY(${(1 - drop) * -28}px)` }}>
+              <PinMarker n={1} x={62} y={93} />
+            </div>
+          )}
+        </MockPreviewPage>
+        <p
+          className="mt-3 min-h-[3.25rem] rounded-md border border-[#3DDBB0]/50 bg-[#0B1322] px-3 py-2 text-xs leading-relaxed text-[#E6EDF7] sm:text-sm"
+          style={{ opacity: since(t, 4.4) }}
+        >
+          {typed}
+        </p>
+      </div>
+    </div>
+  );
+}
+
 function WorkingTodayScene({ t }: { t: number }) {
   const spoken: Record<string, [number, number]> = {
-    'Feedback pins': [3.6, 6.1],
-    'Phone app': [6.3, 99],
+    'Phone app': [3.7, 5.2],
+    'Locked down': [5.3, 99],
   };
   return (
     <div className="mx-auto w-full max-w-5xl">
@@ -126,12 +162,12 @@ function WhoItsFor({ t }: { t: number }) {
 
 // In the order the narration names them.
 const FILM_SEGMENTS = [
-  { id: 'dev-shops', at: 1.9 },
-  { id: 'saas-startups', at: 3.1 },
-  { id: 'agencies', at: 3.7 },
-  { id: 'qa', at: 4.3 },
-  { id: 'devops', at: 4.8 },
-  { id: 'enterprise', at: 5.8 },
+  { id: 'dev-shops', at: 2.5 },
+  { id: 'agencies', at: 3.6 },
+  { id: 'saas-startups', at: 5.9 },
+  { id: 'qa', at: 7.8 },
+  { id: 'devops', at: 8.5 },
+  { id: 'enterprise', at: 9.5 },
 ];
 
 const FITS = [
@@ -158,7 +194,7 @@ function WhereItFits({ t }: { t: number }) {
 }
 
 function Plans({ t }: { t: number }) {
-  const at = [0.6, 2.3, 5.8];
+  const at = [0.6, 3.7, 7.4];
   return (
     <div className="mx-auto w-full max-w-5xl">
       <SceneHeading label="Plans" title="Pay for the hours someone is looking." />
@@ -187,7 +223,7 @@ function Plans({ t }: { t: number }) {
 
 function FindingCustomers({ t }: { t: number }) {
   // When each channel is named; the ones that aren't join at the end.
-  const at = [1.4, 2.7, 4.3, 6.2, 6.2, 6.2, 5.7];
+  const at = [1.9, 3.2, 4.9, 7.6, 7.6, 7.6, 6.9];
   return (
     <div className="mx-auto w-full max-w-5xl">
       <SceneHeading label="How we’ll find customers" title="Start where developers already are." />
@@ -204,7 +240,7 @@ function FindingCustomers({ t }: { t: number }) {
 }
 
 function Roadmap({ t }: { t: number }) {
-  const at = [0.5, 2.1, 3.6, 4.7];
+  const at = [0.5, 2.7, 5.9, 8.4];
   const reached = at.filter((a) => t >= a).length;
   return (
     <div className="mx-auto w-full max-w-5xl">
@@ -235,7 +271,7 @@ function Roadmap({ t }: { t: number }) {
 }
 
 function Closing({ t }: { t: number }) {
-  const shown = since(t, 3.9);
+  const shown = since(t, 4.3);
   const link =
     'inline-flex items-center gap-1.5 rounded-md px-4 py-2 text-xs font-semibold whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3DDBB0] sm:text-sm';
   return (
@@ -263,6 +299,7 @@ function Closing({ t }: { t: number }) {
 
 const SCENES: Record<string, (props: { t: number }) => React.JSX.Element> = {
   architecture: Architecture,
+  feedback: FeedbackScene,
   'working-today': WorkingTodayScene,
   'who-its-for': WhoItsFor,
   'where-it-fits': WhereItFits,
