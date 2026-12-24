@@ -9,7 +9,7 @@ export interface VideoChapter {
   accent: 'lime' | 'lavender' | 'blue';
 }
 
-export const VIDEO_DURATION_SEC = 48;
+export const VIDEO_DURATION_SEC = 108;
 
 export const FILM_AUDIO_SRC = '/audio/mayfly-film.mp3';
 
@@ -60,30 +60,93 @@ export const VIDEO_CHAPTERS: VideoChapter[] = [
     accent: 'lavender',
   },
   {
-    id: 'console-ui',
+    id: 'architecture',
     index: '06',
-    title: 'The board',
+    title: 'How it fits together',
     startSec: 33,
-    endSec: 38,
+    endSec: 39,
+    caption: 'Every pull request runs in its own container, so one branch can never overwrite another.',
+    accent: 'blue',
+  },
+  {
+    id: 'console-ui',
+    index: '07',
+    title: 'The board',
+    startSec: 39,
+    endSec: 44,
     caption: 'One board shows what’s running, what’s asleep, and what it costs.',
     accent: 'blue',
   },
   {
+    id: 'working-today',
+    index: '08',
+    title: 'Working today',
+    startSec: 44,
+    endSec: 54,
+    caption: 'All of this works today, on a test server in Mumbai. Reviewers pin comments right on the preview, and there’s an Android app for checking the board from your phone.',
+    accent: 'lime',
+  },
+  {
     id: 'economics',
-    index: '07',
+    index: '09',
     title: 'What it saves',
-    startSec: 38,
-    endSec: 43,
+    startSec: 54,
+    endSec: 59,
     caption: 'In this example, ten previews cost 80% less.',
     accent: 'lime',
   },
   {
+    id: 'who-its-for',
+    index: '10',
+    title: 'Who it’s for',
+    startSec: 59,
+    endSec: 66,
+    caption: 'It’s for teams on GitHub. Software companies, startups, agencies, testers, platform teams, and enterprises.',
+    accent: 'blue',
+  },
+  {
+    id: 'where-it-fits',
+    index: '11',
+    title: 'Where Mayfly fits',
+    startSec: 66,
+    endSec: 76,
+    caption: 'Other tools do previews too. Mayfly uses the Dockerfile you already have, prices in rupees, and sends every pinned comment to the pull request.',
+    accent: 'lavender',
+  },
+  {
+    id: 'plans',
+    index: '12',
+    title: 'Plans',
+    startSec: 76,
+    endSec: 85,
+    caption: 'Start free with the Sandbox. Then pay as you go, only for the hours a preview is awake. Enterprise teams can run it on their own servers.',
+    accent: 'lime',
+  },
+  {
+    id: 'finding-customers',
+    index: '13',
+    title: 'Finding customers',
+    startSec: 85,
+    endSec: 92,
+    caption: 'We’ll find customers through direct outreach, developer communities, a Product Hunt launch, and pilot teams.',
+    accent: 'blue',
+  },
+  {
+    id: 'roadmap',
+    index: '14',
+    title: 'Roadmap',
+    startSec: 92,
+    endSec: 100,
+    caption: 'The core platform is built. Next come pilot customers, then live billing, and then enterprise features.',
+    accent: 'lavender',
+  },
+  {
     id: 'closing',
-    index: '08',
-    title: 'Build. Preview. Sleep. Repeat.',
-    startSec: 43,
-    endSec: 48,
-    caption: 'Mayfly. Preview smarter. Ship faster. Spend less.',
+    index: '15',
+    title: 'Try it, or write to us',
+    startSec: 100,
+    endSec: 108,
+    caption: 'Mayfly. Preview smarter. Ship faster. Spend less. Open the live demo, or write to us.',
     accent: 'lime',
   },
 ];
@@ -320,6 +383,42 @@ export const INITIAL_SHOWCASE_ENVS: ShowcaseEnvironment[] = [
   },
 ];
 
+/** What the Mayfly build on the test server actually does today, as opposed to the concepts and sample data elsewhere on this page. */
+export const FEATURES: { name: string; detail: string }[] = [
+  {
+    name: 'A preview for every pull request',
+    detail: 'Opening a pull request builds the repository’s Dockerfile and posts a preview link on the pull request. Closing or merging it removes the preview.',
+  },
+  {
+    name: 'Sleep and wake',
+    detail: 'Previews nobody is looking at go to sleep. Opening the link wakes the preview in a few seconds.',
+  },
+  {
+    name: 'Feedback pins',
+    detail: 'Reviewers drop a pin on the preview page and type a comment, and it reaches the pull request with the spot they pinned.',
+  },
+  {
+    name: 'Board, admin and Cost pages',
+    detail: 'One board shows every preview and its state, and the Cost page shows awake hours and an estimate of what they cost.',
+  },
+  {
+    name: 'Plans and prepaid credit',
+    detail: 'Sandbox, Pay as you go and Enterprise, with credit added through Razorpay in test mode. Demo pricing: nothing is charged.',
+  },
+  {
+    name: 'Phone app',
+    detail: 'An Android app for the board, and on iPhone and iPad Mayfly installs from Safari with Add to Home Screen, so the team can check previews from a phone.',
+  },
+  {
+    name: 'Contact us and an inbox',
+    detail: 'Visitors write to the team from the Contact us page; admins read, answer by email and tidy the messages on a Messages page.',
+  },
+  {
+    name: 'Locked down',
+    detail: 'Every GitHub webhook is checked against its signature, forks are refused, preview settings are stored encrypted, and an optional team password keeps links private.',
+  },
+];
+
 export interface TargetSegment {
   id: string;
   name: string;
@@ -500,4 +599,14 @@ export const ROADMAP_PHASES: RoadmapPhase[] = [
     ],
     color: 'lime',
   },
+];
+
+export const GTM_CHANNELS = [
+  'LinkedIn and direct outreach to engineering teams',
+  'Developer communities',
+  'Product Hunt launch',
+  'Technical content marketing',
+  'Open-source community engagement',
+  'Startup partnerships',
+  'Pilot customer acquisition',
 ];

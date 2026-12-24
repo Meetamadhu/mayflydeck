@@ -3,6 +3,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowUp, Check, Compass, Play, Scale, TrendingUp, Users } from 'lucide-react';
 import {
+  GTM_CHANNELS,
   PRICING_TIERS,
   ROADMAP_PHASES,
   TARGET_SEGMENTS,
@@ -447,15 +448,7 @@ export function LaunchDetails({ onReplayVideo }: LaunchDetailsProps) {
                 <span>How we'll find customers</span>
               </div>
               <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-                {[
-                  'LinkedIn and direct outreach to engineering teams',
-                  'Developer communities',
-                  'Product Hunt launch',
-                  'Technical content marketing',
-                  'Open-source community engagement',
-                  'Startup partnerships',
-                  'Pilot customer acquisition',
-                ].map((channel, i) => (
+                {GTM_CHANNELS.map((channel, i) => (
                   <div
                     key={channel}
                     onPointerEnter={handleCardEnter}

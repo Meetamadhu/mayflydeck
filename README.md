@@ -22,7 +22,7 @@ If it isn't set, the deck falls back to the address in `src/config.ts`.
 
 ## Film sound
 
-The narration and music are one file, `public/audio/mayfly-film.mp3` (48 seconds, the same length as the film).
+The narration and music are one file, `public/audio/mayfly-film.mp3` (1 minute 48 seconds, the same length as the film).
 The film opens silent because browsers block sound until a visitor clicks; "Play with sound" starts it from the beginning.
 
 To use a different recording, replace that file and keep each line inside its chapter.
