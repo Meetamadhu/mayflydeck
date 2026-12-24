@@ -18,6 +18,7 @@ import { MayflyLogo } from './MayflyLogo';
 import { AmbientGlow } from './AmbientGlow';
 import { mayflyAudio } from '../audio/mayflyAudioEngine';
 import {
+  FILM_AUDIO_SRC,
   KINETIC_BLADES,
   VIDEO_CHAPTERS,
   VIDEO_DURATION_SEC,
@@ -46,8 +47,11 @@ export function LaunchVideoStage({
   const [speed, setSpeed] = useState<1 | 1.5>(1);
   const [showCaptions, setShowCaptions] = useState(true);
   const [isFullscreen, setIsFullscreen] = useState(false);
-  const [soundEnabled, setSoundEnabled] = useState(true);
-  const [audioUnlocked, setAudioUnlocked] = useState(false);
+  // Browsers only allow sound after a click, so the film opens silent with a "Play with sound" button.
+  const [soundOn, setSoundOn] = useState(false);
+  const [soundPromptOpen, setSoundPromptOpen] = useState(true);
+  const [inView, setInView] = useState(true);
+  const [pageVisible, setPageVisible] = useState(true);
   const [reducedMotion, setReducedMotion] = useState(
     () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
   );
@@ -74,54 +78,122 @@ export function LaunchVideoStage({
 
   const stageWrapRef = useRef<HTMLDivElement>(null);
   const sceneStageRef = useRef<HTMLDivElement>(null);
-  const lastFrameRef = useRef<number | null>(null);
   const prevChapterIdRef = useRef<string | null>(null);
   const prevBladeIdxRef = useRef<number>(-1);
   const prevPipelineIdxRef = useRef<number>(-1);
   const prevOpeningCardsRef = useRef<number>(0);
   const prevSleepStateRef = useRef<'active' | 'sleeping' | 'waking'>('active');
 
-  const unlockAudioIfEnabled = async () => {
-    const ok = await mayflyAudio.unlock();
-    if (ok) {
-      setAudioUnlocked(true);
-      if (soundEnabled && isPlaying) {
-        mayflyAudio.setMuted(false);
-        mayflyAudio.startAmbient();
-      }
-    }
-    return ok;
+  const audioRef = useRef<HTMLAudioElement>(null);
+  const timeRef = useRef(0);
+
+  // The film (and its narration) waits while it is scrolled away or the tab is hidden.
+  const running = isPlaying && inView && pageVisible;
+
+  const seekTo = (sec: number) => {
+    timeRef.current = sec;
+    setCurrentTime(sec);
+    if (audioRef.current) audioRef.current.currentTime = sec;
   };
 
-  // Continuous 60fps video clock
+  // Must be called straight from a click: phones refuse to start sound any later than that.
+  const turnSoundOn = () => {
+    setSoundPromptOpen(false);
+    setSoundOn(true);
+    mayflyAudio.setMuted(false);
+    void mayflyAudio.unlock();
+    const audio = audioRef.current;
+    if (!audio) return;
+    audio.currentTime = timeRef.current;
+    audio.play().catch((err: DOMException) => {
+      if (err.name === 'NotAllowedError') setSoundOn(false);
+    });
+  };
+
+  const turnSoundOff = () => {
+    setSoundPromptOpen(false);
+    setSoundOn(false);
+    mayflyAudio.setMuted(true);
+  };
+
+  const playWithSound = () => {
+    seekTo(0);
+    turnSoundOn();
+    onSetPlaying(true);
+  };
+
+  const clickSound = () => {
+    if (soundOn) mayflyAudio.playUiClick();
+  };
+
   useEffect(() => {
-    if (!isPlaying) {
-      lastFrameRef.current = null;
+    const onVisibility = () => setPageVisible(!document.hidden);
+    document.addEventListener('visibilitychange', onVisibility);
+
+    const el = stageWrapRef.current;
+    const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), {
+      threshold: 0.25,
+    });
+    if (el) observer.observe(el);
+
+    return () => {
+      document.removeEventListener('visibilitychange', onVisibility);
+      observer.disconnect();
+    };
+  }, []);
+
+  // Start and stop the narration with the film.
+  useEffect(() => {
+    if (running && timeRef.current >= VIDEO_DURATION_SEC - 0.05) seekTo(0); // Play after the end starts over
+
+    const audio = audioRef.current;
+    if (!audio) return;
+    if (!running || !soundOn) {
+      audio.pause();
       return;
     }
+    audio.playbackRate = speed;
+    if (Math.abs(audio.currentTime - timeRef.current) > 0.15) audio.currentTime = timeRef.current;
+    audio.play().catch((err: DOMException) => {
+      if (err.name === 'NotAllowedError') setSoundOn(false);
+    });
+  }, [running, soundOn, speed]);
+
+  // Film clock. With sound on, the picture follows the narration so the two can't drift apart.
+  useEffect(() => {
+    if (!running) return;
 
     let rafId = 0;
+    let last: number | null = null;
     const tick = (now: number) => {
-      if (lastFrameRef.current !== null) {
-        const dt = ((now - lastFrameRef.current) / 1000) * speed;
-        setCurrentTime((prev) => {
-          const next = prev + dt;
-          if (next >= VIDEO_DURATION_SEC) {
-            return 0; // Seamless loop like a launch film
-          }
-          return next;
-        });
-      }
-      lastFrameRef.current = now;
       rafId = requestAnimationFrame(tick);
+      const dt = last === null ? 0 : ((now - last) / 1000) * speed;
+      last = now;
+
+      const audio = audioRef.current;
+      const narration = soundOn && audio && !audio.error ? audio : null;
+      if (narration && !narration.ended && (narration.seeking || narration.readyState < 3)) return; // still loading
+
+      let next = timeRef.current + dt;
+      if (narration && !narration.paused && Math.abs(narration.currentTime - next) > 0.12) {
+        next = narration.currentTime;
+      }
+      if (next >= VIDEO_DURATION_SEC) {
+        if (soundOn) {
+          // Told once with sound, the film rests on its last frame. Silent, it loops.
+          next = VIDEO_DURATION_SEC - 0.01;
+          onSetPlaying(false);
+        } else {
+          next = 0;
+        }
+      }
+      timeRef.current = next;
+      setCurrentTime(next);
     };
 
     rafId = requestAnimationFrame(tick);
-    return () => {
-      cancelAnimationFrame(rafId);
-      lastFrameRef.current = null;
-    };
-  }, [isPlaying, speed]);
+    return () => cancelAnimationFrame(rafId);
+  }, [running, speed, soundOn, onSetPlaying]);
 
   useEffect(() => {
     const handleFsChange = () => {
@@ -139,47 +211,6 @@ export function LaunchVideoStage({
       document.exitFullscreen?.().catch(() => {});
     }
   };
-
-  // Unlock audio cleanly on first user interaction anywhere on the page if sound is enabled
-  useEffect(() => {
-    const handleFirstGesture = (e: Event) => {
-      if (!soundEnabled) return;
-      const target = e.target as HTMLElement | null;
-      if (target?.closest('[data-mute-toggle="true"]')) return;
-      void mayflyAudio.unlock().then((ok) => {
-        if (ok) {
-          setAudioUnlocked(true);
-          mayflyAudio.setMuted(false);
-          if (isPlaying) {
-            mayflyAudio.startAmbient();
-          }
-        }
-      });
-    };
-
-    window.addEventListener('pointerdown', handleFirstGesture, { once: true });
-    window.addEventListener('keydown', handleFirstGesture, { once: true });
-    return () => {
-      window.removeEventListener('pointerdown', handleFirstGesture);
-      window.removeEventListener('keydown', handleFirstGesture);
-    };
-  }, [soundEnabled, isPlaying]);
-
-  // Sync ambient soundscape with play/pause & mute state
-  useEffect(() => {
-    mayflyAudio.setMuted(!soundEnabled);
-    if (soundEnabled && isPlaying && audioUnlocked) {
-      mayflyAudio.startAmbient();
-    } else {
-      mayflyAudio.stopAmbient();
-    }
-  }, [soundEnabled, isPlaying, audioUnlocked]);
-
-  useEffect(() => {
-    return () => {
-      mayflyAudio.stopAmbient();
-    };
-  }, []);
 
   // Determine current chapter & normalized progress inside that chapter
   const activeChapterIndex = Math.max(
@@ -218,14 +249,13 @@ export function LaunchVideoStage({
 
   // Trigger gentle notification pings & key-moment audio cues during playback
   useEffect(() => {
-    if (!isPlaying || !soundEnabled || !audioUnlocked) return;
+    if (!running || !soundOn) return;
 
-    // 1. Chapter transition ping + ambient mood filter shift
+    // 1. Chapter transition ping
     if (prevChapterIdRef.current !== activeChapter.id) {
       if (prevChapterIdRef.current !== null) {
         mayflyAudio.playChapterPing(activeChapterIndex);
       }
-      mayflyAudio.setAmbientMood(activeChapter.id);
       prevChapterIdRef.current = activeChapter.id;
 
       if (activeChapter.id === 'closing') {
@@ -283,9 +313,8 @@ export function LaunchVideoStage({
       }
     }
   }, [
-    isPlaying,
-    soundEnabled,
-    audioUnlocked,
+    running,
+    soundOn,
     activeChapter.id,
     activeChapterIndex,
     chapterProgress,
@@ -379,6 +408,19 @@ export function LaunchVideoStage({
               />
             </svg>
 
+            <audio ref={audioRef} src={FILM_AUDIO_SRC} preload="metadata" />
+
+            {soundPromptOpen && (
+              <button
+                type="button"
+                onClick={playWithSound}
+                className="absolute top-4 right-4 z-20 hidden items-center gap-1.5 rounded-full bg-[#3DDBB0] px-4 py-2 text-xs font-semibold text-[#0B1322] shadow-lg transition-colors hover:bg-[#5FE6C2] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E6EDF7] sm:inline-flex"
+              >
+                <Volume2 className="h-3.5 w-3.5" />
+                <span>Play with sound</span>
+              </button>
+            )}
+
             {/* Active Scene Container with Slide-Mask & Cross-Fade */}
             <div ref={sceneStageRef} className="relative h-full w-full">
             {/* SCENE 1 (0-6s): OPENING REVEAL */}
@@ -453,9 +495,7 @@ export function LaunchVideoStage({
                 <button
                   type="button"
                   onClick={() => {
-                    void unlockAudioIfEnabled().then((ok) => {
-                      if (ok && soundEnabled) mayflyAudio.playUiClick();
-                    });
+                    clickSound();
                     onJumpToDesigns();
                   }}
                   tabIndex={introAt(0.71, 0.8) > 0.5 ? 0 : -1}
@@ -864,10 +904,8 @@ export function LaunchVideoStage({
                     key={chap.id}
                     type="button"
                     onClick={() => {
-                      void unlockAudioIfEnabled().then((ok) => {
-                        if (ok && soundEnabled) mayflyAudio.playUiClick();
-                      });
-                      setCurrentTime(chap.startSec + 0.05);
+                      clickSound();
+                      seekTo(chap.startSec + 0.05);
                     }}
                     title={`${chap.index}. ${chap.title}`}
                     aria-label={`Jump to ${chap.title}`}
@@ -888,9 +926,7 @@ export function LaunchVideoStage({
                   type="button"
                   onClick={() => {
                     const nextPlaying = !isPlaying;
-                    void unlockAudioIfEnabled().then((ok) => {
-                      if (ok && soundEnabled) mayflyAudio.playPlayToggle(nextPlaying);
-                    });
+                    if (soundOn) mayflyAudio.playPlayToggle(nextPlaying);
                     onSetPlaying(nextPlaying);
                   }}
                   className="inline-flex h-8 items-center gap-1.5 rounded-md bg-[#3DDBB0] px-3 text-xs font-semibold text-[#0B1322] hover:bg-[#5FE6C2] cursor-pointer"
@@ -902,10 +938,8 @@ export function LaunchVideoStage({
                 <button
                   type="button"
                   onClick={() => {
-                    void unlockAudioIfEnabled().then((ok) => {
-                      if (ok && soundEnabled) mayflyAudio.playUiClick();
-                    });
-                    setCurrentTime(0);
+                    clickSound();
+                    seekTo(0);
                     onSetPlaying(true);
                   }}
                   aria-label="Restart video"
@@ -920,51 +954,38 @@ export function LaunchVideoStage({
               </div>
 
               <div className="flex items-center gap-2">
+                {/* On phones the prompt sits here, clear of the small picture */}
+                {soundPromptOpen && (
+                  <button
+                    type="button"
+                    onClick={playWithSound}
+                    className="inline-flex h-8 items-center gap-1.5 rounded-md bg-[#3DDBB0] px-3 text-xs font-semibold text-[#0B1322] cursor-pointer sm:hidden"
+                  >
+                    <Volume2 className="h-3.5 w-3.5" />
+                    <span>Play with sound</span>
+                  </button>
+                )}
                 <button
                   type="button"
-                  data-mute-toggle="true"
-                  onClick={() => {
-                    const nextSound = !soundEnabled;
-                    setSoundEnabled(nextSound);
-                    if (nextSound) {
-                      void mayflyAudio.unlock().then((ok) => {
-                        if (ok) {
-                          setAudioUnlocked(true);
-                          mayflyAudio.setMuted(false);
-                          mayflyAudio.playPlayToggle(true);
-                          if (isPlaying) {
-                            mayflyAudio.startAmbient();
-                          }
-                        }
-                      });
-                    } else {
-                      mayflyAudio.setMuted(true);
-                      mayflyAudio.stopAmbient();
-                    }
-                  }}
-                  aria-label={soundEnabled ? 'Mute soundscape' : 'Enable soundscape'}
-                  className={`inline-flex h-8 items-center gap-1.5 rounded-md border px-2.5 text-xs cursor-pointer ${
-                    soundEnabled
+                  onClick={soundOn ? turnSoundOff : turnSoundOn}
+                  aria-pressed={soundOn}
+                  aria-label={soundOn ? 'Turn sound off' : 'Turn sound on'}
+                  className={`${
+                    soundPromptOpen ? 'hidden sm:inline-flex' : 'inline-flex'
+                  } h-8 items-center gap-1.5 rounded-md border px-2.5 text-xs cursor-pointer ${
+                    soundOn
                       ? 'border-[#F0C27A]/50 bg-[#F0C27A]/15 text-[#F0C27A]'
                       : 'border-white/15 text-[#E6EDF7]/65 hover:text-white'
                   }`}
                 >
-                  {soundEnabled ? (
-                    <Volume2 className="h-3.5 w-3.5" />
-                  ) : (
-                    <VolumeX className="h-3.5 w-3.5" />
-                  )}
-                  <span className="hidden sm:inline">
-                    {soundEnabled ? (audioUnlocked ? 'Sound On' : 'Audio Ready') : 'Muted'}
-                  </span>
+                  {soundOn ? <Volume2 className="h-3.5 w-3.5" /> : <VolumeX className="h-3.5 w-3.5" />}
+                  <span className="hidden sm:inline">{soundOn ? 'Sound on' : 'Sound off'}</span>
                 </button>
 
                 <button
                   type="button"
                   onClick={() => {
-                    void unlockAudioIfEnabled().then((ok) => {
-                      if (ok && soundEnabled) mayflyAudio.playUiClick();
-                    });
+                    clickSound();
                     setSpeed((s) => (s === 1 ? 1.5 : 1));
                   }}
                   className="rounded-md border border-white/15 px-2.5 py-1 font-mono text-xs text-[#E6EDF7]/80 hover:bg-white/10 cursor-pointer"
@@ -974,9 +995,7 @@ export function LaunchVideoStage({
                 <button
                   type="button"
                   onClick={() => {
-                    void unlockAudioIfEnabled().then((ok) => {
-                      if (ok && soundEnabled) mayflyAudio.playUiClick();
-                    });
+                    clickSound();
                     setShowCaptions((c) => !c);
                   }}
                   aria-label="Toggle captions"
@@ -992,9 +1011,7 @@ export function LaunchVideoStage({
                 <button
                   type="button"
                   onClick={() => {
-                    void unlockAudioIfEnabled().then((ok) => {
-                      if (ok && soundEnabled) mayflyAudio.playUiClick();
-                    });
+                    clickSound();
                     toggleFullscreen();
                   }}
                   aria-label="Toggle fullscreen"
@@ -1020,10 +1037,8 @@ export function LaunchVideoStage({
                 key={chap.id}
                 type="button"
                 onClick={() => {
-                  void unlockAudioIfEnabled().then((ok) => {
-                    if (ok && soundEnabled) mayflyAudio.playUiClick();
-                  });
-                  setCurrentTime(chap.startSec + 0.05);
+                  clickSound();
+                  seekTo(chap.startSec + 0.05);
                 }}
                 className={`rounded-lg border px-3 py-2 text-left transition-colors cursor-pointer ${
                   isCurrent
