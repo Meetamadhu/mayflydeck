@@ -16,14 +16,20 @@ import {
 } from 'lucide-react';
 import { MayflyLogo } from './MayflyLogo';
 import { AmbientGlow } from './AmbientGlow';
+import { BladeSketch } from './BladeSketch';
 import { FilmDeckScene } from './FilmDeckScenes';
 import { mayflyAudio } from '../audio/mayflyAudioEngine';
 import {
+  EXAMPLE_MONTHLY_INR,
+  EXAMPLE_PREVIEWS,
   FILM_AUDIO_SRC,
+  FILM_CAPTIONS,
   KINETIC_BLADES,
+  STANDARD_RATE_INR,
   VIDEO_CHAPTERS,
   VIDEO_DURATION_SEC,
   WORKFLOW_STEPS,
+  inr,
 } from '../data/launchVideoData';
 
 interface LaunchVideoStageProps {
@@ -219,6 +225,7 @@ export function LaunchVideoStage({
     VIDEO_CHAPTERS.findIndex((c) => currentTime >= c.startSec && currentTime < c.endSec)
   );
   const activeChapter = VIDEO_CHAPTERS[activeChapterIndex] ?? VIDEO_CHAPTERS[0];
+  const activeCaption = FILM_CAPTIONS.filter((c) => currentTime >= c.at).at(-1)?.text;
   const chapterProgress = Math.min(
     1,
     Math.max(
@@ -476,7 +483,7 @@ export function LaunchVideoStage({
                   className="mt-4 hidden font-mono text-xs tracking-wide text-[#3DDBB0] sm:mt-6 sm:block"
                   style={revealStyle(introAt(0.52, 0.6))}
                 >
-                  Mayfly in under two minutes
+                  Mayfly in three minutes
                 </p>
 
                 <h2
@@ -631,24 +638,13 @@ export function LaunchVideoStage({
                           )}
                         </div>
 
-                        {/* Inner Technical Wireframe Preview */}
-                        <div className="hidden p-3.5 pt-0 sm:block sm:p-5 sm:pt-0">
-                          {isExpanded ? (
-                            <div className="rounded-lg border border-white/10 bg-[#08101D]/90 p-3 font-mono text-[11px]">
-                              <div className="flex items-center justify-between text-[#E6EDF7]/65">
-                                <span>{blade.headline}</span>
-                                <span
-                                  className="h-2 w-6 rounded-xs"
-                                  style={{ backgroundColor: blade.accentHex }}
-                                />
-                              </div>
-                            </div>
-                          ) : (
-                            <div
-                              className="h-1.5 w-full rounded-full opacity-55"
-                              style={{ backgroundColor: blade.accentHex }}
-                            />
-                          )}
+                        {/* Pen sketch of what this card is about */}
+                        <div className="hidden min-h-0 flex-1 items-end p-3 pt-0 sm:flex lg:p-4 lg:pt-0">
+                          <BladeSketch
+                            type={blade.sketchType}
+                            compact={!isExpanded}
+                            className={isExpanded ? 'h-full max-h-[210px] w-full' : 'aspect-[124/136] w-full'}
+                          />
                         </div>
                       </div>
                     );
@@ -797,9 +793,9 @@ export function LaunchVideoStage({
                   </div>
                   <div className="mt-4 space-y-2.5 font-mono text-xs">
                     {[
-                      { pr: '#418 feat/checkout-rework', state: 'Running', cost: '₹5/hr', color: '#3DDBB0' },
+                      { pr: '#418 feat/checkout-rework', state: 'Running', cost: `₹${STANDARD_RATE_INR}/hr`, color: '#3DDBB0' },
                       { pr: '#415 fix/cart-discount', state: 'Sleeping', cost: '₹0/hr', color: '#F0C27A' },
-                      { pr: '#109 feat/webhook-retries', state: 'Running', cost: '₹5/hr', color: '#3DDBB0' },
+                      { pr: '#109 feat/webhook-retries', state: 'Running', cost: `₹${STANDARD_RATE_INR}/hr`, color: '#3DDBB0' },
                     ].map((row) => (
                       <div
                         key={row.pr}
@@ -832,7 +828,7 @@ export function LaunchVideoStage({
                       Less spent on idle previews
                     </p>
                     <p className="mt-3 text-xs leading-relaxed text-[#E6EDF7]/65">
-                      Example: 10 previews at ₹5/hr, awake 20% of the time
+                      Example: {EXAMPLE_PREVIEWS} previews at ₹{STANDARD_RATE_INR}/hr, awake 20% of the time
                       over a 30-day month (excludes other infrastructure expenses).
                     </p>
                   </div>
@@ -840,7 +836,7 @@ export function LaunchVideoStage({
                     <div>
                       <div className="flex justify-between font-mono text-xs">
                         <span>Kept awake 24/7</span>
-                        <span className="tabular-nums">₹36,000 / mo</span>
+                        <span className="tabular-nums">{inr(EXAMPLE_MONTHLY_INR)} / mo</span>
                       </div>
                       <div className="mt-2 h-6 w-full rounded bg-white/10">
                         <div
@@ -852,7 +848,7 @@ export function LaunchVideoStage({
                     <div>
                       <div className="flex justify-between font-mono text-xs">
                         <span>With Mayfly (awake 20%)</span>
-                        <span className="tabular-nums text-[#3DDBB0]">₹7,200 / mo</span>
+                        <span className="tabular-nums text-[#3DDBB0]">{inr(EXAMPLE_MONTHLY_INR * 0.2)} / mo</span>
                       </div>
                       <div className="mt-2 h-6 w-full rounded bg-white/10">
                         <div
@@ -876,8 +872,8 @@ export function LaunchVideoStage({
 
           {/* Synchronized Video Captions Strip (Optional Toggle) */}
           {showCaptions && (
-            <div className="border-t border-white/10 bg-[#0F1A2E] px-5 py-2.5 text-center text-xs text-[#E6EDF7]/85 sm:text-sm">
-              {activeChapter.caption}
+            <div className="border-t border-white/10 flex min-h-[3.75rem] items-center justify-center bg-[#0F1A2E] px-5 py-2.5 text-center text-xs text-[#E6EDF7]/85 sm:min-h-0 sm:text-sm">
+              {activeCaption}
             </div>
           )}
 
@@ -1023,7 +1019,7 @@ export function LaunchVideoStage({
         </div>
 
         {/* Chapter Quick-Jump Strip */}
-        <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
+        <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-8">
           {VIDEO_CHAPTERS.map((chap) => {
             const isCurrent = chap.id === activeChapter.id;
             return (

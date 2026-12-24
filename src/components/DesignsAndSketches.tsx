@@ -15,9 +15,11 @@ import {
 import {
   INITIAL_SHOWCASE_ENVS,
   KINETIC_BLADES,
+  STANDARD_RATE_INR,
   ShowcaseEnvironment,
 } from '../data/launchVideoData';
 import { AmbientGlow } from './AmbientGlow';
+import { BladeSketch } from './BladeSketch';
 import { demoLink } from '../config';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -65,7 +67,7 @@ export function DesignsAndSketches() {
           status: nextStatus,
           cpuUsage: nextStatus === 'Running' ? '0.22 vCPU' : '0.00 vCPU',
           memoryUsage: nextStatus === 'Running' ? '290 MB' : '0 MB',
-          estHourlyCost: nextStatus === 'Running' ? '₹5 / hr' : '₹0 / hr (asleep)',
+          estHourlyCost: nextStatus === 'Running' ? `₹${STANDARD_RATE_INR} / hr` : '₹0 / hr (asleep)',
         };
       })
     );
@@ -147,7 +149,7 @@ export function DesignsAndSketches() {
               />
             </svg>
 
-            <div className="relative flex min-h-[340px] flex-col gap-3 lg:flex-row lg:items-stretch">
+            <div className="relative flex min-h-[420px] flex-col gap-3 lg:flex-row lg:items-stretch">
               {KINETIC_BLADES.map((blade) => {
                 const isOpen = activeBladeId === blade.id;
                 return (
@@ -156,7 +158,9 @@ export function DesignsAndSketches() {
                     type="button"
                     onMouseEnter={() => setActiveBladeId(blade.id)}
                     onClick={() => setActiveBladeId(blade.id)}
-                    className="group relative flex flex-col justify-between overflow-hidden rounded-xl border p-5 text-left transition-all duration-500 ease-out cursor-pointer focus-visible:outline-2 focus-visible:outline-[#3DDBB0]"
+                    className={`group relative flex justify-between overflow-hidden rounded-xl border p-5 text-left transition-all duration-500 ease-out cursor-pointer focus-visible:outline-2 focus-visible:outline-[#3DDBB0] ${
+                      isOpen ? 'flex-col' : 'items-center gap-4 lg:flex-col lg:items-stretch lg:gap-0'
+                    }`}
                     style={{
                       flex: isOpen ? 3.5 : 1,
                       borderColor: isOpen ? blade.accentHex : 'rgba(255,255,255,0.12)',
@@ -187,58 +191,15 @@ export function DesignsAndSketches() {
                       )}
                     </div>
 
-                    {/* Blade Footer Sketch Diagram */}
-                    <div className="mt-6">
-                      {isOpen ? (
-                        <div className="rounded-lg border border-white/10 bg-[#0B1322] p-3.5">
-                          <svg viewBox="0 0 320 68" className="h-16 w-full" fill="none">
-                            {blade.sketchType === 'branch' && (
-                              <>
-                                <line x1="12" y1="34" x2="90" y2="34" stroke="#E6EDF7" strokeWidth="1.6" />
-                                <path d="M90 34 C120 34, 120 14, 160 14 H296" stroke="#3DDBB0" strokeWidth="1.8" />
-                                <path d="M90 34 C120 34, 120 54, 160 54 H296" stroke="#7EB6FF" strokeWidth="1.8" />
-                                <circle cx="296" cy="14" r="5" fill="#3DDBB0" />
-                                <circle cx="296" cy="54" r="5" fill="#7EB6FF" />
-                              </>
-                            )}
-                            {blade.sketchType === 'container' && (
-                              <>
-                                <rect x="12" y="12" width="120" height="44" rx="4" stroke="#7EB6FF" strokeWidth="1.6" strokeDasharray="4 3" />
-                                <text x="24" y="38" fill="#E6EDF7" fontSize="10" fontFamily="IBM Plex Mono">PR #418 build</text>
-                                <path d="M136 34 H184" stroke="#7EB6FF" strokeWidth="1.8" />
-                                <rect x="188" y="12" width="120" height="44" rx="4" fill="#13203A" stroke="#3DDBB0" strokeWidth="1.6" />
-                                <text x="198" y="38" fill="#3DDBB0" fontSize="10" fontFamily="IBM Plex Mono">pr-418.mayfly</text>
-                              </>
-                            )}
-                            {blade.sketchType === 'sleep' && (
-                              <>
-                                <path d="M12 18 H90 L130 54 H304" stroke="#F0C27A" strokeWidth="2" />
-                                <text x="148" y="42" fill="#F0C27A" fontSize="10" fontFamily="IBM Plex Mono">Sleeping (0 active compute)</text>
-                              </>
-                            )}
-                            {blade.sketchType === 'wake' && (
-                              <>
-                                <path d="M12 52 H110 L150 18 H304" stroke="#3DDBB0" strokeWidth="2" />
-                                <circle cx="150" cy="18" r="5" fill="#3DDBB0" />
-                                <text x="166" y="38" fill="#E6EDF7" fontSize="10" fontFamily="IBM Plex Mono">HTTP access wakes container</text>
-                              </>
-                            )}
-                            {blade.sketchType === 'cleanup' && (
-                              <>
-                                <rect x="16" y="14" width="90" height="40" rx="4" stroke="#E6EDF7" strokeOpacity="0.4" strokeDasharray="3 3" />
-                                <path d="M116 34 H196" stroke="#7EB6FF" strokeWidth="1.8" />
-                                <text x="206" y="38" fill="#7EB6FF" fontSize="10" fontFamily="IBM Plex Mono">PR Closed → Clean</text>
-                              </>
-                            )}
-                          </svg>
-                        </div>
-                      ) : (
-                        <div
-                          className="h-1 w-full rounded-full opacity-60"
-                          style={{ backgroundColor: blade.accentHex }}
-                        />
-                      )}
-                    </div>
+                    {isOpen ? (
+                      <BladeSketch type={blade.sketchType} className="mt-5 aspect-[360/150] w-full" />
+                    ) : (
+                      <BladeSketch
+                        type={blade.sketchType}
+                        compact
+                        className="aspect-[124/136] w-16 shrink-0 lg:mt-6 lg:w-full"
+                      />
+                    )}
                   </button>
                 );
               })}
@@ -401,10 +362,10 @@ export function DesignsAndSketches() {
                         <rect x="48" y={y} width="584" height="36" rx="4" stroke="#0B1322" strokeWidth="1.4" strokeDasharray={idx === 1 ? '4 3' : undefined} className="sketch-ink-line" />
                         <text x="64" y={y + 22} fill="#0B1322" fontSize="11" fontFamily="IBM Plex Mono">
                           {idx === 0
-                            ? 'PR #418 · Running · /p/acme/web/418 · ₹5/hr'
+                            ? `PR #418 · Running · /p/acme/web/418 · ₹${STANDARD_RATE_INR}/hr`
                             : idx === 1
                             ? 'PR #415 · Sleeping · URL kept · ₹0/hr'
-                            : 'PR #109 · Running · /p/acme/api/109 · ₹5/hr'}
+                            : `PR #109 · Running · /p/acme/api/109 · ₹${STANDARD_RATE_INR}/hr`}
                         </text>
                       </g>
                     ))}

@@ -113,6 +113,15 @@ export function Footer({ onNavigateSection }: FooterProps) {
                 <li>
                   <button
                     type="button"
+                    onClick={() => onNavigateSection('feedback')}
+                    className="hover:text-[#3DDBB0] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                  >
+                    Feedback
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
                     onClick={() => onNavigateSection('working-today')}
                     className="hover:text-[#3DDBB0] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                   >
